@@ -1,0 +1,421 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"card\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"card\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"endmark\"> is a timeline element that contains nested <svg id=\"end-logo\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#endmark",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"endmark\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"caps\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#caps",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"caps\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 7,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 2.4,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 331.13,
+          "top": 1180,
+          "right": 438.53,
+          "bottom": 1235,
+          "width": 107.41,
+          "height": 55
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1)",
+        "text": "sonra",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.4
+        },
+        "dataAttributes": {
+          "data-s": "1.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 331.13,
+          "y": 1180,
+          "width": 107.41,
+          "height": 55
+        },
+        "firstSeen": 2.4,
+        "lastSeen": 2.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.4
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 2.4,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 450.53,
+          "top": 1180,
+          "right": 568.86,
+          "bottom": 1235,
+          "width": 118.33,
+          "height": 55
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1)",
+        "text": "spora.",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 14.4
+        },
+        "dataAttributes": {
+          "data-s": "1.85"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 450.53,
+          "y": 1180,
+          "width": 118.33,
+          "height": 55
+        },
+        "firstSeen": 2.4,
+        "lastSeen": 2.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.4
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 2.4,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 331.13,
+          "top": 1180,
+          "right": 438.53,
+          "bottom": 1235,
+          "width": 107.4,
+          "height": 55
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "sonra",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "1.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 331.13,
+          "y": 1180,
+          "width": 107.4,
+          "height": 55
+        },
+        "firstSeen": 2.4,
+        "lastSeen": 2.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.4
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 2.4,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 450.53,
+          "top": 1180,
+          "right": 568.86,
+          "bottom": 1235,
+          "width": 118.33,
+          "height": 55
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "spora.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "1.85"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 450.53,
+          "y": 1180,
+          "width": 118.33,
+          "height": 55
+        },
+        "firstSeen": 2.4,
+        "lastSeen": 2.4,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.4
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 5.959,
+        "selector": "#hook-2",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 133.54,
+          "top": 316.04,
+          "right": 711.15,
+          "bottom": 491.92,
+          "width": 577.61,
+          "height": 175.88
+        },
+        "containerSelector": "span.day",
+        "text": "hiç yazmadan",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 133.54,
+          "y": 316.04,
+          "width": 577.61,
+          "height": 175.88
+        },
+        "firstSeen": 5.959,
+        "lastSeen": 5.959,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.959
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.062,
+        "selector": "#caps > div:nth-of-type(6) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 283.55,
+          "top": 1180,
+          "right": 463.23,
+          "bottom": 1235,
+          "width": 179.68,
+          "height": 55
+        },
+        "containerSelector": "#caps > div:nth-of-type(7) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Merhaba,",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "7.9"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 283.55,
+          "y": 1180,
+          "width": 179.68,
+          "height": 55
+        },
+        "firstSeen": 9.062,
+        "lastSeen": 9.062,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.062
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.062,
+        "selector": "#caps > div:nth-of-type(6) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 475.23,
+          "top": 1180,
+          "right": 545.77,
+          "bottom": 1235,
+          "width": 70.54,
+          "height": 55
+        },
+        "containerSelector": "#caps > div:nth-of-type(7) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "ben",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "8.48"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 475.23,
+          "y": 1180,
+          "width": 70.54,
+          "height": 55
+        },
+        "firstSeen": 9.062,
+        "lastSeen": 9.062,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.062
+        ]
+      }
+    ],
+    "duration": 14.4,
+    "samples": [
+      0.8,
+      2.4,
+      4,
+      5.6,
+      7.2,
+      8.8,
+      10.4,
+      12,
+      13.6
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 7,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.8,
+      4,
+      7.2,
+      10.4,
+      13.6
+    ],
+    "checked": 41,
+    "passed": 41
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.12400000000000011,
+    "samples": 116
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

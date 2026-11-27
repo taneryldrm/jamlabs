@@ -1,0 +1,34 @@
+{
+ "K1-sohbet-1.mp3": "aBsOTSELBElYQEtP6Urw",
+ "K1-sohbet-2.mp3": "edTioCv9LXGHSWckK2OD",
+ "K1-sohbet-3.mp3": "ugNGFdLwHRK7Ikj3Ktvt",
+ "_K1-sohbet": {
+  "tarif": "Realistic, natural adult Turkish woman in her late twenties, talking casually to a close friend about her plans for tomorrow. Relaxed, conversational, slightly thoughtful pace with natural pauses, warm and genuine, not an announcer, not a radio or advertising voice, no exaggerated energy. Native Istanbul Turkish, recorded close to a phone microphone in a quiet room.",
+  "model": "eleven_ttv_v3"
+ },
+ "K2-sesli-not-1.mp3": "quuAvykjBodUGMSnbcUj",
+ "K2-sesli-not-2.mp3": "c2ZzjeODJ43UIcKnSFIK",
+ "K2-sesli-not-3.mp3": "T0M8UNQ3Q9AKReqOMwtA",
+ "_K2-sesli-not": {
+  "tarif": "Natural everyday voice of an adult Turkish woman, like a real voice note sent on a messaging app. Casual, a little tired after a long day, soft and authentic, medium-low pitch, unpolished and human, thinking out loud. Native Turkish, Istanbul accent.",
+  "model": "eleven_ttv_v3"
+ },
+ "K4-heyecanli-sesli-not-1.mp3": "Bi4ToaMuPH0NPgDDtoJM",
+ "K4-heyecanli-sesli-not-2.mp3": "G6ddCN9skJH4LaSZeyNf",
+ "K4-heyecanli-sesli-not-3.mp3": "sKvidewUeMMEMpvDzmKQ",
+ "_K4-heyecanli-sesli-not": {
+  "tarif": "Natural energetic voice of an adult Turkish woman sending an excited voice message to a friend, talking fast and happily, animated and bubbly but authentic and human, medium pitch, not shrill, not theatrical. Native Turkish, Istanbul accent.",
+  "model": "eleven_ttv_v3"
+ },
+ "K3-heyecanli-1.mp3": "AoYIroKpJ4TjAKV0e38e",
+ "K3-heyecanli-2.mp3": "3gIJ0lhcEUzMciUarrco",
+ "K3-heyecanli-3.mp3": "GmTrjZi5REpyVa38U8Cx",
+ "_K3-heyecanli": {
+  "tarif": "Realistic, natural adult Turkish woman in her late twenties, excitedly telling her best friend about her busy plans for tomorrow. Energetic, upbeat and genuinely excited, lively natural rhythm with smiles in the voice, but real and conversational, not an announcer or advertising voice. Native Istanbul Turkish, close phone microphone, quiet room.",
+  "model": "eleven_ttv_v3"
+ },
+ "K4R-genc-dogal-1.mp3": "xbyolRtuET8fMQIt2V8R",
+ "K4R-genc-dogal-2.mp3": "8fPJ42UEXkY620VjvCzW",
+ "K4R-genc-dogal-3.mp3": "7KItsksa2darF2nSEDcO",
+ "_K4R-genc-dogal": "Make her sound younger and more natural: a youthful university student voice, casual everyday Turkish with natural pauses and real intonation, like chatting with a friend, still excited and energetic but less performed. Keep the same timbre and the Istanbul accent. Not shrill."
+}

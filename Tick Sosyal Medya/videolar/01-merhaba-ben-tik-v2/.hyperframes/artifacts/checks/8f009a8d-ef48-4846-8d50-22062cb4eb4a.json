@@ -1,0 +1,3540 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_callback_dom_measurement",
+        "severity": "warning",
+        "message": "Timeline callback reaches DOM measurement (getBoundingClientRect/getTotalLength/getComputedStyle/...). The renderer seeks with suppressEvents=false, so callbacks re-fire on every seek, and a cold render worker runs them against whatever DOM state its own non-linear seek order produced. Measured geometry is seek-order-dependent, and values measured at build time (before the callback ran) are stale or zero.",
+        "selector": "onUpdate: () => renderAt(tl.time())",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Do all measurement and DOM setup synchronously at build time, before registering the timeline, or derive geometry from fixed composition coordinates instead of measuring."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 8 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "unknown_variable_binding",
+        "severity": "warning",
+        "message": "<span> binds data-var-text=\"hook1\" but no variable \"hook1\" is declared in data-composition-variables, so the binding will silently keep the authored fallback.",
+        "selector": "#hook-1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Declare the variable on the composition root (<html>, or the [data-composition-id] root element for a template/fragment comp): data-composition-variables='[{\"id\":\"hook1\",\"type\":\"string\",\"label\":\"hook1\",\"default\":\"...\"}]', or fix the binding id."
+      },
+      {
+        "code": "unknown_variable_binding",
+        "severity": "warning",
+        "message": "<span> binds data-var-text=\"hook2\" but no variable \"hook2\" is declared in data-composition-variables, so the binding will silently keep the authored fallback.",
+        "selector": "#hook-2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Declare the variable on the composition root (<html>, or the [data-composition-id] root element for a template/fragment comp): data-composition-variables='[{\"id\":\"hook2\",\"type\":\"string\",\"label\":\"hook2\",\"default\":\"...\"}]', or fix the binding id."
+      },
+      {
+        "code": "unknown_variable_binding",
+        "severity": "warning",
+        "message": "<div> binds data-var-text=\"end1\" but no variable \"end1\" is declared in data-composition-variables, so the binding will silently keep the authored fallback.",
+        "selector": "#end-1",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Declare the variable on the composition root (<html>, or the [data-composition-id] root element for a template/fragment comp): data-composition-variables='[{\"id\":\"end1\",\"type\":\"string\",\"label\":\"end1\",\"default\":\"...\"}]', or fix the binding id."
+      },
+      {
+        "code": "unknown_variable_binding",
+        "severity": "warning",
+        "message": "<div> binds data-var-text=\"end2\" but no variable \"end2\" is declared in data-composition-variables, so the binding will silently keep the authored fallback.",
+        "selector": "#end-2",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Declare the variable on the composition root (<html>, or the [data-composition-id] root element for a template/fragment comp): data-composition-variables='[{\"id\":\"end2\",\"type\":\"string\",\"label\":\"end2\",\"default\":\"...\"}]', or fix the binding id."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"card\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#card",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"card\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"endmark\"> is a timeline element that contains nested <svg id=\"end-logo\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#endmark",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"endmark\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"caps\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#caps",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/01-merhaba-ben-tik-v2/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"caps\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 12: assets/ses/whoosh-short.mp3 at 6.95-7.52s and assets/ses/tik.wav at 7.35-7.67s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 69,
+    "findings": [
+      {
+        "selector": "#hook",
+        "dataAttributes": {
+          "data-start": "0",
+          "data-duration": "7.0",
+          "data-track-index": "1"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 207.02,
+          "y": 262.86,
+          "width": 668.05,
+          "height": 183.28
+        },
+        "time": 0.917,
+        "rect": {
+          "left": 207.02,
+          "top": 262.86,
+          "right": 875.07,
+          "bottom": 446.14,
+          "width": 668.05,
+          "height": 183.28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Kafan böyle mi?",
+        "message": "<div> \"Kafan böyle mi?\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.917,
+        "lastSeen": 6.417,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          0.917,
+          2.75,
+          4.583,
+          6.417
+        ]
+      },
+      {
+        "selector": "#wd2",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 639.3,
+          "y": 544.42,
+          "width": 278.69,
+          "height": 102.16
+        },
+        "time": 0.917,
+        "rect": {
+          "left": 639.3,
+          "top": 544.42,
+          "right": 917.99,
+          "bottom": 646.58,
+          "width": 278.69,
+          "height": 102.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "annemi ara",
+        "message": "<span> \"annemi ara\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.917,
+        "lastSeen": 6.417,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          0.917,
+          2.75,
+          4.583,
+          6.417
+        ]
+      },
+      {
+        "selector": "#wd3",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 109.19,
+          "y": 720.65,
+          "width": 161.14,
+          "height": 99.1
+        },
+        "time": 0.917,
+        "rect": {
+          "left": 109.19,
+          "top": 720.65,
+          "right": 270.33,
+          "bottom": 819.75,
+          "width": 161.14,
+          "height": 99.1
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "fatura",
+        "message": "<span> \"fatura\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.917,
+        "lastSeen": 4.583,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.917,
+          4.583
+        ]
+      },
+      {
+        "selector": "#wd4",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 839.24,
+          "y": 734.83,
+          "width": 104.42,
+          "height": 98.74
+        },
+        "time": 0.917,
+        "rect": {
+          "left": 839.24,
+          "top": 734.83,
+          "right": 943.66,
+          "bottom": 833.57,
+          "width": 104.42,
+          "height": 98.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "kira",
+        "message": "<span> \"kira\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.917,
+        "lastSeen": 6.417,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          0.917,
+          2.75,
+          4.583,
+          6.417
+        ]
+      },
+      {
+        "selector": "#wd6",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 806.54,
+          "y": 935.46,
+          "width": 108.42,
+          "height": 96.08
+        },
+        "time": 0.917,
+        "rect": {
+          "left": 806.54,
+          "top": 935.46,
+          "right": 914.96,
+          "bottom": 1031.54,
+          "width": 108.42,
+          "height": 96.08
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "spor",
+        "message": "<span> \"spor\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 0.917,
+        "lastSeen": 6.417,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          0.917,
+          2.75,
+          4.583,
+          6.417
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "4.34"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 708.91,
+          "y": 1178,
+          "width": 135.75,
+          "height": 57
+        },
+        "time": 4.583,
+        "rect": {
+          "left": 708.91,
+          "top": 1178,
+          "right": 844.66,
+          "bottom": 1235,
+          "width": 135.75,
+          "height": 57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "lazım...",
+        "message": "<span> \"lazım...\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 4.583,
+        "lastSeen": 4.583,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.583
+        ]
+      },
+      {
+        "selector": "#wd5",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 114.28,
+          "y": 932.34,
+          "width": 179.92,
+          "height": 127.72
+        },
+        "time": 6.417,
+        "rect": {
+          "left": 114.28,
+          "top": 932.34,
+          "right": 294.2,
+          "bottom": 1060.06,
+          "width": 179.92,
+          "height": 127.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "rapor",
+        "message": "<span> \"rapor\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.417,
+        "lastSeen": 6.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.417
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(5)",
+        "dataAttributes": {
+          "data-s": "5.83"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 708.47,
+          "y": 1178,
+          "width": 122.06,
+          "height": 57
+        },
+        "time": 6.417,
+        "rect": {
+          "left": 708.47,
+          "top": 1178,
+          "right": 830.53,
+          "bottom": 1235,
+          "width": 122.06,
+          "height": 57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "rapor!",
+        "message": "<span> \"rapor!\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.417,
+        "lastSeen": 6.417,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.417
+        ]
+      },
+      {
+        "selector": "#pill",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 809.64,
+          "y": 382.5,
+          "width": 94.36,
+          "height": 44
+        },
+        "time": 8.25,
+        "rect": {
+          "left": 809.64,
+          "top": 382.5,
+          "right": 904,
+          "bottom": 426.5,
+          "width": 94.36,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2 plan",
+        "message": "<span> \"2 plan\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.25,
+        "lastSeen": 11.917,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.25,
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(7) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "12.07"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 564.72,
+          "y": 1178,
+          "width": 249,
+          "height": 57
+        },
+        "time": 11.917,
+        "rect": {
+          "left": 564.72,
+          "top": 1178,
+          "right": 813.72,
+          "bottom": 1235,
+          "width": 249,
+          "height": 57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "planlayayım.",
+        "message": "<span> \"planlayayım.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "selector": "#end-2",
+        "dataAttributes": {
+          "data-var-text": "end2"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 234.52,
+          "y": 778.8,
+          "width": 610.96,
+          "height": 176
+        },
+        "time": 15.583,
+        "rect": {
+          "left": 234.52,
+          "top": 778.8,
+          "right": 845.48,
+          "bottom": 954.8,
+          "width": 610.96,
+          "height": 176
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "tik planlasın.",
+        "message": "<div> \"tik planlasın.\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15.583,
+        "lastSeen": 15.583,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.583
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3,
+        "selector": "#caps > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 357.17,
+          "top": 1178,
+          "right": 458.3,
+          "bottom": 1235,
+          "width": 101.13,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "Yarın",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "1.64"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 357.17,
+          "y": 1178,
+          "width": 101.13,
+          "height": 57
+        },
+        "firstSeen": 3,
+        "lastSeen": 3,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3,
+        "selector": "#caps > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 470.3,
+          "top": 1178,
+          "right": 588.97,
+          "bottom": 1235,
+          "width": 118.67,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "sabah",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "2.01"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 470.3,
+          "y": 1178,
+          "width": 118.67,
+          "height": 57
+        },
+        "firstSeen": 3,
+        "lastSeen": 3,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3,
+        "selector": "#caps > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 600.97,
+          "top": 1178,
+          "right": 722.81,
+          "bottom": 1235,
+          "width": 121.84,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "dişçi...",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "2.43"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 600.97,
+          "y": 1178,
+          "width": 121.84,
+          "height": 57
+        },
+        "firstSeen": 3,
+        "lastSeen": 3,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.875,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 235.34,
+          "top": 1178,
+          "right": 365.02,
+          "bottom": 1235,
+          "width": 129.68,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "akşam",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "3.01"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 235.34,
+          "y": 1178,
+          "width": 129.68,
+          "height": 57
+        },
+        "firstSeen": 4.875,
+        "lastSeen": 4.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.875,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 377.02,
+          "top": 1178,
+          "right": 521.34,
+          "bottom": 1235,
+          "width": 144.32,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "annemi",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "3.52"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 377.02,
+          "y": 1178,
+          "width": 144.32,
+          "height": 57
+        },
+        "firstSeen": 4.875,
+        "lastSeen": 4.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.875,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 533.34,
+          "top": 1178,
+          "right": 696.91,
+          "bottom": 1235,
+          "width": 163.57,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "aramam",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "3.88"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 533.34,
+          "y": 1178,
+          "width": 163.57,
+          "height": 57
+        },
+        "firstSeen": 4.875,
+        "lastSeen": 4.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.875,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 708.91,
+          "top": 1178,
+          "right": 844.66,
+          "bottom": 1235,
+          "width": 135.75,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(5)",
+        "text": "lazım...",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "4.34"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 708.91,
+          "y": 1178,
+          "width": 135.75,
+          "height": 57
+        },
+        "firstSeen": 4.875,
+        "lastSeen": 4.875,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.875
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.625,
+        "selector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 388.08,
+          "top": 1178,
+          "right": 531.53,
+          "bottom": 1235,
+          "width": 143.45,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(5) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Tamam",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "6.9"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 388.08,
+          "y": 1178,
+          "width": 143.45,
+          "height": 57
+        },
+        "firstSeen": 7.625,
+        "lastSeen": 7.625,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.625
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.625,
+        "selector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 543.53,
+          "top": 1178,
+          "right": 691.91,
+          "bottom": 1235,
+          "width": 148.38,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(5) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "tamam!",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "7.28"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 543.53,
+          "y": 1178,
+          "width": 148.38,
+          "height": 57
+        },
+        "firstSeen": 7.625,
+        "lastSeen": 7.625,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.625
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 8.25,
+        "selector": "#wd5",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 154.61,
+          "top": 883.75,
+          "right": 336.07,
+          "bottom": 1014.05,
+          "width": 181.46,
+          "height": 130.3
+        },
+        "containerSelector": "#card",
+        "text": "rapor",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.67,
+        "lifetime": {
+          "start": 0,
+          "end": 9.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 154.61,
+          "y": 883.75,
+          "width": 181.46,
+          "height": 130.3
+        },
+        "firstSeen": 8.25,
+        "lastSeen": 8.25,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.25
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -20.7,
+          "top": 384.6,
+          "right": -1.5,
+          "bottom": 403.8,
+          "width": 19.2,
+          "height": 19.2
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 20.7
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -20.7,
+          "y": 384.6,
+          "width": 19.2,
+          "height": 19.2
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -243.39,
+          "top": 732.45,
+          "right": -231.5,
+          "bottom": 746.5,
+          "width": 11.89,
+          "height": 14.05
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 243.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -243.39,
+          "y": 732.45,
+          "width": 11.89,
+          "height": 14.05
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -279.46,
+          "top": 665.39,
+          "right": -259.54,
+          "bottom": 678.21,
+          "width": 19.91,
+          "height": 12.82
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 279.46
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -279.46,
+          "y": 665.39,
+          "width": 19.91,
+          "height": 12.82
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(6)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -66.94,
+          "top": 676.72,
+          "right": -53.32,
+          "bottom": 690.66,
+          "width": 13.62,
+          "height": 13.94
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 66.94
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -66.94,
+          "y": 676.72,
+          "width": 13.62,
+          "height": 13.94
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(7)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1125,
+          "top": 403.2,
+          "right": 1143.8,
+          "bottom": 422,
+          "width": 18.8,
+          "height": 18.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 63.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1125,
+          "y": 403.2,
+          "width": 18.8,
+          "height": 18.8
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(18)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1142.37,
+          "top": 592.91,
+          "right": 1163.65,
+          "bottom": 605.39,
+          "width": 21.28,
+          "height": 12.49
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 83.65
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1142.37,
+          "y": 592.91,
+          "width": 21.28,
+          "height": 12.49
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(32)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -311.58,
+          "top": 794.3,
+          "right": -301.22,
+          "bottom": 812.3,
+          "width": 10.35,
+          "height": 18
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 311.58
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -311.58,
+          "y": 794.3,
+          "width": 10.35,
+          "height": 18
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(34)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -15.8,
+          "top": 558.06,
+          "right": -6.6,
+          "bottom": 575.54,
+          "width": 9.2,
+          "height": 17.49
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 15.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -15.8,
+          "y": 558.06,
+          "width": 9.2,
+          "height": 17.49
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(18)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -242.2,
+          "top": 712.1,
+          "right": -232,
+          "bottom": 722.3,
+          "width": 10.2,
+          "height": 10.2
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 242.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -242.2,
+          "y": 712.1,
+          "width": 10.2,
+          "height": 10.2
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(38)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -28.72,
+          "top": 598.01,
+          "right": -14.94,
+          "bottom": 611,
+          "width": 13.78,
+          "height": 12.99
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 28.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -28.72,
+          "y": 598.01,
+          "width": 13.78,
+          "height": 12.99
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(20)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1092.5,
+          "top": 724.6,
+          "right": 1111.1,
+          "bottom": 743.2,
+          "width": 18.6,
+          "height": 18.6
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 31.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1092.5,
+          "y": 724.6,
+          "width": 18.6,
+          "height": 18.6
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(40)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1186.21,
+          "top": 495.7,
+          "right": 1198.29,
+          "bottom": 512.73,
+          "width": 12.08,
+          "height": 17.03
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 118.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1186.21,
+          "y": 495.7,
+          "width": 12.08,
+          "height": 17.03
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(23)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1197.6,
+          "top": 631.1,
+          "right": 1211.8,
+          "bottom": 645.3,
+          "width": 14.2,
+          "height": 14.2
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 131.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1197.6,
+          "y": 631.1,
+          "width": 14.2,
+          "height": 14.2
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(24)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1223.8,
+          "top": 806.1,
+          "right": 1239.8,
+          "bottom": 822.1,
+          "width": 16,
+          "height": 16
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 159.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1223.8,
+          "y": 806.1,
+          "width": 16,
+          "height": 16
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 10.083,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(25)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -19.6,
+          "top": 871.6,
+          "right": -4.6,
+          "bottom": 886.6,
+          "width": 15,
+          "height": 15
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 19.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -19.6,
+          "y": 871.6,
+          "width": 15,
+          "height": 15
+        },
+        "firstSeen": 10.083,
+        "lastSeen": 11.917,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          10.083,
+          11.917
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 11,
+        "selector": "#caps > div:nth-of-type(6) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 366.2,
+          "top": 1178,
+          "right": 554.44,
+          "bottom": 1235,
+          "width": 188.24,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(7) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "Merhaba,",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "9.9"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 366.2,
+          "y": 1178,
+          "width": 188.24,
+          "height": 57
+        },
+        "firstSeen": 11,
+        "lastSeen": 11,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 11,
+        "selector": "#caps > div:nth-of-type(6) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 566.44,
+          "top": 1178,
+          "right": 640.33,
+          "bottom": 1235,
+          "width": 73.89,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(7) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "text": "ben",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "10.47"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 566.44,
+          "y": 1178,
+          "width": 73.89,
+          "height": 57
+        },
+        "firstSeen": 11,
+        "lastSeen": 11,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 11,
+        "selector": "#caps > div:nth-of-type(6) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 652.33,
+          "top": 1178,
+          "right": 713.8,
+          "bottom": 1235,
+          "width": 61.47,
+          "height": 57
+        },
+        "containerSelector": "#caps > div:nth-of-type(7) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "text": "tik!",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "10.64"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 652.33,
+          "y": 1178,
+          "width": 61.47,
+          "height": 57
+        },
+        "firstSeen": 11,
+        "lastSeen": 11,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 394.1,
+          "top": 3204.7,
+          "right": 411.9,
+          "bottom": 3222.5,
+          "width": 17.8,
+          "height": 17.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1302.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 394.1,
+          "y": 3204.7,
+          "width": 17.8,
+          "height": 17.8
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1119.33,
+          "top": 3524.49,
+          "right": 1144.03,
+          "bottom": 3542.81,
+          "width": 24.7,
+          "height": 18.32
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 64.03,
+          "bottom": 1622.81
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1119.33,
+          "y": 3524.49,
+          "width": 24.7,
+          "height": 18.32
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(4)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 217.97,
+          "top": 3306.61,
+          "right": 239.51,
+          "bottom": 3329.45,
+          "width": 21.54,
+          "height": 22.84
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1409.45
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 217.97,
+          "y": 3306.61,
+          "width": 21.54,
+          "height": 22.84
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1185,
+          "top": 3644.2,
+          "right": 1204.8,
+          "bottom": 3664,
+          "width": 19.8,
+          "height": 19.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 124.8,
+          "bottom": 1744
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1185,
+          "y": 3644.2,
+          "width": 19.8,
+          "height": 19.8
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(5)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -228.59,
+          "top": 3680.5,
+          "right": -214.22,
+          "bottom": 3694.21,
+          "width": 14.37,
+          "height": 13.71
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 228.59,
+          "bottom": 1774.21
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -228.59,
+          "y": 3680.5,
+          "width": 14.37,
+          "height": 13.71
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(4)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 865.6,
+          "top": 2944.3,
+          "right": 881.6,
+          "bottom": 2960.3,
+          "width": 16,
+          "height": 16
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1040.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 865.6,
+          "y": 2944.3,
+          "width": 16,
+          "height": 16
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(7)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 227.13,
+          "top": 3444.77,
+          "right": 248.99,
+          "bottom": 3458.15,
+          "width": 21.86,
+          "height": 13.38
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1538.15
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 227.13,
+          "y": 3444.77,
+          "width": 21.86,
+          "height": 13.38
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(8)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 221.72,
+          "top": 3587.38,
+          "right": 241.77,
+          "bottom": 3608.62,
+          "width": 20.04,
+          "height": 21.24
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1688.62
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 221.72,
+          "y": 3587.38,
+          "width": 20.04,
+          "height": 21.24
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(5)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 135.6,
+          "top": 2908,
+          "right": 147.4,
+          "bottom": 2919.8,
+          "width": 11.8,
+          "height": 11.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 999.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 135.6,
+          "y": 2908,
+          "width": 11.8,
+          "height": 11.8
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(9)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -233.29,
+          "top": 3153.8,
+          "right": -214.38,
+          "bottom": 3172.93,
+          "width": 18.91,
+          "height": 19.13
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 233.29,
+          "bottom": 1252.93
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -233.29,
+          "y": 3153.8,
+          "width": 18.91,
+          "height": 19.13
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(10)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -149.71,
+          "top": 3592.3,
+          "right": -138.39,
+          "bottom": 3605.67,
+          "width": 11.32,
+          "height": 13.38
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 149.71,
+          "bottom": 1685.67
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -149.71,
+          "y": 3592.3,
+          "width": 11.32,
+          "height": 13.38
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(6)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1068.1,
+          "top": 3169.7,
+          "right": 1083.5,
+          "bottom": 3185.1,
+          "width": 15.4,
+          "height": 15.4
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 3.5,
+          "bottom": 1265.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1068.1,
+          "y": 3169.7,
+          "width": 15.4,
+          "height": 15.4
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(11)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1266.75,
+          "top": 3170.11,
+          "right": 1276.87,
+          "bottom": 3187.79,
+          "width": 10.12,
+          "height": 17.69
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 196.87,
+          "bottom": 1267.79
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1266.75,
+          "y": 3170.11,
+          "width": 10.12,
+          "height": 17.69
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(12)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 967.9,
+          "top": 3049.75,
+          "right": 986.02,
+          "bottom": 3069.19,
+          "width": 18.12,
+          "height": 19.43
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1149.19
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 967.9,
+          "y": 3049.75,
+          "width": 18.12,
+          "height": 19.43
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(13)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 6.25,
+          "top": 3623.73,
+          "right": 25.47,
+          "bottom": 3646.72,
+          "width": 19.22,
+          "height": 22.99
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1726.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 6.25,
+          "y": 3623.73,
+          "width": 19.22,
+          "height": 22.99
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(14)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 112.9,
+          "top": 3756.7,
+          "right": 135.98,
+          "bottom": 3770.29,
+          "width": 23.08,
+          "height": 13.59
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1850.29
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112.9,
+          "y": 3756.7,
+          "width": 23.08,
+          "height": 13.59
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(8)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 964,
+          "top": 3624.4,
+          "right": 981.6,
+          "bottom": 3642,
+          "width": 17.6,
+          "height": 17.6
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1722
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 964,
+          "y": 3624.4,
+          "width": 17.6,
+          "height": 17.6
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(15)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 346.87,
+          "top": 3394.27,
+          "right": 362.05,
+          "bottom": 3402.94,
+          "width": 15.17,
+          "height": 8.68
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1482.94
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 346.87,
+          "y": 3394.27,
+          "width": 15.17,
+          "height": 8.68
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(16)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1127.9,
+          "top": 3777,
+          "right": 1138.1,
+          "bottom": 3797.4,
+          "width": 10.2,
+          "height": 20.4
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 58.1,
+          "bottom": 1877.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1127.9,
+          "y": 3777,
+          "width": 10.2,
+          "height": 20.4
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(9)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 432.3,
+          "top": 3431.1,
+          "right": 445.7,
+          "bottom": 3444.5,
+          "width": 13.4,
+          "height": 13.4
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1524.5
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 432.3,
+          "y": 3431.1,
+          "width": 13.4,
+          "height": 13.4
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(17)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -194.14,
+          "top": 3747.64,
+          "right": -181.16,
+          "bottom": 3769.77,
+          "width": 12.98,
+          "height": 22.12
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 194.14,
+          "bottom": 1849.77
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -194.14,
+          "y": 3747.64,
+          "width": 12.98,
+          "height": 22.12
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(10)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 648.8,
+          "top": 3587.9,
+          "right": 667,
+          "bottom": 3606.1,
+          "width": 18.2,
+          "height": 18.2
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1686.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 648.8,
+          "y": 3587.9,
+          "width": 18.2,
+          "height": 18.2
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(19)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 719.46,
+          "top": 2968.74,
+          "right": 731.04,
+          "bottom": 2990.26,
+          "width": 11.58,
+          "height": 21.52
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1070.26
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 719.46,
+          "y": 2968.74,
+          "width": 11.58,
+          "height": 21.52
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(20)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 309.38,
+          "top": 2859.97,
+          "right": 323.12,
+          "bottom": 2876,
+          "width": 13.74,
+          "height": 16.03
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 956
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 309.38,
+          "y": 2859.97,
+          "width": 13.74,
+          "height": 16.03
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(11)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -114.5,
+          "top": 3149,
+          "right": -94.7,
+          "bottom": 3168.8,
+          "width": 19.8,
+          "height": 19.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 114.5,
+          "bottom": 1248.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -114.5,
+          "y": 3149,
+          "width": 19.8,
+          "height": 19.8
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(21)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1079.88,
+          "top": 3969.44,
+          "right": 1095.02,
+          "bottom": 3977.36,
+          "width": 15.15,
+          "height": 7.92
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 15.02,
+          "bottom": 2057.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1079.88,
+          "y": 3969.44,
+          "width": 15.15,
+          "height": 7.92
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(22)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1241.07,
+          "top": 3948.19,
+          "right": 1255.73,
+          "bottom": 3971.77,
+          "width": 14.65,
+          "height": 23.58
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 175.73,
+          "bottom": 2051.77
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1241.07,
+          "y": 3948.19,
+          "width": 14.65,
+          "height": 23.58
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(12)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 895.6,
+          "top": 3261.4,
+          "right": 907.4,
+          "bottom": 3273.2,
+          "width": 11.8,
+          "height": 11.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1353.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 895.6,
+          "y": 3261.4,
+          "width": 11.8,
+          "height": 11.8
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(23)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -13.29,
+          "top": 3996.18,
+          "right": 3.04,
+          "bottom": 4019.55,
+          "width": 16.34,
+          "height": 23.37
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 13.29,
+          "bottom": 2099.55
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -13.29,
+          "y": 3996.18,
+          "width": 16.34,
+          "height": 23.37
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(24)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -217.67,
+          "top": 3778.01,
+          "right": -195.08,
+          "bottom": 3804.68,
+          "width": 22.6,
+          "height": 26.67
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 217.67,
+          "bottom": 1884.68
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -217.67,
+          "y": 3778.01,
+          "width": 22.6,
+          "height": 26.67
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(13)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -173.8,
+          "top": 3501.7,
+          "right": -159.8,
+          "bottom": 3515.7,
+          "width": 14,
+          "height": 14
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 173.8,
+          "bottom": 1595.7
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -173.8,
+          "y": 3501.7,
+          "width": 14,
+          "height": 14
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(25)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 608.83,
+          "top": 3592.72,
+          "right": 625.37,
+          "bottom": 3605.68,
+          "width": 16.54,
+          "height": 12.96
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1685.68
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 608.83,
+          "y": 3592.72,
+          "width": 16.54,
+          "height": 12.96
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(26)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 430.95,
+          "top": 3498.62,
+          "right": 454.28,
+          "bottom": 3515.67,
+          "width": 23.32,
+          "height": 17.05
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1595.67
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 430.95,
+          "y": 3498.62,
+          "width": 23.32,
+          "height": 17.05
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(14)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 410.2,
+          "top": 3554.4,
+          "right": 421,
+          "bottom": 3565.2,
+          "width": 10.8,
+          "height": 10.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1645.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 410.2,
+          "y": 3554.4,
+          "width": 10.8,
+          "height": 10.8
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(27)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 663.56,
+          "top": 3532.17,
+          "right": 681.68,
+          "bottom": 3544.6,
+          "width": 18.12,
+          "height": 12.43
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1624.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 663.56,
+          "y": 3532.17,
+          "width": 18.12,
+          "height": 12.43
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(28)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 849.96,
+          "top": 3324.72,
+          "right": 864.49,
+          "bottom": 3342.74,
+          "width": 14.53,
+          "height": 18.02
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1422.74
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 849.96,
+          "y": 3324.72,
+          "width": 14.53,
+          "height": 18.02
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(15)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 900.9,
+          "top": 3479.6,
+          "right": 918.7,
+          "bottom": 3497.4,
+          "width": 17.8,
+          "height": 17.8
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1577.4
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 900.9,
+          "y": 3479.6,
+          "width": 17.8,
+          "height": 17.8
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(29)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 714.56,
+          "top": 3167.23,
+          "right": 732.65,
+          "bottom": 3187.57,
+          "width": 18.09,
+          "height": 20.35
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1267.57
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 714.56,
+          "y": 3167.23,
+          "width": 18.09,
+          "height": 20.35
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(30)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 165.16,
+          "top": 3576.61,
+          "right": 188.98,
+          "bottom": 3593.72,
+          "width": 23.81,
+          "height": 17.12
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1673.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 165.16,
+          "y": 3576.61,
+          "width": 23.81,
+          "height": 17.12
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > circle:nth-of-type(16)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -234.9,
+          "top": 3916,
+          "right": -224.3,
+          "bottom": 3926.6,
+          "width": 10.6,
+          "height": 10.6
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 234.9,
+          "bottom": 2006.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -234.9,
+          "y": 3916,
+          "width": 10.6,
+          "height": 10.6
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.917,
+        "selector": "#confetti > svg:nth-of-type(1) > rect:nth-of-type(31)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 590.73,
+          "top": 2907.51,
+          "right": 615.26,
+          "bottom": 2931.76,
+          "width": 24.53,
+          "height": 24.25
+        },
+        "containerSelector": "#confetti > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 1011.76
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 590.73,
+          "y": 2907.51,
+          "width": 24.53,
+          "height": 24.25
+        },
+        "firstSeen": 11.917,
+        "lastSeen": 11.917,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.917
+        ]
+      }
+    ],
+    "duration": 16.5,
+    "samples": [
+      0.917,
+      2.75,
+      4.583,
+      6.417,
+      8.25,
+      10.083,
+      11.917,
+      13.75,
+      15.583
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 104,
+    "truncated": true,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.917,
+      4.583,
+      8.25,
+      11.917,
+      15.583
+    ],
+    "checked": 47,
+    "passed": 47
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 132
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

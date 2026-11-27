@@ -1,0 +1,17 @@
+# Ayrı private repo
+/tik/
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+*.local.json
+.claude/settings.local.json
+
+# Bağımlılıklar / sistem
+node_modules/
+.DS_Store
+__pycache__/
+.venv/
+venv/
+.vercel/

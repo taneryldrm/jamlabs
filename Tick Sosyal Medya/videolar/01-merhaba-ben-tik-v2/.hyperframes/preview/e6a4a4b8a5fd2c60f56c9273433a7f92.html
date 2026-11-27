@@ -1,0 +1,746 @@
+1e2efacce44bd939ccd0e981c4a0b1fbd9bf3cff234a98140911a6959c7db460
+<!DOCTYPE html>
+<html lang="tr">
+  <head><script data-hf-gsap-fallback>
+(function(){
+  var cdnBase="/api/vendor/npm/gsap@3.15.0/dist/";
+  var loaded={};
+  function loadFallback(file){
+    if(loaded[file])return loaded[file];
+    return loaded[file]=new Promise(function(ok,fail){
+      var s=document.createElement("script");
+      s.src=cdnBase+file;s.hfGsapFallback=true;s.onload=ok;s.onerror=fail;
+      document.head.appendChild(s);
+    });
+  }
+  document.addEventListener("error",function(e){
+    var t=e.target;
+    if(!t||t.tagName!=="SCRIPT"||!t.src||t.hfGsapFallback||(t.hasAttribute&&t.hasAttribute("data-hf-gsap-plugin")))return;
+    var m=t.src.match(/gsap[^/]*\/dist\/(.+\.js)/);
+    if(m)loadFallback(m[1]).catch(function(){
+      reportError(new Error("GSAP could not load from "+t.src+" or "+cdnBase+m[1]+", so this preview's animations will not play."));
+    });
+  },true);
+})();
+</script>
+<meta name="hyperframes-gsap-base-url" content="/api/vendor/npm"><meta name="hf-no-path-tween">
+<meta name="hyperframes-studio-preview"><script>(function(){var seen=window.__hfPreviewErrors=[],kinds=window.__hfPreviewErrorKinds=[],known={SyntaxError:1,TypeError:1,ReferenceError:1,RangeError:1},runtime="/api/runtime.js";
+addEventListener("error",function(e){var message=e.message||String(e);seen.push(message);
+if(!document.querySelector('meta[name="hyperframes-preview-for-another-site"]'))try{parent.postMessage({source:"hf-preview",type:"preview-error",message:message},"*")}catch(_){}
+var name=e.error&&e.error.constructor&&e.error.constructor.name,path="";
+try{var url=e.filename&&new URL(e.filename,window.location.href);if(url&&url.origin===window.location.origin)path=url.pathname}catch(_){}
+kinds.push({name:known[name]===1?name:"other",origin:!path?"unknown":path===runtime?"runtime":path.indexOf("/api/projects/")===0?"project":"studio"})});})();</script>
+<script data-hyperframes-preview-runtime="1" src="/api/runtime.js"></script>
+<base href="/api/projects/01-merhaba-ben-tik-v2/preview/">
+<script type="importmap">{"imports":{"/":"/api/projects/01-merhaba-ben-tik-v2/preview/","/api/projects/01-merhaba-ben-tik-v2/preview/":"/api/projects/01-merhaba-ben-tik-v2/preview/"}}</script><style data-hf-scene-fonts="">@font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_400Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_600SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_700Bold.ttf); font-weight: 700; }
+@font-face { font-family: "Caveat"; src: url(assets/fonts/Caveat-Bold.ttf); font-weight: 700; }</style><style data-hyperframes-text-rendering="true">html,body,*{text-rendering:geometricPrecision}</style><script data-hf-after-fonts-fallback="">document.addEventListener("DOMContentLoaded", function () {
+  if (window.__hfAfterFontsClaimed) return;
+  var T = "text/hf-after-fonts";
+  var all = [].slice.call(document.querySelectorAll('script[type="text/hf-after-fonts"], script[type="text/hf-after-fonts+module"]'));
+  if (!all.length) return;
+  console.warn("[hyperframes] the runtime has no web-font gate; composition scripts run without waiting for fonts");
+  var late = function (el) { return el.type !== T || el.matches('[defer][src], [defer][data-hf-inlined-src]'); };
+  var queue = all.filter(function (el) { return !late(el); }).concat(all.filter(late));
+  (function next() {
+    var el = queue.shift();
+    if (!el) return;
+    var s = document.createElement("script");
+    for (var i = 0; i < el.attributes.length; i++) s.setAttribute(el.attributes[i].name, el.attributes[i].value);
+    if (el.type === T) s.removeAttribute("type"); else s.type = "module";
+    s.async = el.hasAttribute("async");
+    s.text = el.text;
+    var waits = s.type !== "module" && s.hasAttribute("src") && !s.async && !s.noModule;
+    if (waits) { s.addEventListener("load", next); s.addEventListener("error", next); }
+    el.replaceWith(s);
+    if (!waits) next();
+  })();
+});
+//# sourceURL=hyperframes://after-fonts-fallback</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script data-hf-inlined-src="assets/js/tik.js">(function(root) {
+  const C = {
+    blue: "#0A4FB8",
+    blueLight: "#3C82E6",
+    blueDark: "#06337A",
+    white: "#FFFFFF",
+    ink: "#0B1530",
+    dark: "#16171B",
+    green: "#2ECC71",
+    yellow: "#FFC93C",
+    blush: "#FF7FA6",
+    tongue: "#FF6B8A",
+    monster: "#8E80B0",
+    monsterDark: "#62567F",
+    monsterLight: "#B3A7CF"
+  };
+  const A = 120, B = 112, GROUND = 168;
+  let uid = 0;
+  const f = (n) => Math.round(n * 100) / 100;
+  function squircle(a, b, n = 4.2, steps = 72) {
+    let d = "";
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps * Math.PI * 2;
+      const c = Math.cos(t), s = Math.sin(t);
+      const x = a * Math.sign(c) * Math.pow(Math.abs(c), 2 / n);
+      const y = b * Math.sign(s) * Math.pow(Math.abs(s), 2 / n);
+      d += (i ? "L" : "M") + f(x) + " " + f(y);
+    }
+    return d + "Z";
+  }
+  function rng(seed) {
+    let s = seed >>> 0 || 1;
+    return () => (s = s * 1664525 + 1013904223 >>> 0) / 4294967296;
+  }
+  function capsule(len, w, color, extra = "") {
+    return `<rect x="${-w / 2}" y="${-w / 2}" width="${w}" height="${len + w / 2}" rx="${w / 2}" fill="${color}" ${extra}/>`;
+  }
+  function eye(state, x, look, side) {
+    const [lx, ly] = look;
+    const g = (inner) => `<g transform="translate(${x} -12)">${inner}</g>`;
+    const px = f(lx * 9), py = f(ly * 9);
+    const pupil = (r) => `<circle cx="${px}" cy="${py}" r="${r}" fill="${C.ink}"/>
+      <circle cx="${f(px - r * 0.38)}" cy="${f(py - r * 0.45)}" r="${f(r * 0.36)}" fill="#fff"/>
+      <circle cx="${f(px + r * 0.35)}" cy="${f(py + r * 0.3)}" r="${f(r * 0.15)}" fill="#fff" opacity=".8"/>`;
+    const white = (rx, ry) => `<ellipse rx="${rx}" ry="${ry}" fill="#fff"/>`;
+    switch (state) {
+      case "happy":
+        return g(`<path d="M-20 6 Q0 -18 20 6" fill="none" stroke="${C.ink}" stroke-width="9" stroke-linecap="round"/>`);
+      case "closed":
+        return g(`<path d="M-20 0 Q0 12 20 0" fill="none" stroke="${C.ink}" stroke-width="8" stroke-linecap="round"/>`);
+      case "wide":
+        return g(white(34, 40) + `<circle cx="${px}" cy="${py}" r="11" fill="${C.ink}"/><circle cx="${f(px - 3)}" cy="${f(py - 4)}" r="3.5" fill="#fff"/>`);
+      case "spiral": {
+        let d = "", r0 = 2;
+        for (let i = 0; i <= 40; i++) {
+          const t = i * 0.42, r = r0 + i * 0.62;
+          d += (i ? "L" : "M") + f(Math.cos(t * side) * r) + " " + f(Math.sin(t) * r);
+        }
+        return g(white(28, 32) + `<path d="${d}" fill="none" stroke="${C.ink}" stroke-width="4.5" stroke-linecap="round"/>`);
+      }
+      case "sleepy":
+        return g(white(28, 32) + pupil(15) + `<path d="M-32 -36 H32 V2 Q0 -4 -32 2 Z" fill="${C.blue}"/>
+           <path d="M-29 2 Q0 -4 29 2" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>`);
+      case "angry": {
+        const s = side;
+        return g(white(28, 32) + pupil(15) + `<path d="M${-34 * s} -40 L${34 * s} -40 L${34 * s} -6 L${-34 * s} -24 Z" fill="${C.blue}"/>
+           <path d="M${-30 * s} -22 L${30 * s} -6" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>`);
+      }
+      case "heart":
+        return g(`<path d="M0 14 C-28 -6 -18 -30 0 -14 C18 -30 28 -6 0 14Z" fill="${C.tongue}" stroke="${C.ink}" stroke-width="3"/>`);
+      default:
+        return g(white(28, 32) + pupil(16));
+    }
+  }
+  function mouth(state) {
+    const g = (inner) => `<g transform="translate(0 46)">${inner}</g>`;
+    const st = `fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"`;
+    switch (state) {
+      case "grin":
+        return g(`<path d="M-24 -6 Q0 34 24 -6 Z" fill="${C.ink}" stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M-12 14 Q0 6 12 14 Q0 24 -12 14Z" fill="${C.tongue}"/>`);
+      case "o":
+        return g(`<ellipse rx="10" ry="13" fill="${C.ink}"/><ellipse cy="6" rx="6" ry="4" fill="${C.tongue}"/>`);
+      case "yawn":
+        return g(`<ellipse rx="14" ry="18" fill="${C.ink}"/><ellipse cy="8" rx="9" ry="6" fill="${C.tongue}"/>`);
+      case "flat":
+        return g(`<path d="M-14 2 H14" ${st}/>`);
+      case "frown":
+        return g(`<path d="M-16 10 Q0 -6 16 10" ${st}/>`);
+      case "wavy":
+        return g(`<path d="M-20 4 Q-13 -4 -7 4 T7 4 T20 4" ${st}/>`);
+      case "smirk":
+        return g(`<path d="M-14 2 Q4 12 18 -6" ${st}/>`);
+      default:
+        return g(`<path d="M-18 -2 Q0 16 18 -2" ${st}/>`);
+    }
+  }
+  function tuft(glow, stretch) {
+    const id = "tg" + ++uid;
+    const glowDef = glow > 0 ? `<filter id="${id}" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="${f(6 + glow * 10)}"/></filter>` : "";
+    const path = "M-30 -6 L-10 16 L30 -30";
+    return `<g transform="translate(14 ${-B - 2}) scale(1 ${stretch}) rotate(-6)">
+      ${glowDef}
+      ${glow > 0 ? `<path d="${path}" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" opacity="${f(glow * 0.85)}" filter="url(#${id})"/>` : ""}
+      <path d="${path}" transform="translate(0 4)" fill="none" stroke="${C.blueDark}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+      <path d="${path}" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>`;
+  }
+  function svg(o = {}) {
+    const p = Object.assign({
+      eyes: "open",
+      mouth: "smile",
+      look: [0, 0],
+      armL: 20,
+      armR: 20,
+      armsFront: false,
+      squash: 1,
+      lean: 0,
+      lift: 0,
+      x: 0,
+      legs: "stand",
+      glow: 0,
+      tuftStretch: 1,
+      blush: true,
+      back: "",
+      front: "",
+      outline: 0,
+      shadow: true,
+      width: null,
+      height: null,
+      viewBox: "-220 -260 440 480",
+      bodyFront: "",
+      hands: null
+    }, o);
+    const id = ++uid;
+    const sx = f(1 / Math.sqrt(p.squash)), sy = f(p.squash);
+    const shoulder = (side, ang) => {
+      const rot = f(-side * ang);
+      return `<g transform="translate(${side * (A - 18)} 14) rotate(${rot})">
+        ${capsule(70, 32, `url(#bg${id})`, `stroke="${C.blueDark}" stroke-opacity=".5" stroke-width="2"`)}
+        <circle cx="0" cy="70" r="20" fill="${C.blue}" stroke="${C.blueDark}" stroke-opacity=".5" stroke-width="2"/>
+        <circle cx="${-side * 5}" cy="64" r="7" fill="${C.blueLight}" opacity=".45"/>
+      </g>`;
+    };
+    const arms = shoulder(-1, p.armL) + shoulder(1, p.armR);
+    let legs = "";
+    if (p.legs === "stand") {
+      legs = [-1, 1].map((s) => `<g transform="translate(${s * 46} ${B - 26})">
+        ${capsule(48, 36, C.blueDark)}
+        <ellipse cx="${s * 6}" cy="${50}" rx="26" ry="15" fill="${C.blueDark}"/></g>`).join("");
+    } else if (p.legs === "tuck") {
+      legs = [-1, 1].map((s) => `<g transform="translate(${s * 52} ${B - 22}) rotate(${s * -40})">
+        ${capsule(30, 34, C.blueDark)}<ellipse cy="32" rx="22" ry="14" fill="${C.blueDark}"/></g>`).join("");
+    }
+    const body = `<path d="${squircle(A, B)}" fill="url(#bg${id})"/>
+      <path d="${squircle(A - 8, B - 8)}" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="6"/>
+      <ellipse cx="-52" cy="-62" rx="44" ry="26" fill="#fff" opacity=".16" transform="rotate(-24 -52 -62)"/>
+      <ellipse cx="0" cy="${B - 14}" rx="${A - 26}" ry="18" fill="${C.blueDark}" opacity=".35"/>`;
+    const face = `${eye(p.eyes, -44, p.look, -1)}${eye(p.eyes, 44, p.look, 1)}
+      ${p.blush ? `<ellipse cx="-78" cy="30" rx="16" ry="9" fill="${C.blush}" opacity=".45"/><ellipse cx="78" cy="30" rx="16" ry="9" fill="${C.blush}" opacity=".45"/>` : ""}
+      ${mouth(p.mouth)}`;
+    const groundY = GROUND - 22;
+    const char = `<g transform="translate(${p.x} ${-p.lift}) translate(0 ${groundY}) rotate(${p.lean}) scale(${sx} ${sy}) translate(0 ${-groundY})">
+        ${legs}
+        ${p.armsFront ? "" : arms}
+        ${body}
+        ${tuft(p.glow, p.tuftStretch)}
+        ${face}
+        ${p.bodyFront}
+        ${p.armsFront ? arms : ""}
+        ${p.hands || ""}
+      </g>`;
+    const shadow = p.shadow ? `<ellipse cx="0" cy="${GROUND - 2}" rx="${f(110 * (1 - Math.min(p.lift, 160) / 320) * sx)}" ry="14" fill="#000" opacity="${f(0.18 * (1 - Math.min(p.lift, 160) / 260))}"/>` : "";
+    const outlineFilter = p.outline ? `<filter id="ol${id}" x="-20%" y="-20%" width="140%" height="140%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="${p.outline}" result="d"/>
+          <feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/>
+          <feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` : "";
+    const size = (p.width ? ` width="${p.width}"` : "") + (p.height ? ` height="${p.height}"` : "");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.viewBox}"${size}>
+      <defs>
+        <radialGradient id="bg${id}" cx="35%" cy="28%" r="80%">
+          <stop offset="0" stop-color="${C.blueLight}"/><stop offset=".55" stop-color="${C.blue}"/><stop offset="1" stop-color="${C.blueDark}"/>
+        </radialGradient>${outlineFilter}
+      </defs>
+      ${shadow}
+      <g ${p.outline ? `filter="url(#ol${id})"` : ""}>${p.back}${char}${p.front}</g>
+    </svg>`;
+  }
+  function monster(o = {}) {
+    const p = Object.assign({
+      eyes: "droopy",
+      mouth: "lazy",
+      lean: 0,
+      squash: 1,
+      seed: 7,
+      back: "",
+      front: "",
+      outline: 0,
+      shadow: true,
+      width: null,
+      height: null,
+      viewBox: "-260 -260 520 480",
+      look: [0, 0]
+    }, o);
+    const id = ++uid;
+    const r = rng(p.seed);
+    const n = 46;
+    let d = "";
+    for (let i = 0; i <= n; i++) {
+      const t = i / n * Math.PI * 2;
+      const bump = i % 2 ? 0 : 10 + r() * 8;
+      const rx = 170 + bump, ry = 138 + bump * 0.9;
+      const x = Math.cos(t) * rx, y = Math.sin(t) * ry * (Math.sin(t) > 0 ? 0.92 : 1);
+      d += (i ? "L" : "M") + f(x) + " " + f(y);
+    }
+    d += "Z";
+    const lx = p.look[0] * 7, ly = p.look[1] * 7;
+    const eyeAt = (x) => {
+      if (p.eyes === "closed") return `<path d="M${x - 24} -8 Q${x} 6 ${x + 24} -8" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>`;
+      if (p.eyes === "wide") return `<ellipse cx="${x}" cy="-14" rx="30" ry="34" fill="#F4F0FA"/><circle cx="${x + lx}" cy="${-12 + ly}" r="10" fill="${C.ink}"/>`;
+      if (p.eyes === "sly") return `<ellipse cx="${x}" cy="-12" rx="28" ry="24" fill="#F4F0FA"/><circle cx="${x + 8 + lx}" cy="${-6 + ly}" r="12" fill="${C.ink}"/>
+        <path d="M${x - 34} -40 H${x + 34} V-14 Q${x} -20 ${x - 34} -6Z" fill="${C.monster}"/>
+        <path d="M${x - 30} -8 Q${x} -20 ${x + 30} -14" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>`;
+      return `<ellipse cx="${x}" cy="-12" rx="28" ry="26" fill="#F4F0FA"/>
+        <circle cx="${x + lx}" cy="${-2 + ly}" r="13" fill="${C.ink}"/><circle cx="${x - 4 + lx}" cy="${-6 + ly}" r="4" fill="#fff"/>
+        <path d="M${x - 34} -42 H${x + 34} V-10 Q${x} -2 ${x - 34} -10Z" fill="${C.monster}"/>
+        <path d="M${x - 29} -10 Q${x} -2 ${x + 29} -10" fill="none" stroke="${C.ink}" stroke-width="6" stroke-linecap="round"/>`;
+    };
+    const mouths = {
+      lazy: `<path d="M-30 52 Q0 66 34 48" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>`,
+      grin: `<path d="M-40 40 Q0 92 40 40 Z" fill="${C.ink}"/><path d="M-24 44 h12 v10 h-12z M12 44 h12 v10 h-12z" fill="#F4F0FA"/>`,
+      yawn: `<ellipse cx="0" cy="56" rx="26" ry="30" fill="${C.ink}"/><ellipse cx="0" cy="72" rx="16" ry="10" fill="${C.tongue}"/>`,
+      o: `<ellipse cx="0" cy="54" rx="14" ry="16" fill="${C.ink}"/>`,
+      frown: `<path d="M-28 64 Q0 40 28 64" fill="none" stroke="${C.ink}" stroke-width="7" stroke-linecap="round"/>`
+    };
+    const sx = f(1 / Math.sqrt(p.squash)), sy = f(p.squash);
+    const fur = Array.from({ length: 26 }, (_, i) => {
+      const t = r() * Math.PI * 2, rr = 60 + r() * 90;
+      return `<path d="M${f(Math.cos(t) * rr)} ${f(Math.sin(t) * rr * 0.8)} q6 -10 12 0" fill="none" stroke="${C.monsterLight}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+    }).join("");
+    const size = (p.width ? ` width="${p.width}"` : "") + (p.height ? ` height="${p.height}"` : "");
+    const outlineFilter = p.outline ? `<filter id="ol${id}" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="${p.outline}" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>` : "";
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${p.viewBox}"${size}>
+      <defs><radialGradient id="mg${id}" cx="38%" cy="30%" r="85%">
+        <stop offset="0" stop-color="${C.monsterLight}"/><stop offset=".6" stop-color="${C.monster}"/><stop offset="1" stop-color="${C.monsterDark}"/>
+      </radialGradient>${outlineFilter}</defs>
+      ${p.shadow ? `<ellipse cx="0" cy="196" rx="190" ry="18" fill="#000" opacity=".18"/>` : ""}
+      <g ${p.outline ? `filter="url(#ol${id})"` : ""}>
+      ${p.back}
+      <g transform="translate(0 190) rotate(${p.lean}) scale(${sx} ${sy}) translate(0 -190) translate(0 40)">
+        <ellipse cx="-110" cy="140" rx="46" ry="24" fill="${C.monsterDark}"/>
+        <ellipse cx="110" cy="140" rx="46" ry="24" fill="${C.monsterDark}"/>
+        <path d="${d}" fill="url(#mg${id})"/>
+        ${fur}
+        <path d="M-120 -120 q-20 -50 10 -60 q8 30 22 40Z" fill="${C.monster}"/>
+        <path d="M120 -120 q20 -50 -10 -60 q-8 30 -22 40Z" fill="${C.monster}"/>
+        ${eyeAt(-56)}${eyeAt(56)}
+        <ellipse cx="-104" cy="26" rx="18" ry="10" fill="${C.blush}" opacity=".3"/>
+        <ellipse cx="104" cy="26" rx="18" ry="10" fill="${C.blush}" opacity=".3"/>
+        ${mouths[p.mouth] || mouths.lazy}
+      </g>
+      ${p.front}
+      </g>
+    </svg>`;
+  }
+  root.Tik = { svg, monster, colors: C, GROUND, squircle, rng };
+})(typeof window !== "undefined" ? window : globalThis);</script>
+    <script data-hf-inlined-src="assets/js/pozlar.js">(function(root) {
+  const C = Tik.colors;
+  const ink = C.ink;
+  const soundWaves = `<g transform="translate(150 -40)" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="9">
+    <path d="M0 -26 Q16 0 0 26" opacity=".95"/><path d="M22 -44 Q48 0 22 44" opacity=".7"/><path d="M46 -62 Q80 0 46 62" opacity=".45"/></g>`;
+  const soundWavesBlue = soundWaves.replace('stroke="#fff"', `stroke="${C.blue}"`);
+  function confetti(seed = 3, n = 34, spread = 210) {
+    const r = Tik.rng(seed);
+    const cols = [C.yellow, C.green, "#fff", C.blush, C.blueLight, C.yellow];
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const x = (r() - 0.5) * 2 * spread, y = -250 + r() * 300, rot = r() * 180, c = cols[i % cols.length];
+      if (i % 3 === 0) s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(5 + r() * 5).toFixed(1)}" fill="${c}"/>`;
+      else s += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(10 + r() * 8).toFixed(1)}" height="${(5 + r() * 4).toFixed(1)}" rx="2" fill="${c}" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+    }
+    return `<g>${s}</g>`;
+  }
+  const check = (x, y, s = 1, col = C.green) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="11" fill="${col}"/><path d="M-5 0 L-1.5 4 L5.5 -4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  const longList = (() => {
+    let rows = "";
+    for (let i = 0; i < 7; i++) {
+      const y = 0 + i * 30;
+      rows += check(-62, y + 14, 0.95) + `<rect x="-44" y="${y + 9}" width="${70 + i * 37 % 40}" height="9" rx="4.5" fill="#C9D3E6"/>`;
+    }
+    return `<g transform="translate(0 -6)">
+      <path d="M-86 -4 H86 V214 Q60 232 86 250 Q40 262 -10 252 Q-60 244 -86 260 Z" fill="#fff" stroke="#DCE3F0" stroke-width="3"/>
+      <rect x="-86" y="-14" width="172" height="20" rx="10" fill="#EEF2F9"/>
+      ${rows}
+      <path d="M-86 252 Q-120 262 -150 252 Q-176 244 -168 228 Q-156 214 -132 226" fill="#F4F6FB" stroke="#DCE3F0" stroke-width="3"/>
+    </g>`;
+  })();
+  const handsHoldingList = `<g>
+    <circle cx="-66" cy="72" r="20" fill="#1659C4" ${`stroke="${C.blueDark}" stroke-width="3"`}/><circle cx="66" cy="72" r="20" fill="#1659C4" ${`stroke="${C.blueDark}" stroke-width="3"`}/>
+    <circle cx="-71" cy="66" r="7" fill="${C.blueLight}" opacity=".45"/><circle cx="61" cy="66" r="7" fill="${C.blueLight}" opacity=".45"/></g>`;
+  const nightcap = `<g transform="translate(-30 -112) rotate(-18)">
+    <path d="M-70 10 Q-10 -110 90 -60 Q40 -40 64 6 Z" fill="#2F5FB4"/>
+    <path d="M-40 -34 Q10 -64 70 -50" fill="none" stroke="#fff" stroke-width="10" opacity=".55"/>
+    <path d="M-62 -6 Q0 -40 66 -14" fill="none" stroke="#fff" stroke-width="10" opacity=".55"/>
+    <rect x="-80" y="0" width="156" height="26" rx="13" fill="#fff"/>
+    <circle cx="96" cy="-60" r="18" fill="#fff"/></g>`;
+  const zz = `<g fill="#fff" font-family="Nunito, Arial, sans-serif" font-weight="900" opacity=".9">
+    <text x="128" y="-150" font-size="44">Z</text><text x="168" y="-196" font-size="32">z</text><text x="196" y="-228" font-size="22">z</text></g>`;
+  const phoneInHand = `<g transform="translate(96 70) rotate(-14)">
+    <ellipse cx="0" cy="-20" rx="70" ry="90" fill="#9FC4FF" opacity=".25"/>
+    <rect x="-30" y="-58" width="60" height="104" rx="12" fill="#1E1F25" stroke="#3A3C45" stroke-width="3"/>
+    <rect x="-24" y="-50" width="48" height="86" rx="7" fill="${C.dark}"/>
+    <circle cx="0" cy="-4" r="13" fill="${C.blue}"/><rect x="-3" y="-11" width="6" height="11" rx="3" fill="#fff"/>
+    <circle cx="20" cy="30" r="20" fill="${C.blue}"/></g>`;
+  const coffee = `<g transform="translate(-168 30)">
+    <path d="M-26 -30 H26 L20 30 Q0 38 -20 30 Z" fill="#fff"/><path d="M26 -16 q22 0 16 20 q-6 14 -20 10" fill="none" stroke="#fff" stroke-width="7"/>
+    <rect x="-26" y="-36" width="52" height="10" rx="5" fill="#E8ECF5"/>
+    <path d="M-8 -48 q-8 -12 0 -24 M8 -50 q-8 -12 0 -24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>`;
+  const steam = `<g fill="#fff" opacity=".85">
+    <circle cx="-150" cy="-140" r="16"/><circle cx="-172" cy="-160" r="11"/><circle cx="-160" cy="-186" r="8"/>
+    <circle cx="150" cy="-140" r="16"/><circle cx="172" cy="-160" r="11"/><circle cx="160" cy="-186" r="8"/></g>`;
+  const armSt = `stroke="${C.blueDark}" stroke-width="3"`;
+  const crossedArms = `<g transform="translate(0 6)">
+    <rect x="-112" y="62" width="176" height="38" rx="19" fill="#1659C4" ${armSt} transform="rotate(-8 -24 81)"/>
+    <rect x="-64" y="66" width="176" height="38" rx="19" fill="#0E4DB0" ${armSt} transform="rotate(8 24 85)"/>
+    <ellipse cx="-16" cy="80" rx="60" ry="8" fill="${C.blueDark}" opacity=".25"/>
+    <circle cx="74" cy="68" r="19" fill="#1659C4" ${armSt}/><circle cx="-74" cy="72" r="19" fill="#0E4DB0" ${armSt}/></g>`;
+  const cheekHands = `<g><circle cx="-90" cy="30" r="22" fill="#1659C4" ${armSt}/><circle cx="90" cy="30" r="22" fill="#1659C4" ${armSt}/>
+    <circle cx="-96" cy="24" r="7" fill="${C.blueLight}" opacity=".45"/><circle cx="96" cy="24" r="7" fill="${C.blueLight}" opacity=".45"/></g>`;
+  const surpriseMarks = `<g stroke="#fff" stroke-width="9" stroke-linecap="round">
+    <path d="M-150 -170 L-176 -206"/><path d="M-120 -196 L-128 -238"/><path d="M150 -170 L176 -206"/><path d="M120 -196 L128 -238"/></g>`;
+  const stars = `<g fill="${C.yellow}">${[[-120, -160, 1], [110, -190, 0.8], [0, -230, 0.7], [160, -110, 0.6]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -18 L5 -5 L18 -5 L8 3 L12 17 L0 8 L-12 17 L-8 3 L-18 -5 L-5 -5Z"/>`).join("")}</g>`;
+  const giantPhone = `<g transform="translate(0 36)">
+    <rect x="-150" y="-10" width="300" height="250" rx="34" fill="#1E1F25" stroke="#3A3C45" stroke-width="5"/>
+    <rect x="-136" y="4" width="272" height="236" rx="24" fill="${C.dark}"/>
+    <text x="-112" y="44" fill="${C.blue}" font-family="Nunito, Arial, sans-serif" font-weight="900" font-size="26">tik</text>
+    <text x="-66" y="44" fill="#fff" font-family="Nunito, Arial, sans-serif" font-weight="700" font-size="20">\xB7 Bug\xFCn</text>
+    <rect x="-112" y="62" width="224" height="8" rx="4" fill="${C.blue}"/>
+    <circle cx="0" cy="140" r="56" fill="${C.blue}" opacity=".22"/><circle cx="0" cy="140" r="42" fill="${C.blue}"/>
+    <rect x="-9" y="116" width="18" height="30" rx="9" fill="#fff"/><path d="M-17 138 q17 22 34 0 M0 156 v10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    </g>`;
+  const P = {
+    "01-profil-el-salliyor": { label: "Profil \xB7 el sall\u0131yor", tik: { eyes: "open", mouth: "grin", armR: 138, armL: 22, look: [0.1, 0] }, bg: C.blue },
+    "02-dinliyor": { label: "Dinliyor", tik: { eyes: "open", mouth: "o", armR: 128, armL: 18, lean: 7, look: [0.8, -0.2], front: soundWaves } },
+    "03-saskin": { label: "\u015Ea\u015Fk\u0131n", tik: { eyes: "wide", mouth: "o", armL: 0, armR: 0, tuftStretch: 1.35, squash: 1.06, hands: cheekHands, front: surpriseMarks } },
+    "04-liste": { label: "Uzun liste, gururlu", tik: { eyes: "happy", mouth: "grin", armL: 30, armR: 30, tuftStretch: 1.1, bodyFront: `<g transform="translate(0 80) scale(.62)">${longList}</g>`, hands: handsHoldingList, look: [0, 0] } },
+    "05-bayilmis": { label: 'Bay\u0131lm\u0131\u015F ("yar\u0131n yapar\u0131m")', tik: { eyes: "spiral", mouth: "wavy", armL: 160, armR: 120, lean: -84, x: 140, lift: 100, legs: "stand", front: stars, shadow: false } },
+    "06-sinirli": { label: "Sinirli, kollar kavu\u015Fturulmu\u015F", tik: { eyes: "angry", mouth: "frown", armL: 0, armR: 0, hands: crossedArms, front: steam, squash: 0.97 } },
+    "07-uykulu": { label: "Uykulu, pijamal\u0131", tik: { eyes: "sleepy", mouth: "yawn", armL: 10, armR: 60, back: zz, bodyFront: nightcap, hands: phoneInHand, look: [0.4, 0.5] }, bg: "#1A2340" },
+    "08-kutlama": { label: "Kutlama \xB7 tik!", tik: { eyes: "happy", mouth: "grin", armL: 160, armR: 165, lift: 70, legs: "tuck", glow: 1, squash: 1.08, back: confetti(5) } },
+    "09-telefonla": { label: "Dev telefonun \xFCst\xFCnde", tik: { eyes: "open", mouth: "grin", armL: 40, armR: 132, lift: 126, legs: "tuck", look: [0.3, 0.5], back: "", shadow: false, squash: 0.94 }, scene: giantPhone, viewBox: "-220 -300 440 600" },
+    "10-kahveli": { label: "Kahveli, Pazartesi sabah\u0131", tik: { eyes: "happy", mouth: "smile", armL: 48, armR: 24, front: coffee } },
+    "canavar": { label: "Erteleme Canavar\u0131", monster: { eyes: "droopy", mouth: "lazy" } }
+  };
+  function render(name, opts = {}) {
+    const p = P[name];
+    if (!p) throw new Error("poz yok: " + name);
+    if (p.monster) return Tik.monster(Object.assign({}, p.monster, opts));
+    const o = Object.assign({}, p.tik, opts);
+    if (p.scene) {
+      o.viewBox = p.viewBox;
+      o.back = p.scene + (o.back || "");
+    }
+    return Tik.svg(o);
+  }
+  root.TikPoz = { poses: P, render, confetti, soundWaves, soundWavesBlue, longList, check, giantPhone, coffee, stars };
+})(typeof window !== "undefined" ? window : globalThis);</script>
+    <script data-hf-inlined-src="assets/js/tik-anim.js">(function(root) {
+  const E = {
+    linear: (x) => x,
+    inQuad: (x) => x * x,
+    outQuad: (x) => 1 - (1 - x) * (1 - x),
+    inOut: (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2,
+    outCubic: (x) => 1 - Math.pow(1 - x, 3),
+    inCubic: (x) => x * x * x,
+    outBack: (x) => {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    },
+    outElastic: (x) => x === 0 || x === 1 ? x : Math.pow(2, -10 * x) * Math.sin((x * 10 - 0.75) * (2 * Math.PI / 3)) + 1
+  };
+  function track(keys) {
+    return (t) => {
+      if (t <= keys[0][0]) return keys[0][1];
+      for (let i = 1; i < keys.length; i++) {
+        const [t1, v1, e] = keys[i];
+        if (t <= t1) {
+          const [t0, v0] = keys[i - 1];
+          const x = (t - t0) / (t1 - t0 || 1);
+          return v0 + (v1 - v0) * (E[e || "inOut"] || E.inOut)(x);
+        }
+      }
+      return keys[keys.length - 1][1];
+    };
+  }
+  function step(keys) {
+    return (t) => {
+      let v = keys[0][1];
+      for (const [k, val] of keys) if (t >= k) v = val;
+      return v;
+    };
+  }
+  function blink(times, dur = 0.1) {
+    return (t) => times.some((b) => t >= b && t < b + dur);
+  }
+  function confetti(t, t0, opts = {}) {
+    const dt = t - t0;
+    if (dt < 0 || dt > (opts.life || 3.2)) return "";
+    const { x = 540, y = 900, n = 70, seed = 11, w = 1080, h = 1920 } = opts;
+    const cols = ["#FFC93C", "#2ECC71", "#FFFFFF", "#FF7FA6", "#3C82E6"];
+    let s = 1 + seed, r = () => (s = s * 1664525 + 1013904223 >>> 0) / 4294967296;
+    let out = "";
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (r() - 0.5) * 2.6, sp = 900 + r() * 1300;
+      const vx = Math.cos(a) * sp, vy = Math.sin(a) * sp;
+      const drag = 1.6;
+      const k = (1 - Math.exp(-drag * dt)) / drag;
+      const px = x + vx * k + Math.sin(dt * 6 + i) * 18;
+      const py = y + vy * k + 900 * dt * dt * 0.6;
+      const rot = (i * 47 + dt * (200 + r() * 500)) % 360;
+      const op = Math.max(0, Math.min(1, ((opts.life || 3.2) - dt) / 0.6));
+      const c = cols[i % cols.length], sz = 12 + r() * 12;
+      out += i % 3 === 0 ? `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(sz / 2.4).toFixed(1)}" fill="${c}" opacity="${op.toFixed(2)}"/>` : `<rect x="${(px - sz / 2).toFixed(1)}" y="${(py - sz / 4).toFixed(1)}" width="${sz.toFixed(1)}" height="${(sz / 2).toFixed(1)}" rx="2" fill="${c}" opacity="${op.toFixed(2)}" transform="rotate(${rot.toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})"/>`;
+    }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${out}</svg>`;
+  }
+  root.TikAnim = { track, step, blink, confetti, ease: E };
+})(typeof window !== "undefined" ? window : globalThis);</script>
+    <style>
+      /* Uygulamanın açık teması */
+      :root {
+        --ground: #EEF2F7; --surface: #FFFFFF; --ink: #0F172A; --muted: #64748B; --line: #E2E8F0;
+        --accent: #054EB3; --accent-soft: #E3EBF7;
+        --font-ui: "Hanken Grotesk", sans-serif; --font-hand: "Caveat", cursive;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-ui); color: var(--ink); overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      #bg { background: radial-gradient(900px 900px at 50% 45%, #F7F9FC, var(--ground) 70%); }
+
+      /* Hook: ilk karede okunan vaat */
+      #hook { inset: auto; left: 120px; top: 310px; width: 768px; text-align: center; line-height: 1.05; }
+      #hook .l1 { display: block; font-weight: 600; font-size: 76px; letter-spacing: -0.02em; }
+      #hook .l2 { display: inline-block; font-family: var(--font-hand); font-weight: 700; font-size: 124px; color: var(--accent); line-height: 0.85; }
+      #hook .l3 { display: inline-block; font-weight: 600; font-size: 76px; letter-spacing: -0.02em; margin-left: 26px; }
+
+      /* Söylenen işler, el yazısıyla */
+      #words { z-index: 4; }
+      #words .wd { position: absolute; left: 0; top: 0; font-family: var(--font-hand); font-weight: 700; font-size: 84px; color: #5B6577; white-space: nowrap; }
+
+      /* Uygulama kartı */
+      #card { inset: auto; left: 120px; top: 300px; width: 768px; z-index: 3; background: var(--surface); border: 2px solid var(--line); border-radius: 48px; box-shadow: 0 30px 70px -40px rgba(15, 23, 42, .35); overflow: hidden; }
+      #card .head { display: flex; align-items: center; justify-content: space-between; padding: 32px 40px 24px; border-bottom: 2px solid var(--line); }
+      #card .day { display: flex; align-items: center; gap: 16px; font-size: 48px; font-weight: 700; }
+      #card .day i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); }
+      #card .pill { background: var(--accent-soft); color: var(--accent); font-size: 32px; font-weight: 600; padding: 8px 28px; border-radius: 999px; }
+      #card .row { display: flex; align-items: center; gap: 28px; padding: 18px 40px; border-bottom: 2px solid var(--line); }
+      #card .row:last-child { border-bottom: 0; }
+      #card .cb { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 4px solid #94A3B8; }
+      #card .ti { font-size: 42px; font-weight: 400; }
+      #card .me { margin-top: 2px; font-size: 30px; color: var(--muted); }
+      #card .me b { font-weight: 600; color: var(--accent); }
+
+      #tik { inset: auto; left: 0; top: 0; width: 600px; height: 654px; transform-origin: 0 0; z-index: 5; }
+      #tik svg { width: 600px; height: 654px; display: block; }
+      #confetti { z-index: 6; }
+      #confetti svg { width: 1080px; height: 1920px; display: block; }
+
+      /* Bitiş kartı */
+      #endmark { inset: auto; left: 120px; top: 330px; width: 768px; display: flex; flex-direction: column; align-items: center; }
+      #endmark svg { width: 200px; height: 200px; }
+      #end-1 { margin-top: 56px; font-weight: 600; font-size: 96px; letter-spacing: -0.02em; text-align: center; line-height: 1.05; }
+      #end-2 { font-family: var(--font-hand); font-weight: 700; font-size: 124px; color: var(--accent); line-height: 0.95; text-align: center; }
+
+      #badges { margin-top: 44px; display: flex; gap: 24px; align-items: center; }
+      #b-apple { height: 84px; width: auto; display: block; }
+      #b-google { width: 282px; height: 84px; overflow: hidden; display: block; }
+      #b-google img { height: 125px; width: auto; margin: -20.5px 0 0 -20.5px; display: block; }
+
+      /* Altyazılar: Instagram'ın sağ buton şeridinden uzak */
+      #caps { inset: auto; left: 120px; top: 1170px; width: 660px; height: 76px; z-index: 7; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; }
+      .cap span.box { background: var(--ink); color: #fff; font-weight: 600; font-size: 42px; padding: 10px 30px 14px; border-radius: 22px; display: inline-flex; gap: 12px; }
+      .cap .w { opacity: 0.45; }
+      .cap .w.on { opacity: 1; }
+      .cap.tik span.box { background: var(--accent); }
+    </style>
+  
+<meta name="hyperframes-project-signature" content="95fbd045d1968570f254e164">
+</head>
+  <body>
+    <div data-hf-id="hf-dtnq" id="root" data-composition-id="main" data-start="0" data-duration="13.4" data-width="1080" data-height="1920">
+      <div data-hf-id="hf-025z" id="bg" class="clip" data-start="0" data-duration="13.4" data-track-index="0"></div>
+
+      <div data-hf-id="hf-kjx6" id="hook" class="clip" data-start="0" data-duration="5.25" data-track-index="1">
+        <span data-hf-id="hf-7z0p" class="l1" id="hook-1">Yapılacaklar listeni</span><span data-hf-id="hf-rnuo" class="l2" id="hook-2">hiç yazmadan</span><span data-hf-id="hf-clrd" class="l3" id="hook-3">yap.</span>
+      </div>
+
+      <div data-hf-id="hf-bpdo" id="words" class="clip" data-start="0" data-duration="4.5" data-track-index="2" data-layout-allow-overlap="">
+        <span data-hf-id="hf-q0jz" class="wd" id="wd0">dişçi</span>
+        <span data-hf-id="hf-y2se" class="wd" id="wd1">spor</span>
+        <span data-hf-id="hf-cnib" class="wd" id="wd2">rapor</span>
+      </div>
+
+      <div data-hf-id="hf-rym8" id="card" class="clip" data-start="5.13" data-duration="5.07" data-track-index="3">
+        <div data-hf-id="hf-z992" class="head"><span data-hf-id="hf-4p1c" class="day"><i data-hf-id="hf-wt6k"></i>Yarın</span><span data-hf-id="hf-mf98" class="pill" id="pill">0 plan</span></div>
+        <div data-hf-id="hf-m3bn" class="row" id="row1"><span data-hf-id="hf-3rhy" class="cb"></span><div data-hf-id="hf-yeow"><div data-hf-id="hf-jeul" class="ti">Dişçiye git</div><div data-hf-id="hf-nz7f" class="me">Yarın · Sağlık</div></div></div>
+        <div data-hf-id="hf-dffs" class="row" id="row2"><span data-hf-id="hf-d8pm" class="cb"></span><div data-hf-id="hf-y7yw"><div data-hf-id="hf-efvm" class="ti">Spora git</div><div data-hf-id="hf-t8fv" class="me"><b data-hf-id="hf-ufrj">dişçiden sonra</b> · Spor</div></div></div>
+        <div data-hf-id="hf-e73l" class="row" id="row3"><span data-hf-id="hf-dn0n" class="cb"></span><div data-hf-id="hf-x11t"><div data-hf-id="hf-bwcg" class="ti">Raporu bitir</div><div data-hf-id="hf-x6je" class="me">Cuma · İş</div></div></div>
+      </div>
+
+      <div data-hf-id="hf-t4fo" id="endmark" class="clip" data-start="10.2" data-duration="3.2" data-track-index="4">
+        <svg data-hf-id="hf-47vy" id="end-logo" viewBox="282 56 458 458" aria-label="tik">
+          <defs data-hf-id="hf-mh0t"><lineargradient data-hf-id="hf-jt51" id="lg" x1="0" y1="0" x2="0" y2="1"><stop data-hf-id="hf-ewlu" offset="0" stop-color="#0660D2" /><stop data-hf-id="hf-b54s" offset="1" stop-color="#013C9C" /></lineargradient></defs>
+          <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#lg)&quot;,&quot;after&quot;:&quot;url(#lg)&quot;}]" data-hf-id="hf-azku" x="282" y="56" width="458" height="458" rx="103" fill="url(#lg)" />
+          <g data-hf-id="hf-l83f" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+            <path data-hf-id="hf-aoe1" d="M404 248V344Q404 370 430 370H438" stroke-width="28" /><path data-hf-id="hf-c2n2" d="M376 278H440" stroke-width="20" />
+            <path data-hf-id="hf-rtxd" d="M488 282V370" stroke-width="28" /><path data-hf-id="hf-3tpf" d="M474 224L490 238L528 194" stroke-width="22" />
+            <path data-hf-id="hf-duab" d="M552 236V368" stroke-width="28" /><path data-hf-id="hf-2iyk" d="M557 323L614 278" stroke-width="28" /><path data-hf-id="hf-pv3d" d="M569 322L616 370" stroke-width="28" />
+          </g>
+        </svg>
+        <div data-hf-id="hf-jfki" id="end-1">Konuş,</div>
+        <div data-hf-id="hf-agax" id="end-2">tik planlasın.</div>
+        <div data-hf-id="hf-2pwd" id="badges"><img loading="lazy" data-hf-preview-lazy data-hf-render-id="b-apple" data-hf-id="hf-pptm" id="b-apple" src="assets/rozet/app-store-en.svg" alt="App Store'dan indirin"><span data-hf-id="hf-ix15" id="b-google" data-layout-allow-overflow=""><img loading="lazy" data-hf-preview-lazy data-hf-render-id="hf-media-1" data-hf-id="hf-w4tr" src="assets/rozet/google-play-en.png" alt="Google Play'den alın"></span></div>
+      </div>
+
+      <div data-hf-id="hf-jmv3" id="tik" class="clip" data-start="0" data-duration="13.4" data-track-index="5" data-layout-allow-overlap=""></div>
+      <div data-hf-id="hf-98z1" id="confetti" class="clip" data-start="0" data-duration="13.4" data-track-index="6" data-layout-allow-overlap="" data-layout-allow-overflow=""></div>
+
+      <div data-hf-id="hf-d8sr" id="caps" class="clip" data-start="0" data-duration="13.4" data-track-index="7" data-track-kind="captions">
+        <div data-hf-id="hf-uuom" class="cap" data-t="0.24,1.56"><span data-hf-id="hf-2l5s" class="box"><span data-hf-id="hf-9tyh" class="w" data-s="0.25">Yarın</span><span data-hf-id="hf-wpkt" class="w" data-s="0.53">dişçiye</span><span data-hf-id="hf-darb" class="w" data-s="0.93">gideceğim,</span></span></div>
+        <div data-hf-id="hf-vzzc" class="cap" data-t="1.58,2.44"><span data-hf-id="hf-qahk" class="box"><span data-hf-id="hf-fxpi" class="w" data-s="1.58">sonra</span><span data-hf-id="hf-8opq" class="w" data-s="1.9">spora.</span></span></div>
+        <div data-hf-id="hf-783s" class="cap" data-t="2.46,3.36"><span data-hf-id="hf-p3kh" class="box"><span data-hf-id="hf-a5xs" class="w" data-s="2.47">Bir de</span><span data-hf-id="hf-8foy" class="w" data-s="2.85">cumaya</span><span data-hf-id="hf-r57f" class="w" data-s="3.17">kadar</span></span></div>
+        <div data-hf-id="hf-hrn0" class="cap" data-t="3.38,4.95"><span data-hf-id="hf-phvi" class="box"><span data-hf-id="hf-1kmu" class="w" data-s="3.41">o</span><span data-hf-id="hf-ym4b" class="w" data-s="3.51">raporu</span><span data-hf-id="hf-tliy" class="w" data-s="3.87">bitirmem</span><span data-hf-id="hf-m8pk" class="w" data-s="4.34">lazım!</span></span></div>
+        <div data-hf-id="hf-2spu" class="cap tik" data-t="5.08,6.25"><span data-hf-id="hf-oayf" class="box"><span data-hf-id="hf-g222" class="w" data-s="5.08">Hepsini</span><span data-hf-id="hf-8t5p" class="w" data-s="5.54">yakaladım!</span></span></div>
+        <div data-hf-id="hf-lp6t" class="cap tik" data-t="6.9,7.98"><span data-hf-id="hf-op9g" class="box"><span data-hf-id="hf-s4gq" class="w" data-s="6.9">Merhaba,</span><span data-hf-id="hf-16cd" class="w" data-s="7.48">ben</span><span data-hf-id="hf-mdf8" class="w" data-s="7.65">tik!</span></span></div>
+        <div data-hf-id="hf-suww" class="cap tik" data-t="8.0,8.82"><span data-hf-id="hf-nicd" class="box"><span data-hf-id="hf-15m5" class="w" data-s="8.04">Sen</span><span data-hf-id="hf-0iuw" class="w" data-s="8.44">söyle,</span></span></div>
+        <div data-hf-id="hf-r2gx" class="cap tik" data-t="8.83,9.85"><span data-hf-id="hf-nwne" class="box"><span data-hf-id="hf-v6z1" class="w" data-s="8.85">ben</span><span data-hf-id="hf-gbee" class="w" data-s="9.07">planlayayım.</span></span></div>
+      </div>
+
+      <audio data-hf-render-id="a-muzik" data-hf-id="hf-fvbl" id="a-muzik" class="clip" src="assets/ses/muzik.mp3" data-start="0" data-duration="13.4" data-track-index="10" data-volume="0.2" data-end="13.4"></audio>
+      <audio data-hf-render-id="a-user" data-hf-id="hf-c4xm" id="a-user" class="clip" src="assets/ses/kullanici3.mp3" data-start="0.25" data-duration="4.64" data-track-index="11" data-volume="1" data-end="4.89"></audio>
+      <audio data-hf-render-id="a-tik3" data-hf-id="hf-v92i" id="a-tik3" class="clip" src="assets/ses/tik3.mp3" data-start="5.08" data-duration="1.09" data-track-index="11" data-volume="1" data-end="6.17"></audio>
+      <audio data-hf-render-id="a-tik2" data-hf-id="hf-jd4s" id="a-tik2" class="clip" src="assets/ses/tik2.mp3" data-start="6.9" data-duration="2.93" data-track-index="11" data-volume="1" data-end="9.83"></audio>
+      <audio data-hf-render-id="s-pop1" data-hf-id="hf-bu5d" id="s-pop1" class="clip" src="assets/ses/pop.mp3" data-start="1.3" data-duration="0.72" data-track-index="12" data-volume="0.35" data-end="2.02"></audio>
+      <audio data-hf-render-id="s-pop2" data-hf-id="hf-48xf" id="s-pop2" class="clip" src="assets/ses/pop.mp3" data-start="2.6" data-duration="0.72" data-track-index="13" data-volume="0.35" data-end="3.3200000000000003"></audio>
+      <audio data-hf-render-id="s-pop3" data-hf-id="hf-cy4e" id="s-pop3" class="clip" src="assets/ses/pop.mp3" data-start="4.25" data-duration="0.72" data-track-index="12" data-volume="0.35" data-end="4.97"></audio>
+      <audio data-hf-render-id="s-whoosh" data-hf-id="hf-pbx6" id="s-whoosh" class="clip" src="assets/ses/whoosh-short.mp3" data-start="5.13" data-duration="0.57" data-track-index="14" data-volume="0.45" data-end="5.7"></audio>
+      <audio data-hf-render-id="s-tik1" data-hf-id="hf-uw0f" id="s-tik1" class="clip" src="assets/ses/tik.wav" data-start="5.43" data-duration="0.32" data-track-index="15" data-volume="0.9" data-end="5.75"></audio>
+      <audio data-hf-render-id="s-tik2" data-hf-id="hf-adbk" id="s-tik2" class="clip" src="assets/ses/tik.wav" data-start="5.73" data-duration="0.32" data-track-index="16" data-volume="0.9" data-end="6.050000000000001"></audio>
+      <audio data-hf-render-id="s-tik3" data-hf-id="hf-f5qu" id="s-tik3" class="clip" src="assets/ses/tik.wav" data-start="6.03" data-duration="0.32" data-track-index="15" data-volume="0.9" data-end="6.3500000000000005"></audio>
+      <audio data-hf-render-id="s-sparkle" data-hf-id="hf-catk" id="s-sparkle" class="clip" src="assets/ses/sparkle.mp3" data-start="6.43" data-duration="1.8" data-track-index="12" data-volume="0.45" data-end="8.23"></audio>
+      <audio data-hf-render-id="s-pop" data-hf-id="hf-mex5" id="s-pop" class="clip" src="assets/ses/pop.mp3" data-start="10.3" data-duration="0.72" data-track-index="13" data-volume="0.6" data-end="11.020000000000001"></audio>
+    </div>
+
+    
+  <script type="text/hf-after-fonts">window.__timelines = window.__timelines || {};
+const T = { CATCH: [1.3, 2.6, 4.25], ROWS: [5.43, 5.73, 6.03], CELEB: 6.45, TIK3: 5.08, TIK2: 6.9, END: 10.2, TOTAL: 13.4, SPEECH_END: 4.98 };
+const TR = TikAnim.track, ST = TikAnim.step;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ease = { inC: (x) => x * x * x, outB: (x) => {
+  const c = 1.70158;
+  return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2);
+} };
+const W = [[250, 640, 0.53, T.CATCH[0]], [790, 640, 1.9, T.CATCH[1]], [250, 760, 3.51, T.CATCH[2]]];
+const wEls = W.map((_, i) => document.getElementById("wd" + i));
+const HAND = [540, 930];
+function renderWords(t) {
+  W.forEach(([bx, by, said, caught], i) => {
+    const el = wEls[i];
+    const a = clamp((t - said) / 0.3, 0, 1);
+    let x = bx + Math.sin(t * 1.3 + i * 1.9) * 10, y = by + Math.cos(t * 1.1 + i * 2.4) * 8;
+    let sc = t < said ? 0 : 0.5 + 0.5 * ease.outB(a), rot = Math.sin(t * 0.9 + i) * 6, op = t < said ? 0 : 1;
+    const lit = t >= caught - 0.32;
+    el.style.color = lit ? "#054EB3" : "#5B6577";
+    const f = clamp((t - (caught - 0.3)) / 0.3, 0, 1), e = ease.inC(f);
+    x += (HAND[0] - x) * e;
+    y += (HAND[1] - y) * e;
+    sc *= 1 - 0.8 * e;
+    rot *= 1 - e;
+    if (t >= caught) op = 0;
+    el.style.opacity = op;
+    el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+  });
+}
+const C = T.CATCH, R = T.ROWS, E = T.END, K = T.CELEB;
+const catchArm = (base, up) => C.flatMap((c) => [[c - 0.2, base], [c - 0.02, up, "outQuad"], [c + 0.22, base]]);
+const tk = {
+  ground: TR([[0, 1135], [5.03, 1135], [5.33, 1180, "inOut"], [E - 0.1, 1180], [E + 0.45, 1236, "inOut"]]),
+  sc: TR([[0, 0.92], [5.03, 0.92], [5.33, 0.58, "inOut"], [E - 0.1, 0.58], [E + 0.45, 0.42, "inOut"]]),
+  squash: TR([
+    [0, 1],
+    ...C.flatMap((c) => [[c - 0.06, 1], [c + 0.02, 0.9], [c + 0.14, 1.04], [c + 0.24, 1]]),
+    [K - 0.14, 1],
+    [K - 0.04, 0.82],
+    [K + 0.06, 1.12, "outQuad"],
+    [K + 0.42, 1.04],
+    [K + 0.54, 0.86],
+    [K + 0.68, 1]
+  ]),
+  lift: TR([[0, 0], [K - 0.04, 0], [K + 0.22, 130, "outQuad"], [K + 0.54, 0, "inQuad"], [99, 0]]),
+  armR: TR([[0, 128], ...catchArm(128, 158), [4.98, 128], [K - 0.12, 60], [K, 165, "outBack"], [K + 1.2, 165], [T.TIK2 + 0.6, 60], [E, 60], [E + 0.4, 140, "outBack"], [99, 140]]),
+  armL: TR([[0, 18], ...catchArm(18, 70), [K - 0.12, 30], [K, 160, "outBack"], [K + 1.2, 160], [T.TIK2 + 0.6, 30], [99, 30]]),
+  lean: TR([[0, 7], [4.98, 7], [5.23, 0], [99, 0]]),
+  glow: TR([[0, 0], [K - 0.02, 0], [K + 0.06, 1, "outQuad"], [K + 1.3, 0.4], [99, 0.4]]),
+  legs: ST([[0, "stand"], [K - 0.04, "tuck"], [K + 0.54, "stand"]]),
+  eyes: ST([[0, "open"], ...C.flatMap((c) => [[c, "happy"], [c + 0.25, "open"]]), [5.08, "happy"], [5.58, "open"], [K - 0.1, "happy"], [T.TIK2 + 0.2, "open"], [E, "happy"]])
+};
+function look(t) {
+  for (let i = W.length - 1; i >= 0; i--) {
+    const [bx, by, said, caught] = W[i];
+    if (t >= said && t < caught) return [bx < 540 ? -0.85 : 0.85, by < 750 ? -0.45 : 0.1];
+  }
+  return [0, 0];
+}
+const SPEECH = [[T.TIK3, [[0, 0.407], [0.458, 1.085]]], [T.TIK2, [[0, 0.542], [0.576, 0.678], [0.746, 1.017], [1.136, 1.492], [1.536, 1.898], [1.949, 2.102], [2.169, 2.644]]]];
+function mouth(t) {
+  for (const [o, ws] of SPEECH) for (const [s, e] of ws) if (t >= o + s && t < o + e) return Math.floor((t - o - s) * 11) % 2 ? "o" : "grin";
+  if (C.some((c) => t >= c && t < c + 0.3)) return "grin";
+  if (t >= K - 0.1) return "grin";
+  return t < T.SPEECH_END ? "o" : "smile";
+}
+const BLINKS = TikAnim.blink([2, 3.8, 9.4, 11.6]);
+const tikEl = document.getElementById("tik"), confEl = document.getElementById("confetti");
+function renderTik(t) {
+  let eyes = tk.eyes(t);
+  if (BLINKS(t) && eyes === "open") eyes = "closed";
+  let armR = tk.armR(t);
+  if (t > E + 0.4) armR += Math.sin((t - E - 0.4) * 9) * 16;
+  const bob = t < E ? Math.sin(t * 3.1) * 6 : 0;
+  const listening = t < T.SPEECH_END;
+  tikEl.innerHTML = Tik.svg({
+    eyes,
+    mouth: mouth(t),
+    look: look(t),
+    armL: tk.armL(t),
+    armR,
+    lean: tk.lean(t),
+    squash: tk.squash(t),
+    lift: tk.lift(t),
+    legs: tk.legs(t),
+    glow: tk.glow(t),
+    front: listening ? TikPoz.soundWavesBlue : ""
+  });
+  const s = tk.sc(t);
+  tikEl.style.transform = `translate(${(540 - 300 * s).toFixed(1)}px, ${(tk.ground(t) - 583 * s + bob).toFixed(1)}px) scale(${s.toFixed(3)})`;
+  confEl.innerHTML = TikAnim.confetti(t, K, { x: 540, y: 820, n: 80, seed: 6 });
+}
+const pillEl = document.getElementById("pill");
+function renderAt(t) {
+  renderWords(t);
+  renderTik(t);
+  pillEl.textContent = R.filter((r) => t >= r).length + " plan";
+}
+window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+const tl = gsap.timeline({ paused: true });
+const clock = { t: 0 };
+tl.to(clock, { t: T.TOTAL, duration: T.TOTAL, ease: "none", onUpdate: () => renderAt(tl.time()) }, 0);
+tl.fromTo("#hook-2", { rotation: -3, scale: 0.94 }, { rotation: 2, scale: 1, duration: 0.45, ease: "back.out(2)" }, 0);
+tl.to("#hook-2", { rotation: -2, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.45);
+tl.to("#hook-1, #hook-2, #hook-3", { y: -50, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.04 }, 4.9);
+tl.fromTo("#card", { y: -50, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 5.13);
+["#row1", "#row2", "#row3"].forEach((id, i) => {
+  tl.fromTo(id, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)" }, R[i] - 0.05);
+  tl.fromTo(`${id} .cb`, { scale: 0.4 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, R[i] - 0.05);
+  tl.fromTo("#pill", { scale: 1 }, { scale: 1.14, duration: 0.08, yoyo: true, repeat: 1 }, R[i]);
+});
+tl.to("#card", { y: -60, opacity: 0, duration: 0.35, ease: "power2.in" }, E - 0.35);
+tl.fromTo("#end-logo", { scale: 0.5, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, E + 0.05);
+tl.fromTo("#end-1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, E + 0.3);
+tl.fromTo("#end-2", { y: 40, opacity: 0, rotation: -3 }, { y: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, E + 0.45);
+tl.fromTo("#b-apple, #b-google", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.1 }, E + 0.7);
+document.querySelectorAll(".cap").forEach((g) => {
+  const [s, e] = g.dataset.t.split(",").map(Number);
+  tl.fromTo(g, { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(2.5)" }, Math.max(0, s - 0.04));
+  g.querySelectorAll(".w").forEach((w) => tl.set(w, { className: "w on" }, +w.dataset.s));
+  tl.to(g, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.02);
+});
+window.__timelines["main"] = tl;
+renderAt(0);</script></body>
+</html>

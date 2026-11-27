@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { SCENES } from './sahneler.js';
+
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1080), H = +(q.get('h') || 1920), name = q.get('scene') || 'lineup';
+await document.fonts.load('700 40px "Hanken Grotesk"').catch(() => {});
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+scene.environmentIntensity = .55;
+const camera = new THREE.PerspectiveCamera(30, W / H, .05, 200);
+
+const cfg = SCENES[name](scene, camera, { W, H });
+camera.updateProjectionMatrix();
+
+if (cfg && cfg.focus) {
+  const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+  const comp = new EffectComposer(renderer, rt);
+  comp.addPass(new RenderPass(scene, camera));
+  comp.addPass(new BokehPass(scene, camera, { focus: cfg.focus, aperture: cfg.aperture ?? .004, maxblur: cfg.maxblur ?? .012 }));
+  comp.addPass(new OutputPass());
+  comp.render();
+} else renderer.render(scene, camera);
+window.READY = true;
+</script>
+<style>@font-face{font-family:"Hanken Grotesk";src:url(../../tekli-post/fonts/HankenGrotesk_700Bold.ttf);font-weight:700}</style>
+</body></html>

@@ -1,0 +1,515 @@
+<title>JamLabs Pazarlama Haritası</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a home board (open tasks + 6 account cards) and one view per account (plan + to-dos), routed on the hash. Berry accent = "jam". */
+:root{
+  --bg:#F5F6F8; --surface:#FFFFFF; --fg:#151821; --muted:#5C6270; --line:#DDE0E6; --hover:#EEF0F4;
+  --accent:#B0245E; --accent-soft:#F7E3EB; --on-accent:#FFFFFF;
+  --c-studio:#B0245E; --c-ads:#2F5BD3; --c-ugc:#C96A12; --c-fit:#1F8A5B; --ok:#1F8A5B; --warn:#B26B00;
+  --mix-0:#2F5BD3; --mix-1:#8AA4E8; --mix-2:#C9D4F2;
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12141A; --surface:#1B1E26; --fg:#ECEEF2; --muted:#A1A7B3; --line:#2E323C; --hover:#242833;
+  --accent:#E5548F; --accent-soft:#3A1A28; --on-accent:#12141A;
+  --c-studio:#E5548F; --c-ads:#7C9BFF; --c-ugc:#F0A050; --c-fit:#4FC48D; --ok:#4FC48D; --warn:#F0B44C; --mix-0:#7C9BFF; --mix-1:#4A63A8; --mix-2:#2C3B63; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12141A; --surface:#1B1E26; --fg:#ECEEF2; --muted:#A1A7B3; --line:#2E323C; --hover:#242833;
+  --accent:#E5548F; --accent-soft:#3A1A28; --on-accent:#12141A;
+  --c-studio:#E5548F; --c-ads:#7C9BFF; --c-ugc:#F0A050; --c-fit:#4FC48D; --ok:#4FC48D; --warn:#F0B44C; --mix-0:#7C9BFF; --mix-1:#4A63A8; --mix-2:#2C3B63; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:32px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15}
+h2{font-size:20px}
+h3{font-size:16px}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.status{font-size:13px;color:var(--muted)}
+.status.warn{color:var(--warn)}
+section{display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* account cards */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.cards{grid-template-columns:1fr}}
+.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--k);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0;transition:background .15s,border-color .15s}
+.card:hover{background:var(--hover)}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card.studio{background:var(--accent-soft)}
+.card .name{font-family:var(--display);font-weight:700;font-size:18px}
+.kind{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--k)}
+.card .goal{font-size:13.5px;color:var(--muted)}
+.meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--k);border-radius:99px}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.pill.has{border-color:var(--ok);color:var(--ok)}
+.go{font-size:13px;font-weight:600;color:var(--k)}
+
+/* task list */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.task{display:flex;align-items:flex-start;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);flex:none;cursor:pointer}
+.task label{flex:1;min-width:0;cursor:pointer;overflow-wrap:anywhere}
+.task.done label{color:var(--muted);text-decoration:line-through}
+.chip{all:unset;cursor:pointer;font-size:11.5px;font-weight:600;color:var(--k);border:1px solid var(--k);border-radius:99px;padding:1px 8px;white-space:nowrap;flex:none}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.del{all:unset;cursor:pointer;color:var(--muted);font-size:13px;padding:0 6px;border-radius:4px;flex:none;opacity:.6}
+.del:hover,.del:focus-visible{opacity:1;color:var(--accent)}
+.empty{color:var(--muted);font-size:14px;padding:8px 4px}
+.add{display:flex;gap:8px}
+.add input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:5px 12px;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--hover);color:var(--fg);font-weight:600}
+
+/* account view */
+.back{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted)}
+.back:hover{color:var(--fg)}
+.back:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.acc-head{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--k);padding-left:14px}
+.acc-head .facts{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}
+.acc-head .facts b{font-weight:600}
+.cols{display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:start}
+@media (max-width:820px){.cols{grid-template-columns:1fr}}
+.plan-body{display:flex;flex-direction:column;gap:10px;max-width:65ch;overflow-wrap:anywhere}
+.plan-body h3{font-size:16px;margin-top:6px}
+.plan-body ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.plan-body a{color:var(--accent);font-weight:600}
+.plan-body h3{border-top:1px solid var(--line);padding-top:14px}
+.plan-body h3:first-child{border-top:0;padding-top:0;margin-top:0}
+.plan-empty{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:18px;border:1px dashed var(--line);border-radius:8px}
+textarea{width:100%;box-sizing:border-box;min-height:280px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);line-height:1.5;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted)}
+/* structured sections (content ideas, ads) */
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sec-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-head .sub{font-size:13px;color:var(--muted)}
+.plus{display:inline-flex;align-items:center;gap:6px}
+.plus b{font-size:18px;line-height:1}
+.items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);border-radius:8px;background:var(--bg);min-width:0}
+.item-top{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px}
+.item-top:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+.item-title{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.item-money{font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.caret{color:var(--muted);font-size:12px;flex:none;transition:transform .15s}
+.item.open .caret{transform:rotate(90deg)}
+.item-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px}
+.item-details{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.item-actions{display:flex;gap:8px;justify-content:flex-end}
+.btn.small{padding:5px 10px;font-size:13px}
+.st{font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:99px;white-space:nowrap;flex:none;border:1px solid currentColor}
+.st-0{color:var(--muted)}
+.st-1{color:var(--c-ads)}
+.st-2{color:var(--ok)}
+.st-3{color:var(--warn)}
+.form{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft)}
+.form label{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.form input,.form select,.form textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-weight:400;color:var(--fg)}
+.form textarea{min-height:110px}
+.form .two-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.form .two-f{grid-template-columns:1fr}}
+.budget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.budget div{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.budget span{font-size:12px;color:var(--muted)}
+.budget b{font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
+.budget .over b{color:var(--warn)}
+.budget-note{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:480px){.budget{grid-template-columns:1fr}}
+.mix{display:flex;flex-direction:column;gap:6px}
+.mix-label{font-size:12px;font-weight:600;color:var(--muted)}
+.mix-bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}
+.mix-bar i{display:block;height:100%}
+.mix-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mix-legend b{color:var(--fg);font-weight:600}
+.mix-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.mix-legend .off b{color:var(--warn)}
+.fmt{font-size:11px;font-weight:600;color:var(--muted);background:var(--hover);padding:2px 7px;border-radius:4px;white-space:nowrap;flex:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;max-width:calc(100% - 32px)}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+<div class="wrap" id="app">
+  <div class="status" id="status" role="status"></div>
+
+  <div id="home">
+    <header style="display:flex;flex-direction:column;gap:8px;margin-bottom:28px">
+      <span class="eyebrow">JamLabs Studio · Sosyal medya</span>
+      <h1>Pazarlama haritası</h1>
+      <p class="muted">Bir hesaba tıkla, planını ve yapılacaklarını aç.</p>
+    </header>
+    <section aria-labelledby="h-acc" style="margin-bottom:32px">
+      <h2 id="h-acc">Hesaplar</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section aria-labelledby="h-next">
+      <div class="row">
+        <h2 id="h-next">Sıradaki işler</h2>
+        <span class="status" id="next-count"></span>
+      </div>
+      <div class="panel"><ul class="tasks" id="next-list"></ul></div>
+    </section>
+  </div>
+
+  <div id="account" hidden>
+    <button class="back" id="back">← Tüm hesaplar</button>
+    <div class="acc-head" id="acc-head" style="margin-top:16px"></div>
+    <div class="cols" style="margin-top:24px">
+      <div class="stack">
+      <section class="panel" aria-labelledby="h-plan">
+        <div class="row">
+          <h2 id="h-plan">Plan</h2>
+          <button class="btn" id="plan-edit" hidden>Planı düzenle</button>
+        </div>
+        <div id="plan-view"></div>
+        <div id="plan-editor" hidden>
+          <label for="plan-text" class="hint">Başlık için satıra <b>## </b>, madde için <b>- </b> ile başla.</label>
+          <textarea id="plan-text" placeholder="## Amaç&#10;Bu hesap ne için var?&#10;&#10;## İçerik serileri&#10;- Seri adı: format ve örnek video"></textarea>
+          <div class="row" style="margin-top:10px;justify-content:flex-end">
+            <button class="btn" id="plan-cancel">Vazgeç</button>
+            <button class="btn primary" id="plan-save">Planı kaydet</button>
+          </div>
+        </div>
+      </section>
+      <div id="sections" class="stack"></div>
+      </div>
+      <section class="panel" aria-labelledby="h-todo">
+        <div class="row">
+          <h2 id="h-todo">Yapılacaklar</h2>
+          <div class="seg" role="group" aria-label="Görünüm">
+            <button id="f-open" aria-pressed="true">Açık</button>
+            <button id="f-all" aria-pressed="false">Hepsi</button>
+          </div>
+        </div>
+        <form class="add" id="add-form">
+          <input id="add-text" placeholder="Yeni iş ekle" autocomplete="off" aria-label="Yeni iş">
+          <button class="btn primary" type="submit">Ekle</button>
+        </form>
+        <ul class="tasks" id="acc-list"></ul>
+        <span class="status" id="acc-count"></span>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const ACCOUNTS = [
+  {id:"studio", name:"jamlabsappstudio", k:"--c-studio", kind:"Çatı hesap · kitle", goal:"Kitle toplamak. Yaptıklarımızı anlatan seriler, ara sıra ekip eğlencesi.", content:"Kendi çektiğimiz seri videolar", target:"Takipçi, kaydetme, paylaşım"},
+  {id:"tik", name:"tik", k:"--c-ads", kind:"AI senaryo · reklam", goal:"Reklam kreatifi test etmek ve abone kazanmak.", content:"Claude senaryosu, ekran kaydı, seslendirme", target:"Abone başı maliyet"},
+  {id:"finage", name:"finage", k:"--c-ads", kind:"AI senaryo · reklam", goal:"Reklam kreatifi test etmek ve abone kazanmak.", content:"Claude senaryosu, ekran kaydı, seslendirme", target:"Abone başı maliyet"},
+  {id:"basket", name:"basket", k:"--c-ugc", kind:"UGC · viral", goal:"Sahada challenge videolarıyla akım başlatmak, bekleme listesi toplamak.", content:"İnsanların oynadığı videolar", target:"İzlenme, bekleme listesi"},
+  {id:"playmyjam", name:"PlayMyJam", k:"--c-ugc", kind:"UGC · viral", goal:"Müşteri ve mekân kazanmak. Mekân ödeme yapmaz, gelirden pay alır.", content:"Kafede şarkı seçen müşteriler", target:"Anlaşmalı mekân, jeton geliri"},
+  {id:"spotter", name:"Spotter", k:"--c-fit", kind:"Influencer · salon", goal:"Koç (₺799/ay öder) ve öğrenci kazanmak.", content:"Influencer ve antrenör videoları", target:"Abone koç, öğrenci kaydı"}
+];
+const byId = Object.fromEntries(ACCOUNTS.map(a => [a.id, a]));
+let tasks = [], plans = {}, db = null, canWrite = true, filterAll = false, editing = false, loaded = false;
+// sections per account come from config/<account>; items and budgets hold what people add there
+let configs = {}, items = [], budgets = {};
+let openForm = null;      // {section, itemId|null, draft}
+let budgetEdit = null;    // {section, draft}
+const expanded = new Set();
+const STATUS = {content:["Fikir","Hazırlanıyor","Paylaşıldı"], ads:["Fikir","Test ediliyor","Kazanan","Kapatıldı"]};
+const STATUS_CLASS = {content:[0,1,2], ads:[0,1,2,3]};
+const tl = n => new Intl.NumberFormat("tr-TR",{maximumFractionDigits:0}).format(n||0)+" ₺";
+const $ = id => document.getElementById(id);
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600)}
+function setStatus(msg,warn){const s=$("status");s.textContent=msg||"";s.className="status"+(warn?" warn":"");s.hidden=!msg}
+function el(tag,props,...kids){const e=document.createElement(tag);if(props)for(const[k,v]of Object.entries(props)){if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="text")e.textContent=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids)if(c!=null)e.append(c);return e}
+const accTasks = id => tasks.filter(t => t.account === id);
+
+function renderCards(){
+  const box=$("cards");box.replaceChildren();
+  for(const a of ACCOUNTS){
+    const list=accTasks(a.id),done=list.filter(t=>t.done).length,pct=list.length?Math.round(done/list.length*100):0;
+    const has=!!(plans[a.id]&&plans[a.id].trim());
+    const card=el("button",{class:"card"+(a.id==="studio"?" studio":""),style:`--k:var(${a.k})`,onclick:()=>{location.hash=a.id}},
+      el("span",{class:"kind",text:a.kind}),
+      el("span",{class:"name",text:a.name}),
+      el("span",{class:"goal",text:a.goal}),
+      el("div",{class:"meter","aria-hidden":"true"},el("i",{style:`width:${pct}%`})),
+      el("div",{class:"foot"},
+        el("span",{class:"muted",text:loaded?(list.length?`${done}/${list.length} iş tamam`:"Henüz iş yok"):"…"}),
+        el("span",{class:"pill"+(has?" has":""),text:has?"Plan var":"Plan bekleniyor"})));
+    card.setAttribute("aria-label",`${a.name}: planı ve yapılacakları aç`);
+    box.append(card);
+  }
+}
+
+function taskRow(t,showChip){
+  const a=byId[t.account]||ACCOUNTS[0];
+  const cb=el("input",{type:"checkbox",id:"t-"+t.id,disabled:!canWrite});cb.checked=!!t.done;
+  cb.addEventListener("change",()=>toggle(t,cb.checked));
+  return el("li",{class:"task"+(t.done?" done":""),style:`--k:var(${a.k})`},cb,
+    el("label",{for:"t-"+t.id,text:t.text}),
+    showChip?el("button",{class:"chip",text:a.name,onclick:()=>{location.hash=a.id}}):null,
+    canWrite&&!showChip?el("button",{class:"del","aria-label":"Sil: "+t.text,text:"Sil",onclick:()=>remove(t)}):null);
+}
+
+function renderNext(){
+  const list=$("next-list");list.replaceChildren();
+  const open=tasks.filter(t=>!t.done);
+  // one task per account first, then the rest, so every account shows up
+  const seen=new Set(),first=[],rest=[];
+  for(const t of open){(seen.has(t.account)?rest:first).push(t);seen.add(t.account)}
+  const shown=first.concat(rest).slice(0,10);
+  if(!loaded){list.append(el("li",{class:"empty",text:"İşler yükleniyor…"}))}
+  else if(!shown.length){list.append(el("li",{class:"empty",text:"Açık iş yok. Bir hesaba girip yeni iş ekleyebilirsin."}))}
+  else shown.forEach(t=>list.append(taskRow(t,true)));
+  $("next-count").textContent=loaded?`${open.length} açık iş`:"";
+}
+
+// [text](https://url), **bold** and bare https:// links, built as DOM nodes (never HTML)
+function rich(node,str){
+  const re=/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|(https:\/\/[^\s)]+)/g;let last=0,m;
+  while((m=re.exec(str))){
+    if(m.index>last)node.append(document.createTextNode(str.slice(last,m.index)));
+    if(m[3])node.append(el("strong",{text:m[3]}));
+    else node.append(el("a",{href:m[2]||m[4],target:"_blank",rel:"noopener",text:m[1]||m[4]}));
+    last=re.lastIndex;
+  }
+  if(last<str.length)node.append(document.createTextNode(str.slice(last)));
+  return node;
+}
+function renderPlan(a){
+  const text=plans[a.id]||"",view=$("plan-view");view.replaceChildren();
+  $("plan-editor").hidden=!editing;view.hidden=editing;
+  $("plan-edit").hidden=editing||!text.trim()||!canWrite;
+  if(editing)return;
+  if(!text.trim()){
+    const e=el("div",{class:"plan-empty"},
+      el("strong",{text:loaded?"Bu hesabın planı henüz eklenmedi.":"Plan yükleniyor…"}),
+      el("span",{class:"muted",text:"Plan eklendiğinde burada görünecek: amaç, içerik serileri, örnek videolar."}));
+    if(canWrite&&loaded)e.append(el("button",{class:"btn primary",text:"Plan ekle",onclick:()=>startEdit(a)}));
+    view.append(e);return;
+  }
+  const body=el("div",{class:"plan-body"});let ul=null,para=[];
+  const flush=()=>{if(para.length){body.append(rich(el("p"),para.join(" ")));para=[]}};
+  for(const raw of text.split("\n")){
+    const line=raw.trim();
+    if(line.startsWith("## ")||line.startsWith("# ")){flush();ul=null;body.append(rich(el("h3"),line.replace(/^#+\s*/,"")))}
+    else if(/^[-*•]\s+/.test(line)){flush();if(!ul){ul=el("ul");body.append(ul)}ul.append(rich(el("li"),line.replace(/^[-*•]\s+/,"")))}
+    else if(!line){flush();ul=null}
+    else{ul=null;para.push(line)}
+  }
+  flush();view.append(body);
+}
+
+function renderAccount(a){
+  const head=$("acc-head");head.style.setProperty("--k",`var(${a.k})`);
+  head.replaceChildren(
+    el("span",{class:"kind",style:`--k:var(${a.k})`,text:a.kind}),
+    el("h1",{text:a.name}),
+    el("p",{class:"muted",text:a.goal}),
+    el("div",{class:"facts"},
+      el("span",{},el("b",{text:"İçerik: "}),a.content),
+      el("span",{},el("b",{text:"Takip: "}),a.target)));
+  renderPlan(a);
+  renderSections(a);
+  const list=$("acc-list");list.replaceChildren();
+  const all=accTasks(a.id),shown=filterAll?all:all.filter(t=>!t.done);
+  if(!loaded)list.append(el("li",{class:"empty",text:"İşler yükleniyor…"}));
+  else if(!shown.length)list.append(el("li",{class:"empty",text:all.length?"Açık iş kalmadı.":"Henüz iş yok. İlk işi yukarıdan ekle."}));
+  else shown.forEach(t=>list.append(taskRow(t,false)));
+  const done=all.filter(t=>t.done).length;
+  $("acc-count").textContent=all.length?`${done}/${all.length} tamamlandı`:"";
+  $("f-open").setAttribute("aria-pressed",String(!filterAll));$("f-all").setAttribute("aria-pressed",String(filterAll));
+  $("add-form").hidden=!canWrite;
+}
+
+// ---------- structured sections ----------
+function captureDrafts(){
+  const f=document.getElementById("f-title");
+  if(openForm&&f)openForm.draft={title:f.value,details:$("f-details").value,status:$("f-status").value,budget:$("f-budget")?$("f-budget").value:"",format:$("f-format")?$("f-format").value:"",focused:true};
+  const b=document.getElementById("b-total");
+  if(budgetEdit&&b)budgetEdit.draft={total:b.value,note:$("b-note").value};
+}
+function itemForm(a,sec){
+  const type=sec.type,item=openForm.itemId?items.find(i=>i.id===openForm.itemId):null;
+  const formats=mixKeys(sec);
+  const d=openForm.draft||{title:item?item.title:"",details:item?item.details||"":"",status:String(item?item.status||0:0),budget:item&&item.budget?String(item.budget):"",format:item&&item.format?item.format:(formats[0]||"")};
+  const sel=el("select",{id:"f-status"});STATUS[type].forEach((s,i)=>{const o=el("option",{value:String(i),text:s});if(String(i)===String(d.status))o.selected=true;sel.append(o)});
+  const title=el("input",{id:"f-title",required:true,autocomplete:"off",placeholder:type==="ads"?"Örn. Önce demo: Zihinsel Döküm":"Örn. Erteleme slaytı"});title.value=d.title;
+  const details=el("textarea",{id:"f-details",placeholder:type==="ads"?"Hook, akış, görsel, çağrı, hedef kitle…":"Format, hook, akış, metin, görsel notları…"});details.value=d.details;
+  const row=el("div",{class:"two-f"});
+  if(formats.length){const fs=el("select",{id:"f-format"});formats.forEach(k=>{const o=el("option",{value:k,text:k});if(k===d.format)o.selected=true;fs.append(o)});row.append(el("label",{},"Format",fs))}
+  row.append(el("label",{},"Durum",sel));
+  if(type==="ads"){const b=el("input",{id:"f-budget",type:"number",min:"0",step:"50",inputmode:"numeric",placeholder:"0"});b.value=d.budget;row.append(el("label",{},"Bu fikre ayrılan bütçe (₺)",b))}
+  const form=el("form",{class:"form"},
+    el("label",{},type==="ads"?"Reklam fikri":"İçerik başlığı",title),
+    el("label",{},"Detaylar",details),row,
+    el("div",{class:"item-actions"},
+      el("button",{type:"button",class:"btn small",text:"Vazgeç",onclick:()=>{openForm=null;render()}}),
+      el("button",{type:"submit",class:"btn small primary",text:item?"Kaydet":"Ekle"})));
+  form.addEventListener("submit",ev=>{ev.preventDefault();saveItem(a,sec,item)});
+  setTimeout(()=>{if(!openForm.focused){title.focus();openForm.focused=true}},0);
+  return form;
+}
+async function saveItem(a,sec,item){
+  const title=$("f-title").value.trim();if(!title){$("f-title").focus();return}
+  const body={account:a.id,section:sec.id,title,details:$("f-details").value.replace(/\s+$/,""),status:Number($("f-status").value)||0};
+  if(sec.type==="ads"){const v=Number($("f-budget").value);body.budget=isFinite(v)&&v>0?Math.round(v):0}
+  if($("f-format"))body.format=$("f-format").value;
+  try{
+    if(item)await db.doc("items/"+item.id).update(body);
+    else await db.collection("items").add({...body,created:Date.now()});
+    openForm=null;toast(item?"Kaydedildi":"Eklendi");render();
+  }catch(e){failed(e,"Kaydedilemedi")}
+}
+async function deleteItem(item){try{await db.doc("items/"+item.id).delete();expanded.delete(item.id);toast("Silindi")}catch(e){failed(e,"Silinemedi")}}
+function budgetBlock(a,sec,list){
+  const key=a.id+"_"+sec.id,b=budgets[key]||{},total=Number(b.total)||0;
+  const used=list.reduce((s,i)=>s+(Number(i.budget)||0),0),left=total-used;
+  const wrap=el("div",{class:"stack",style:"gap:8px"});
+  if(budgetEdit&&budgetEdit.section===sec.id){
+    const d=budgetEdit.draft||{total:total?String(total):"",note:b.note||""};
+    const t=el("input",{id:"b-total",type:"number",min:"0",step:"100",inputmode:"numeric",placeholder:"0"});t.value=d.total;
+    const n=el("input",{id:"b-note",autocomplete:"off",placeholder:"Örn. 1. tur test, Meta ağırlıklı"});n.value=d.note;
+    const f=el("form",{class:"form"},el("div",{class:"two-f"},el("label",{},"Toplam reklam bütçesi (₺)",t),el("label",{},"Not",n)),
+      el("div",{class:"item-actions"},el("button",{type:"button",class:"btn small",text:"Vazgeç",onclick:()=>{budgetEdit=null;render()}}),el("button",{type:"submit",class:"btn small primary",text:"Bütçeyi kaydet"})));
+    f.addEventListener("submit",async ev=>{ev.preventDefault();const v=Number($("b-total").value);
+      try{await db.doc("budgets/"+key).set({account:a.id,section:sec.id,total:isFinite(v)&&v>0?Math.round(v):0,note:$("b-note").value.trim()});budgetEdit=null;toast("Bütçe kaydedildi");render()}catch(e){failed(e,"Bütçe kaydedilemedi")}});
+    setTimeout(()=>t.focus(),0);wrap.append(f);return wrap;
+  }
+  wrap.append(el("div",{class:"budget"},
+    el("div",{},el("span",{text:"Toplam bütçe"}),el("b",{text:tl(total)})),
+    el("div",{},el("span",{text:"Fikirlere ayrılan"}),el("b",{text:tl(used)})),
+    el("div",{class:left<0?"over":""},el("span",{text:left<0?"Bütçe aşıldı":"Kalan"}),el("b",{text:tl(Math.abs(left))}))));
+  const foot=el("div",{class:"row"},el("span",{class:"budget-note",text:b.note||(total?"":"Henüz bütçe girilmedi.")}));
+  if(canWrite)foot.append(el("button",{class:"btn small",text:total?"Bütçeyi düzenle":"Bütçe gir",onclick:()=>{captureDrafts();budgetEdit={section:sec.id};render()}}));
+  wrap.append(foot);return wrap;
+}
+// section.mix = {"Reels":70,"Karosel":20,"Tekli post":10}: target share per format
+function mixKeys(sec){return sec&&sec.mix&&typeof sec.mix==="object"?Object.keys(sec.mix):[]}
+function mixBlock(sec,list){
+  const keys=mixKeys(sec);if(!keys.length)return null;
+  const total=list.length,wrap=el("div",{class:"mix"});
+  const bar=el("div",{class:"mix-bar","aria-hidden":"true"});
+  keys.forEach((k,i)=>bar.append(el("i",{style:`width:${Number(sec.mix[k])||0}%;background:var(--mix-${i%3})`})));
+  wrap.append(el("div",{class:"mix-label",text:"İçerik dağılımı hedefi"}),bar);
+  const legend=el("div",{class:"mix-legend"});
+  keys.forEach((k,i)=>{
+    const n=list.filter(x=>x.format===k).length,share=total?Math.round(n/total*100):0,target=Number(sec.mix[k])||0;
+    const off=total>=5&&Math.abs(share-target)>=15;
+    legend.append(el("span",{class:off?"off":""},el("i",{style:`background:var(--mix-${i%3})`}),
+      el("b",{text:`${k} %${target}`}),` · şu an ${n} fikir${total?` (%${share})`:""}`));
+  });
+  wrap.append(legend);return wrap;
+}
+function renderSections(a){
+  captureDrafts();
+  const box=$("sections");box.replaceChildren();
+  const secs=(configs[a.id]&&Array.isArray(configs[a.id].sections))?configs[a.id].sections:[];
+  for(const sec of secs){
+    if(!sec||!sec.id||!STATUS[sec.type])continue;
+    const type=sec.type,list=items.filter(i=>i.account===a.id&&i.section===sec.id).sort((x,y)=>type==="ads"?(y.created||0)-(x.created||0):(x.created||0)-(y.created||0));
+    const addLabel=type==="ads"?"Reklam fikri ekle":"İçerik ekle";
+    const head=el("div",{class:"sec-head"},
+      el("div",{},el("h2",{text:String(sec.title||sec.id)}),el("span",{class:"sub",text:type==="ads"?"Reklam fikirleri ve bütçe":`İçerik fikirleri · ${list.length}`})));
+    if(canWrite)head.append(el("button",{class:"btn primary plus","aria-label":addLabel,onclick:()=>{captureDrafts();openForm={section:sec.id,itemId:null};render()}},el("b",{text:"+"}),addLabel));
+    const panel=el("section",{class:"panel"},head);
+    if(type==="ads")panel.append(budgetBlock(a,sec,list));
+    const mx=mixBlock(sec,list);if(mx)panel.append(mx);
+    if(openForm&&openForm.section===sec.id&&!openForm.itemId)panel.append(itemForm(a,sec));
+    const ul=el("ul",{class:"items"});
+    if(!list.length&&!(openForm&&openForm.section===sec.id))ul.append(el("li",{class:"empty",text:type==="ads"?"Henüz reklam fikri yok. + ile ilkini ekle.":"Henüz içerik fikri yok. + ile ilkini ekle."}));
+    for(const it of list){
+      if(openForm&&openForm.itemId===it.id){ul.append(el("li",{},itemForm(a,sec)));continue}
+      const open=expanded.has(it.id),si=Math.min(Number(it.status)||0,STATUS[type].length-1);
+      const li=el("li",{class:"item"+(open?" open":"")});
+      li.append(el("button",{class:"item-top","aria-expanded":String(open),onclick:()=>{open?expanded.delete(it.id):expanded.add(it.id);render()}},
+        el("span",{class:"st st-"+STATUS_CLASS[type][si],text:STATUS[type][si]}),
+        it.format?el("span",{class:"fmt",text:String(it.format)}):null,
+        el("span",{class:"item-title",text:String(it.title||"")}),
+        type==="ads"&&it.budget?el("span",{class:"item-money",text:tl(it.budget)}):null,
+        el("span",{class:"caret","aria-hidden":"true",text:"▸"})));
+      if(open){
+        const body=el("div",{class:"item-body"});
+        body.append(it.details?rich(el("div",{class:"item-details"}),String(it.details)):el("span",{class:"empty",style:"padding:0",text:"Detay eklenmemiş."}));
+        if(canWrite)body.append(el("div",{class:"item-actions"},
+          el("button",{class:"btn small",text:"Sil",onclick:()=>deleteItem(it)}),
+          el("button",{class:"btn small",text:"Düzenle",onclick:()=>{captureDrafts();openForm={section:sec.id,itemId:it.id};render()}})));
+        li.append(body);
+      }
+      ul.append(li);
+    }
+    panel.append(ul);box.append(panel);
+  }
+}
+
+function current(){const id=location.hash.slice(1);return byId[id]||null}
+function render(){
+  const a=current();
+  $("home").hidden=!!a;$("account").hidden=!a;
+  if(a)renderAccount(a);else{renderCards();renderNext()}
+}
+let lastRoute=null;
+window.addEventListener("hashchange",()=>{const a=current();if((a&&a.id)!==lastRoute){editing=false;openForm=null;budgetEdit=null;expanded.clear();lastRoute=a&&a.id;window.scrollTo(0,0)}render()});
+
+function startEdit(a){editing=true;$("plan-text").value=plans[a.id]||"";render();$("plan-text").focus()}
+$("plan-edit").addEventListener("click",()=>{const a=current();if(a)startEdit(a)});
+$("plan-cancel").addEventListener("click",()=>{editing=false;render()});
+$("plan-save").addEventListener("click",async()=>{
+  const a=current();if(!a||!db)return;const text=$("plan-text").value.replace(/\s+$/,"");
+  const btn=$("plan-save");btn.disabled=true;
+  try{await db.doc("plans/"+a.id).set({account:a.id,text,updatedAt:Date.now()});editing=false;toast("Plan kaydedildi");render()}
+  catch(e){failed(e,"Plan kaydedilemedi")}finally{btn.disabled=false}
+});
+$("back").addEventListener("click",()=>{location.hash=""});
+$("f-open").addEventListener("click",()=>{filterAll=false;render()});
+$("f-all").addEventListener("click",()=>{filterAll=true;render()});
+$("add-form").addEventListener("submit",async ev=>{
+  ev.preventDefault();const a=current(),inp=$("add-text"),text=inp.value.trim();
+  if(!a||!text||!db)return;inp.value="";
+  try{await db.collection("tasks").add({account:a.id,text,done:false,created:Date.now()})}
+  catch(e){inp.value=text;failed(e,"İş eklenemedi")}
+});
+async function toggle(t,done){if(!db)return;try{await db.doc("tasks/"+t.id).update({done})}catch(e){failed(e,"İş güncellenemedi");render()}}
+async function remove(t){if(!db)return;try{await db.doc("tasks/"+t.id).delete();toast("İş silindi")}catch(e){failed(e,"İş silinemedi")}}
+function failed(e,msg){
+  if(e&&e.code==="invalid_argument"&&!canWriteKnown){canWrite=false;render();toast("Bu sayfada değişiklik yapma iznin yok");return}
+  toast(msg+". Bağlantını kontrol edip tekrar dene.");
+}
+let canWriteKnown=false;
+
+render();
+(async()=>{
+  const user=await claude.use("user");
+  if(user){try{const c=await user.can("data.write");if(c!==null){canWrite=!!c;canWriteKnown=true}}catch(e){}}
+  db=await claude.use("db");
+  if(!db){loaded=true;canWrite=false;setStatus("Kayıtlar bu görünümde açılamıyor. Sayfayı claude.ai'de oturum açıkken aç.",true);render();return}
+  let gotT=false,gotP=false;
+  const timer=setTimeout(()=>{if(!gotT||!gotP)setStatus("Kayıtlara henüz ulaşılamıyor, bağlantı bekleniyor…",true)},10000);
+  const settle=()=>{if(gotT&&gotP){clearTimeout(timer);setStatus("")}};
+  db.collection("tasks").orderBy("created").onSnapshot(s=>{
+    tasks=s.docs.map(d=>({id:d.id,...d.data()}));loaded=true;
+    if(!s.metadata.fromCache){gotT=true;settle()}render();
+  },e=>{loaded=true;clearTimeout(timer);setStatus("İşler yüklenemedi. Sayfayı daha sonra yeniden aç.",true);render()});
+  db.collection("plans").onSnapshot(s=>{
+    plans={};for(const d of s.docs){const v=d.data();plans[d.id]=typeof v.text==="string"?v.text:""}
+    if(!s.metadata.fromCache){gotP=true;settle()}if(!editing)render();else renderCards();
+  },e=>{clearTimeout(timer);setStatus("Planlar yüklenemedi. Sayfayı daha sonra yeniden aç.",true)});
+  const quiet=()=>{if(!editing)render()};
+  db.collection("config").onSnapshot(s=>{configs={};for(const d of s.docs)configs[d.id]=d.data();quiet()},()=>{});
+  db.collection("items").orderBy("created").onSnapshot(s=>{items=s.docs.map(d=>({id:d.id,...d.data()}));quiet()},()=>{toast("İçerik fikirleri yüklenemedi")});
+  db.collection("budgets").onSnapshot(s=>{budgets={};for(const d of s.docs)budgets[d.id]=d.data();quiet()},()=>{});
+})();
+</script>

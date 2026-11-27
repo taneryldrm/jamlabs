@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>tik · Tekli post 01 · Görev yazmanın 3 kuralı</title>
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk_400Regular.ttf);font-weight:400}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk_500Medium.ttf);font-weight:500}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk_600SemiBold.ttf);font-weight:600}
+@font-face{font-family:"Hanken Grotesk";src:url(fonts/HankenGrotesk_700Bold.ttf);font-weight:700}
+/* tik tokens (DESIGN_BRIEF.md) */
+:root{--canvas:#F8FAFC;--surface:#FFFFFF;--muted:#F1F5F9;--text:#0F172A;--text2:#64748B;--text3:#94A3B8;--border:#E2E8F0;--accent:#054EB3;--accent-subtle:rgba(5,78,179,.08);--danger:#EF4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:var(--canvas);font-family:"Hanken Grotesk",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+.post{width:1080px;height:1350px;padding:84px 88px 80px;display:flex;flex-direction:column}
+.over{font-size:22px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{margin-top:22px;font-size:62px;line-height:1.12;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.rules{margin-top:52px;display:flex;flex-direction:column;gap:22px}
+.rule{background:var(--surface);border:1.5px solid var(--border);border-radius:28px;padding:30px 36px 32px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.rule-head{display:flex;align-items:baseline;gap:18px}
+.num{font-size:36px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;width:26px}
+.rule-title{font-size:36px;font-weight:700;letter-spacing:-.02em}
+.rows{margin-top:20px;padding-left:44px;display:flex;flex-direction:column;gap:14px}
+.row{display:flex;align-items:center;gap:16px}
+.row svg{flex:none}
+.bad{font-size:29px;font-weight:500;color:var(--text3)}
+.good{font-size:30px;font-weight:600;color:var(--text)}
+.chip{font-size:22px;font-weight:600;color:var(--accent);background:var(--accent-subtle);padding:5px 14px;border-radius:999px;margin-left:4px;white-space:nowrap}
+.foot{margin-top:auto;display:flex;align-items:center;gap:22px}
+.foot .tag{font-size:28px;font-weight:600;color:var(--text)}
+.foot .tag span{color:var(--text2);font-weight:500}
+</style>
+</head>
+<body>
+<div class="post">
+  <div class="over">Görev yazma rehberi</div>
+  <h1>Listen uzuyor ama hiçbir şey bitmiyorsa, görevlerini <em>yanlış yazıyorsun.</em></h1>
+
+  <div class="rules">
+    <div class="rule">
+      <div class="rule-head"><span class="num">1</span><span class="rule-title">Fiille başla.</span></div>
+      <div class="rows">
+        <div class="row"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#CBD5E1" stroke-width="2"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/></svg><span class="bad">Rapor</span></div>
+        <div class="row"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#054EB3"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="good">Raporun giriş kısmını yaz</span></div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-head"><span class="num">2</span><span class="rule-title">Küçük tut.</span></div>
+      <div class="rows">
+        <div class="row"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#CBD5E1" stroke-width="2"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/></svg><span class="bad">Evi topla</span></div>
+        <div class="row"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#054EB3"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="good">Mutfak tezgâhını boşalt</span><span class="chip">10 dk</span></div>
+      </div>
+    </div>
+    <div class="rule">
+      <div class="rule-head"><span class="num">3</span><span class="rule-title">Zaman ver.</span></div>
+      <div class="rows">
+        <div class="row"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="12" fill="none" stroke="#CBD5E1" stroke-width="2"/><path d="M9.5 9.5l9 9M18.5 9.5l-9 9" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/></svg><span class="bad">Annemi ara</span></div>
+        <div class="row"><svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="13" fill="#054EB3"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="good">Annemi ara</span><span class="chip">Bugün 19:00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <svg width="72" height="72" viewBox="282 56 458 458" aria-label="tik">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0660D2"/><stop offset="1" stop-color="#013C9C"/></linearGradient></defs>
+      <rect x="282" y="56" width="458" height="458" rx="103" fill="url(#g)"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M404 248V344Q404 370 430 370H438" stroke-width="28"/><path d="M376 278H440" stroke-width="20"/>
+        <path d="M488 282V370" stroke-width="28"/><path d="M474 224L490 238L528 194" stroke-width="22"/>
+        <path d="M552 236V368" stroke-width="28"/><path d="M557 323L614 278" stroke-width="28"/><path d="M569 322L616 370" stroke-width="28"/>
+      </g>
+    </svg>
+    <div class="tag">tik <span>· Aklındakini dök, tik planlasın.</span></div>
+  </div>
+</div>
+</body>
+</html>

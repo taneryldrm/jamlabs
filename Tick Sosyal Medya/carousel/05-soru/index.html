@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>tik'e sorabileceğin 5 şey</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=block" rel="stylesheet">
+<script src="../../marka/tik.js"></script>
+<script src="../../marka/pozlar.js"></script>
+<style>
+  :root { --bg:#16171B; --card:#22242B; --card2:#2A2D35; --mute:#9AA0AE; --blue:#0A4FB8; --ui:#2F6FE0; --green:#2ECC71; --yellow:#FFC93C; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1350px; overflow:hidden; }
+  body { font-family:"Nunito",sans-serif; color:#fff; background:var(--bg); }
+  .s { position:relative; width:1080px; height:1350px; overflow:hidden; padding:90px 84px;
+       background: radial-gradient(800px 600px at 80% 0%, rgba(10,79,184,.45), transparent 70%), var(--bg); }
+  .s.blue { background: radial-gradient(700px 600px at 50% 40%, #2563D0, var(--blue) 70%); }
+  .num { font-size:30px; font-weight:800; color:var(--mute); letter-spacing:.06em; }
+  .q { margin-top:34px; font-size:84px; font-weight:900; line-height:1.06; letter-spacing:-.02em; }
+  .bub-u { margin:56px 0 0 auto; width:fit-content; max-width:80%; background:var(--ui); padding:28px 40px; border-radius:40px 40px 10px 40px; font-size:44px; font-weight:800; }
+  .bub-t { margin-top:28px; max-width:92%; background:var(--card); padding:38px 44px; border-radius:40px 40px 40px 10px; font-size:44px; font-weight:700; line-height:1.45; color:#E8EBF2; }
+  .bub-t b { color:#fff; font-weight:900; }
+  .bub-t .row { display:flex; gap:16px; align-items:flex-start; margin-top:10px; }
+  .ck { flex:none; width:46px; height:46px; margin-top:8px; border-radius:50%; background:var(--green); display:grid; place-items:center; }
+  .who { margin-top:30px; font-size:28px; color:var(--mute); font-weight:700; }
+  .tik { position:absolute; right:40px; bottom:20px; width:330px; height:360px; }
+  .tik svg { width:100%; height:100%; }
+  .foot { position:absolute; left:84px; bottom:80px; font-size:30px; font-weight:800; color:var(--mute); }
+  .foot b { color:#fff; }
+  .big { font-size:104px; font-weight:900; line-height:1; letter-spacing:-.03em; }
+  .center { text-align:center; }
+  .chip { display:inline-block; background:rgba(255,255,255,.14); padding:14px 30px; border-radius:999px; font-size:34px; font-weight:800; }
+  .arrow { font-size:46px; font-weight:900; color:var(--yellow); }
+  .hl { color:var(--yellow); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const ck = `<span class="ck"><svg width="20" height="16" viewBox="0 0 24 20"><path d="M3 10 L9 16 L21 3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;
+const row = (t) => `<div class="row">${ck}<div>${t}</div></div>`;
+const tik = (poz, o = {}) => `<div class="tik" style="${o.style || ""}">${TikPoz.render(poz, Object.assign({ shadow: false }, o.tik || {}))}</div>`;
+const foot = (n) => `<div class="foot"><b>tik'e sor</b> · ${n}/5 &nbsp;→</div>`;
+const S = [
+  // 1 kapak
+  () => `<div class="s blue">
+      <div class="num" style="color:#cfe0ff">KAYDET, LAZIM OLACAK</div>
+      <div class="big" style="margin-top:40px">Bunu bir todo uygulamasına <span class="hl">sorabildiğini</span> biliyor muydun?</div>
+      <div style="margin-top:50px" class="chip">tik'e sorabileceğin 5 şey 👇</div>
+      <div class="tik" style="width:520px;height:560px;right:20px;bottom:-10px">${TikPoz.render("02-dinliyor", { shadow: false, outline: 10 })}</div>
+    </div>`,
+  // 2
+  () => `<div class="s"><div class="num">01</div><div class="q">“Bugün neye odaklanmalıyım?”</div>
+      <div class="bub-u">Bugün neye odaklanmalıyım?</div>
+      <div class="bub-t">Bugün 3 şey önemli:
+        ${row("<b>14:00</b> staj mülakatı")}${row("<b>Fizik ödevi</b> · yarın teslim")}${row("<b>Annemi ara</b> · akşam")}
+        <div style="margin-top:12px;color:var(--mute)">Gerisi bekleyebilir.</div></div>
+      ${tik("04-liste", { style: "width:380px;height:420px;right:30px;bottom:10px" })}${foot(1)}</div>`,
+  // 3
+  () => `<div class="s"><div class="num">02</div><div class="q">“Bu haftamı planla”</div>
+      <div class="bub-u">Bu haftamı planla</div>
+      <div class="bub-t">
+        ${row("<b>Pzt</b> · rapor taslağı")}${row("<b>Sal 10:00</b> · fizik vizesi")}${row("<b>Çar</b> · spor + mülakat hazırlığı")}${row("<b>Cum</b> · rapor teslim ✓")}</div>
+      ${tik("10-kahveli", { style: "width:380px;height:420px;right:30px;bottom:10px" })}${foot(2)}</div>`,
+  // 4
+  () => `<div class="s"><div class="num">03</div><div class="q">“Ertelediğim işleri nasıl toparlarım?”</div>
+      <div class="bub-u">Ertelediğim işleri toparla</div>
+      <div class="bub-t">5 ertelenmiş işin var. En küçüğüyle başla:
+        ${row("<b>Faturayı öde</b> · 5 dk")}${row("<b>Hocaya mail at</b> · 10 dk")}
+        <div style="margin-top:12px;color:var(--mute)">Kalan 3'ünü haftaya yaydım.</div></div>
+      ${tik("06-sinirli", { style: "width:380px;height:420px;right:30px;bottom:10px" })}${foot(3)}</div>`,
+  // 5
+  () => `<div class="s"><div class="num">04</div><div class="q">“Cuma'ya kadar neler bitmeli?”</div>
+      <div class="bub-u">Cuma'ya kadar neler bitmeli?</div>
+      <div class="bub-t">Cuma'ya kadar 4 görev:
+        ${row("<b>Rapor</b> · öncelikli")}${row("<b>Sunum slaytları</b>")}${row("<b>Kira</b> · Perşembe")}${row("<b>Doğum günü hediyesi</b>")}</div>
+      ${tik("03-saskin", { style: "width:380px;height:420px;right:30px;bottom:10px" })}${foot(4)}</div>`,
+  // 6 bonus
+  () => `<div class="s"><div class="num">BONUS</div><div class="q">Yazsan bile <span class="hl">tek satır</span> yeter.</div>
+      <div class="bub-u" style="margin-top:70px">yarın 15:00 dişçi</div>
+      <div class="arrow" style="margin:28px 0 0 20px">↓ tik anlar</div>
+      <div class="bub-t">${row("<b>Dişçi</b>")}<div style="margin-left:54px;color:#6fa3ff;font-weight:800">Yarın · 15:00 · hatırlatıcı açık</div></div>
+      ${tik("09-telefonla", { style: "width:360px;height:480px;right:30px;bottom:10px" })}${foot(5)}</div>`,
+  // 7 CTA
+  () => `<div class="s blue center">
+      <div class="big" style="margin-top:120px">Kaydet,<br>sonra dene ✓</div>
+      <div style="margin-top:46px;font-size:44px;font-weight:800;color:#dce8ff">Konuş, tik planlasın.</div>
+      <div style="margin-top:46px" class="chip">Link bio'da 💙</div>
+      <div class="tik" style="width:520px;height:560px;left:280px;right:auto;bottom:0">${TikPoz.render("08-kutlama", { shadow: false, outline: 10 })}</div>
+    </div>`,
+];
+const n = +(new URLSearchParams(location.search).get("s") || 1);
+document.getElementById("app").innerHTML = S[n - 1]();
+</script>
+</body>
+</html>

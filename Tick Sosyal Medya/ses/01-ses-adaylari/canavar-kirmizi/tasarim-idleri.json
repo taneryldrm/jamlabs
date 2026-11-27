@@ -1,0 +1,30 @@
+{
+ "K-sinsi-1.mp3": "wltix8xnlwdePUOWV7zm",
+ "K-sinsi-2.mp3": "pYaZJtf9yNul311dTejf",
+ "K-sinsi-3.mp3": "DtMJjoKmopPIaGSPwcRA",
+ "_K-sinsi": {
+  "tarif": "Sly little devil villain voice from an animated comedy series. Smooth, tempting and mischievous, a raspy whisper with a slightly deep tone, drawn-out words, sneaky evil chuckle, playful and funny, not scary. Native Turkish speaker.",
+  "model": "eleven_ttv_v3"
+ },
+ "K-teatral-1.mp3": "UEXGFksKzEIDPFGAu2sO",
+ "K-teatral-2.mp3": "blOyGFP0V9doEIXJkfdm",
+ "K-teatral-3.mp3": "mEzQU0OJm47x5p1KFxuA",
+ "_K-teatral": {
+  "tarif": "Charismatic cartoon devil villain, theatrical and over the top, a bit nasal and gravelly, grinning while speaking, dramatic pauses and a cheeky laugh, like a funny bad guy who thinks he is very clever. Native Turkish speaker.",
+  "model": "eleven_ttv_v3"
+ },
+ "H-karanlik-lord-1.mp3": "IXhoI6zCej3x92tkG5VD",
+ "H-karanlik-lord-2.mp3": "RzC2eRpbmUzHpgp1RBU7",
+ "H-karanlik-lord-3.mp3": "pKnhBoDk7blu91rXy6n3",
+ "_H-karanlik-lord": {
+  "tarif": "Deep, booming and theatrical dark lord villain voice from a family fantasy TV series. Slow, dramatic and commanding, rich low tone with a slight gravel, savoring every word, menacing but with a comedic, over-the-top edge, ends with an evil laugh. Native Turkish speaker.",
+  "model": "eleven_ttv_v3"
+ },
+ "H-yankili-1.mp3": "ZFDoOkEZ12Abnz3PdtLa",
+ "H-yankili-2.mp3": "Oln19zmW1Vzte9TYsCS4",
+ "H-yankili-3.mp3": "UkrRmwpLPdIo2dsMXM8A",
+ "_H-yankili": {
+  "tarif": "Dramatic fantasy villain narrator voice, very deep and resonant, mysterious and echoing like speaking from a dark castle, slow menacing whisper that rises into a theatrical proclamation, sly and amused. Native Turkish speaker.",
+  "model": "eleven_ttv_v3"
+ }
+}

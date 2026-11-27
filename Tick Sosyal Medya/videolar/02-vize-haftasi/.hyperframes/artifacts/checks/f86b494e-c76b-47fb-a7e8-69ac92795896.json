@@ -1,0 +1,1056 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#digits\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#digits",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/02-vize-haftasi/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.3s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 7 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/02-vize-haftasi/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into separate .html files under compositions/ and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"head\"> is a timeline element that contains nested <div id=\"over\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#head",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/02-vize-haftasi/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"head\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"timer\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#timer",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/02-vize-haftasi/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"timer\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"week\"> is a timeline element that contains nested <div id=\"r-pzt\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#week",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/02-vize-haftasi/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"week\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"endmark\"> is a timeline element that contains nested <svg id=\"end-logo\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#endmark",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/02-vize-haftasi/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"endmark\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"caps\"> is a timeline element that contains nested <div>. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#caps",
+        "dataAttributes": {},
+        "sourceFile": "/Users/taneryildirim/Desktop/jamlabs/Tick Sosyal Medya/videolar/02-vize-haftasi/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"caps\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 3,
+    "infoCount": 11,
+    "findings": [
+      {
+        "code": "text_box_overflow",
+        "severity": "error",
+        "time": 0.756,
+        "selector": "#r-car > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 112,
+          "top": 971.5,
+          "right": 162.44,
+          "bottom": 1010.5,
+          "width": 50.44,
+          "height": 39
+        },
+        "containerSelector": "#r-car",
+        "text": "Çar",
+        "fixHint": "Text is 50px x 39px inside 768px x 64px and overflows by up to 8px; widen the container to at least ~776px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 120,
+          "top": 960,
+          "right": 888,
+          "bottom": 1024,
+          "width": 768,
+          "height": 64
+        },
+        "overflow": {
+          "left": 8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 971.5,
+          "width": 50.44,
+          "height": 39
+        },
+        "firstSeen": 0.756,
+        "lastSeen": 2.267,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          0.756,
+          2.267
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "error",
+        "time": 0.756,
+        "selector": "#r-per > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 112,
+          "top": 1035.5,
+          "right": 157.09,
+          "bottom": 1074.5,
+          "width": 45.09,
+          "height": 39
+        },
+        "containerSelector": "#r-per",
+        "text": "Per",
+        "fixHint": "Text is 45px x 39px inside 768px x 64px and overflows by up to 8px; widen the container to at least ~776px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 120,
+          "top": 1024,
+          "right": 888,
+          "bottom": 1088,
+          "width": 768,
+          "height": 64
+        },
+        "overflow": {
+          "left": 8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 1035.5,
+          "width": 45.09,
+          "height": 39
+        },
+        "firstSeen": 0.756,
+        "lastSeen": 3.778,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          0.756,
+          2.267,
+          3.778
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "error",
+        "time": 0.756,
+        "selector": "#r-cum > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 112,
+          "top": 1099.5,
+          "right": 175.48,
+          "bottom": 1138.5,
+          "width": 63.48,
+          "height": 39
+        },
+        "containerSelector": "#r-cum",
+        "text": "Cum",
+        "fixHint": "Text is 63px x 39px inside 768px x 64px and overflows by up to 8px; widen the container to at least ~776px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 120,
+          "top": 1088,
+          "right": 888,
+          "bottom": 1152,
+          "width": 768,
+          "height": 64
+        },
+        "overflow": {
+          "left": 8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 1099.5,
+          "width": 63.48,
+          "height": 39
+        },
+        "firstSeen": 0.756,
+        "lastSeen": 6.8,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          0.756,
+          2.267,
+          3.778,
+          5.289,
+          6.8
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "4.81"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 606.84,
+          "y": 1180.27,
+          "width": 149.82,
+          "height": 104.79
+        },
+        "time": 3.778,
+        "rect": {
+          "left": 606.84,
+          "top": 1180.27,
+          "right": 756.66,
+          "bottom": 1285.06,
+          "width": 149.82,
+          "height": 104.79
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "aramam lazım,",
+        "message": "<span> \"aramam lazım,\" is outside the safe area: Instagram Reels (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 3.778,
+        "lastSeen": 5.289,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          3.778,
+          5.289
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {
+          "data-s": "6.11"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 299.64,
+          "y": 1182,
+          "width": 105.28,
+          "height": 104
+        },
+        "time": 6.8,
+        "rect": {
+          "left": 299.64,
+          "top": 1182,
+          "right": 404.92,
+          "bottom": 1286,
+          "width": 105.28,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "kadar da",
+        "message": "<span> \"kadar da\" is outside the safe area: Instagram Reels (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.8,
+        "lastSeen": 6.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.8
+        ]
+      },
+      {
+        "selector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "dataAttributes": {
+          "data-s": "6.85"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 565.81,
+          "y": 1182,
+          "width": 118.05,
+          "height": 104
+        },
+        "time": 6.8,
+        "rect": {
+          "left": 565.81,
+          "top": 1182,
+          "right": 683.86,
+          "bottom": 1286,
+          "width": 118.05,
+          "height": 104
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "teslimi var!",
+        "message": "<span> \"teslimi var!\" is outside the safe area: Instagram Reels (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.8,
+        "lastSeen": 6.8,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.8
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 0.756,
+        "selector": "#r-sal > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 112,
+          "top": 907.5,
+          "right": 153.98,
+          "bottom": 946.5,
+          "width": 41.98,
+          "height": 39
+        },
+        "containerSelector": "#r-sal",
+        "text": "Sal",
+        "fixHint": "Text is 42px x 39px inside 768px x 64px and overflows by up to 8px; widen the container to at least ~776px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 120,
+          "top": 896,
+          "right": 888,
+          "bottom": 960,
+          "width": 768,
+          "height": 64
+        },
+        "overflow": {
+          "left": 8
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 907.5,
+          "width": 41.98,
+          "height": 39
+        },
+        "firstSeen": 0.756,
+        "lastSeen": 0.756,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          0.756
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 1.872,
+        "selector": "#caps > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 219.41,
+          "top": 1182,
+          "right": 402.81,
+          "bottom": 1234,
+          "width": 183.4,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Salı sabah",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "0.3"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 219.41,
+          "y": 1182,
+          "width": 183.4,
+          "height": 52
+        },
+        "firstSeen": 1.872,
+        "lastSeen": 1.872,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.872
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 1.872,
+        "selector": "#caps > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 413.81,
+          "top": 1182,
+          "right": 487.55,
+          "bottom": 1234,
+          "width": 73.74,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "fizik",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "0.83"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 413.81,
+          "y": 1182,
+          "width": 73.74,
+          "height": 52
+        },
+        "firstSeen": 1.872,
+        "lastSeen": 1.872,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.872
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 1.872,
+        "selector": "#caps > div:nth-of-type(1) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 498.55,
+          "top": 1182,
+          "right": 680.59,
+          "bottom": 1234,
+          "width": 182.04,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "vizem var,",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "1.14"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 498.55,
+          "y": 1182,
+          "width": 182.04,
+          "height": 52
+        },
+        "firstSeen": 1.872,
+        "lastSeen": 1.872,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.872
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.743,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 180.92,
+          "top": 1182,
+          "right": 414.09,
+          "bottom": 1234,
+          "width": 233.17,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "çarşamba da",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "1.86"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 180.92,
+          "y": 1182,
+          "width": 233.17,
+          "height": 52
+        },
+        "firstSeen": 3.743,
+        "lastSeen": 3.743,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.743
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.743,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 425.09,
+          "top": 1182,
+          "right": 489.66,
+          "bottom": 1234,
+          "width": 64.57,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "staj",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "2.46"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 425.09,
+          "y": 1182,
+          "width": 64.57,
+          "height": 52
+        },
+        "firstSeen": 3.743,
+        "lastSeen": 3.743,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.743
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 3.743,
+        "selector": "#caps > div:nth-of-type(2) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 500.66,
+          "top": 1182,
+          "right": 719.06,
+          "bottom": 1234,
+          "width": 218.4,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "mülakatım...",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "2.82"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 500.66,
+          "y": 1182,
+          "width": 218.4,
+          "height": 52
+        },
+        "firstSeen": 3.743,
+        "lastSeen": 3.743,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          3.743
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 5.739,
+        "selector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 145.67,
+          "top": 1182,
+          "right": 323.56,
+          "bottom": 1234,
+          "width": 177.89,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(1)",
+        "text": "Perşembe",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "3.72"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 145.67,
+          "y": 1182,
+          "width": 177.89,
+          "height": 52
+        },
+        "firstSeen": 5.739,
+        "lastSeen": 5.739,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.739
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 5.739,
+        "selector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 334.56,
+          "top": 1182,
+          "right": 452.45,
+          "bottom": 1234,
+          "width": 117.89,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(2)",
+        "text": "akşam",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "4.19"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 334.56,
+          "y": 1182,
+          "width": 117.89,
+          "height": 52
+        },
+        "firstSeen": 5.739,
+        "lastSeen": 5.739,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.739
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 5.739,
+        "selector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 463.45,
+          "top": 1182,
+          "right": 594.66,
+          "bottom": 1234,
+          "width": 131.21,
+          "height": 52
+        },
+        "containerSelector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(3)",
+        "text": "annemi",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "4.5"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 463.45,
+          "y": 1182,
+          "width": 131.21,
+          "height": 52
+        },
+        "firstSeen": 5.739,
+        "lastSeen": 5.739,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.739
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 5.739,
+        "selector": "#caps > div:nth-of-type(3) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 605.66,
+          "top": 1182,
+          "right": 754.34,
+          "bottom": 1286,
+          "width": 148.68,
+          "height": 104
+        },
+        "containerSelector": "#caps > div:nth-of-type(4) > span:nth-of-type(1) > span:nth-of-type(4)",
+        "text": "aramam lazım,",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-s": "4.81"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 605.66,
+          "y": 1182,
+          "width": 148.68,
+          "height": 104
+        },
+        "firstSeen": 5.739,
+        "lastSeen": 5.739,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.739
+        ]
+      }
+    ],
+    "duration": 13.6,
+    "samples": [
+      0.756,
+      2.267,
+      3.778,
+      5.289,
+      6.8,
+      8.311,
+      9.822,
+      11.333,
+      12.844
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 17,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.48:1; WCAG AA requires 3:1.",
+        "text": "Pzt",
+        "fg": "rgb(203,213,225)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.48,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(142,149,157)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 843.5,
+          "width": 110,
+          "height": 39
+        },
+        "time": 0.756,
+        "times": [
+          0.756,
+          3.778,
+          6.8,
+          9.822
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.48:1; WCAG AA requires 3:1.",
+        "text": "Sal",
+        "fg": "rgb(203,213,225)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.48,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(142,149,157)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 907.5,
+          "width": 110,
+          "height": 39
+        },
+        "time": 0.756,
+        "times": [
+          0.756
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.48:1; WCAG AA requires 3:1.",
+        "text": "Çar",
+        "fg": "rgb(203,213,225)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.48,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(142,149,157)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 971.5,
+          "width": 110,
+          "height": 39
+        },
+        "time": 0.756,
+        "times": [
+          0.756
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.48:1; WCAG AA requires 3:1.",
+        "text": "Per",
+        "fg": "rgb(203,213,225)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.48,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(142,149,157)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div:nth-of-type(4) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 1035.5,
+          "width": 110,
+          "height": 39
+        },
+        "time": 0.756,
+        "times": [
+          0.756,
+          3.778
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.48:1; WCAG AA requires 3:1.",
+        "text": "Cum",
+        "fg": "rgb(203,213,225)",
+        "bg": "rgb(255,255,255)",
+        "ratio": 1.48,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(142,149,157)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div:nth-of-type(5) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 112,
+          "y": 1099.5,
+          "width": 110,
+          "height": 39
+        },
+        "time": 0.756,
+        "times": [
+          0.756,
+          3.778,
+          6.8
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      0.756,
+      3.778,
+      6.8,
+      9.822,
+      12.844
+    ],
+    "checked": 82,
+    "passed": 71
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"0\" at 24 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "0",
+        "selector": "div.scale > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 120,
+          "y": 737,
+          "width": 13.45,
+          "height": 31
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          1.497,
+          4.991,
+          7.112
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 10.481,
+        "elements": [
+          {
+            "selector": "div.scale > span:nth-of-type(1)",
+            "text": "0",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 10.481
+          },
+          {
+            "selector": "div.scale > span:nth-of-type(2)",
+            "text": "10 sn",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 10.481
+          },
+          {
+            "selector": "#c-sal > span:nth-of-type(1)",
+            "text": "09:00",
+            "fontPx": 25.25,
+            "time": 1.497,
+            "seconds": 8.984
+          },
+          {
+            "selector": "#c-per > span:nth-of-type(1)",
+            "text": "19:00",
+            "fontPx": 25.25,
+            "time": 4.991,
+            "seconds": 5.49
+          },
+          {
+            "selector": "#over",
+            "text": "VİZE HAFTASI",
+            "fontPx": 26,
+            "time": 0,
+            "seconds": 10.481
+          },
+          {
+            "selector": "#c-cum > span:nth-of-type(1)",
+            "text": "son gün",
+            "fontPx": 26,
+            "time": 7.112,
+            "seconds": 3.369
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 109
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

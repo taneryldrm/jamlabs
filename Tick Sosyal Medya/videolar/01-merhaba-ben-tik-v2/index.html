@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/tik.js"></script>
+    <script src="assets/js/pozlar.js"></script>
+    <script src="assets/js/tik-anim.js"></script>
+    <style>
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_400Regular.ttf); font-weight: 400; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_600SemiBold.ttf); font-weight: 600; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_700Bold.ttf); font-weight: 700; }
+      @font-face { font-family: "Caveat"; src: url(assets/fonts/Caveat-Bold.ttf); font-weight: 700; }
+      /* Uygulamanın açık teması */
+      :root {
+        --ground: #EEF2F7; --surface: #FFFFFF; --ink: #0F172A; --muted: #64748B; --line: #E2E8F0;
+        --accent: #054EB3; --accent-soft: #E3EBF7;
+        --font-ui: "Hanken Grotesk", sans-serif; --font-hand: "Caveat", cursive;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-ui); color: var(--ink); overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      #bg { background: radial-gradient(900px 900px at 50% 45%, #F7F9FC, var(--ground) 70%); }
+
+      /* Hook: ilk karede okunan vaat */
+      #hook { inset: auto; left: 120px; top: 310px; width: 768px; text-align: center; line-height: 1.05; }
+      #hook .l1 { display: block; font-weight: 600; font-size: 76px; letter-spacing: -0.02em; }
+      #hook .l2 { display: inline-block; font-family: var(--font-hand); font-weight: 700; font-size: 124px; color: var(--accent); line-height: 0.85; }
+      #hook .l3 { display: inline-block; font-weight: 600; font-size: 76px; letter-spacing: -0.02em; margin-left: 26px; }
+
+      /* Söylenen işler, el yazısıyla */
+      #words { z-index: 4; }
+      #words .wd { position: absolute; left: 0; top: 0; font-family: var(--font-hand); font-weight: 700; font-size: 84px; color: #5B6577; white-space: nowrap; }
+
+      /* Uygulama kartı */
+      #card { inset: auto; left: 120px; top: 300px; width: 768px; z-index: 3; background: var(--surface); border: 2px solid var(--line); border-radius: 48px; box-shadow: 0 30px 70px -40px rgba(15, 23, 42, .35); overflow: hidden; }
+      #card .head { display: flex; align-items: center; justify-content: space-between; padding: 32px 40px 24px; border-bottom: 2px solid var(--line); }
+      #card .day { display: flex; align-items: center; gap: 16px; font-size: 48px; font-weight: 700; }
+      #card .day i { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); }
+      #card .pill { background: var(--accent-soft); color: var(--accent); font-size: 32px; font-weight: 600; padding: 8px 28px; border-radius: 999px; }
+      #card .row { display: flex; align-items: center; gap: 28px; padding: 18px 40px; border-bottom: 2px solid var(--line); }
+      #card .row:last-child { border-bottom: 0; }
+      #card .cb { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 4px solid #94A3B8; }
+      #card .ti { font-size: 42px; font-weight: 400; }
+      #card .me { margin-top: 2px; font-size: 30px; color: var(--muted); }
+      #card .me b { font-weight: 600; color: var(--accent); }
+
+      #tik { inset: auto; left: 0; top: 0; width: 600px; height: 654px; transform-origin: 0 0; z-index: 5; }
+      #tik svg { width: 600px; height: 654px; display: block; }
+      #confetti { z-index: 6; }
+      #confetti svg { width: 1080px; height: 1920px; display: block; }
+
+      /* Bitiş kartı */
+      #endmark { inset: auto; left: 120px; top: 330px; width: 768px; display: flex; flex-direction: column; align-items: center; }
+      #endmark svg { width: 200px; height: 200px; }
+      #end-1 { margin-top: 56px; font-weight: 600; font-size: 96px; letter-spacing: -0.02em; text-align: center; line-height: 1.05; }
+      #end-2 { font-family: var(--font-hand); font-weight: 700; font-size: 124px; color: var(--accent); line-height: 0.95; text-align: center; }
+
+      #badges { margin-top: 44px; display: flex; gap: 24px; align-items: center; }
+      #b-apple { height: 84px; width: auto; display: block; }
+      #b-google { width: 282px; height: 84px; overflow: hidden; display: block; }
+      #b-google img { height: 125px; width: auto; margin: -20.5px 0 0 -20.5px; display: block; }
+
+      /* Altyazılar: Instagram'ın sağ buton şeridinden uzak */
+      #caps { inset: auto; left: 120px; top: 1170px; width: 660px; height: 76px; z-index: 7; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; }
+      .cap span.box { background: var(--ink); color: #fff; font-weight: 600; font-size: 42px; padding: 10px 30px 14px; border-radius: 22px; display: inline-flex; gap: 12px; }
+      .cap .w { opacity: 0.45; }
+      .cap .w.on { opacity: 1; }
+      .cap.tik span.box { background: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.4" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="13.4" data-track-index="0"></div>
+
+      <div id="hook" class="clip" data-start="0" data-duration="5.25" data-track-index="1">
+        <span class="l1" id="hook-1">Yapılacaklar listeni</span><span class="l2" id="hook-2">hiç yazmadan</span><span class="l3" id="hook-3">yap.</span>
+      </div>
+
+      <div id="words" class="clip" data-start="0" data-duration="4.5" data-track-index="2" data-layout-allow-overlap>
+        <span class="wd" id="wd0">dişçi</span>
+        <span class="wd" id="wd1">spor</span>
+        <span class="wd" id="wd2">rapor</span>
+      </div>
+
+      <div id="card" class="clip" data-start="5.13" data-duration="5.07" data-track-index="3">
+        <div class="head"><span class="day"><i></i>Yarın</span><span class="pill" id="pill">0 plan</span></div>
+        <div class="row" id="row1"><span class="cb"></span><div><div class="ti">Dişçiye git</div><div class="me">Yarın · Sağlık</div></div></div>
+        <div class="row" id="row2"><span class="cb"></span><div><div class="ti">Spora git</div><div class="me"><b>dişçiden sonra</b> · Spor</div></div></div>
+        <div class="row" id="row3"><span class="cb"></span><div><div class="ti">Raporu bitir</div><div class="me">Cuma · İş</div></div></div>
+      </div>
+
+      <div id="endmark" class="clip" data-start="10.2" data-duration="3.2" data-track-index="4">
+        <svg id="end-logo" viewBox="282 56 458 458" aria-label="tik">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0660D2"/><stop offset="1" stop-color="#013C9C"/></linearGradient></defs>
+          <rect x="282" y="56" width="458" height="458" rx="103" fill="url(#lg)"/>
+          <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M404 248V344Q404 370 430 370H438" stroke-width="28"/><path d="M376 278H440" stroke-width="20"/>
+            <path d="M488 282V370" stroke-width="28"/><path d="M474 224L490 238L528 194" stroke-width="22"/>
+            <path d="M552 236V368" stroke-width="28"/><path d="M557 323L614 278" stroke-width="28"/><path d="M569 322L616 370" stroke-width="28"/>
+          </g>
+        </svg>
+        <div id="end-1">Konuş,</div>
+        <div id="end-2">tik planlasın.</div>
+        <div id="badges"><img id="b-apple" src="assets/rozet/app-store-en.svg" alt="App Store'dan indirin"><span id="b-google" data-layout-allow-overflow><img src="assets/rozet/google-play-en.png" alt="Google Play'den alın"></span></div>
+      </div>
+
+      <div id="tik" class="clip" data-start="0" data-duration="13.4" data-track-index="5" data-layout-allow-overlap></div>
+      <div id="confetti" class="clip" data-start="0" data-duration="13.4" data-track-index="6" data-layout-allow-overlap data-layout-allow-overflow></div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="13.4" data-track-index="7" data-track-kind="captions">
+        <div class="cap" data-t="0.24,1.56"><span class="box"><span class="w" data-s="0.25">Yarın</span><span class="w" data-s="0.53">dişçiye</span><span class="w" data-s="0.93">gideceğim,</span></span></div>
+        <div class="cap" data-t="1.58,2.44"><span class="box"><span class="w" data-s="1.58">sonra</span><span class="w" data-s="1.9">spora.</span></span></div>
+        <div class="cap" data-t="2.46,3.36"><span class="box"><span class="w" data-s="2.47">Bir de</span><span class="w" data-s="2.85">cumaya</span><span class="w" data-s="3.17">kadar</span></span></div>
+        <div class="cap" data-t="3.38,4.95"><span class="box"><span class="w" data-s="3.41">o</span><span class="w" data-s="3.51">raporu</span><span class="w" data-s="3.87">bitirmem</span><span class="w" data-s="4.34">lazım!</span></span></div>
+        <div class="cap tik" data-t="5.08,6.25"><span class="box"><span class="w" data-s="5.08">Hepsini</span><span class="w" data-s="5.54">yakaladım!</span></span></div>
+        <div class="cap tik" data-t="6.9,7.98"><span class="box"><span class="w" data-s="6.9">Merhaba,</span><span class="w" data-s="7.48">ben</span><span class="w" data-s="7.65">tik!</span></span></div>
+        <div class="cap tik" data-t="8.0,8.82"><span class="box"><span class="w" data-s="8.04">Sen</span><span class="w" data-s="8.44">söyle,</span></span></div>
+        <div class="cap tik" data-t="8.83,9.85"><span class="box"><span class="w" data-s="8.85">ben</span><span class="w" data-s="9.07">planlayayım.</span></span></div>
+      </div>
+
+      <audio id="a-muzik" class="clip" src="assets/ses/muzik.mp3" data-start="0" data-duration="13.4" data-track-index="10" data-volume="0.2"></audio>
+      <audio id="a-user" class="clip" src="assets/ses/kullanici3.mp3" data-start="0.25" data-duration="4.64" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-tik3" class="clip" src="assets/ses/tik3.mp3" data-start="5.08" data-duration="1.09" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-tik2" class="clip" src="assets/ses/tik2.mp3" data-start="6.9" data-duration="2.93" data-track-index="11" data-volume="1"></audio>
+      <audio id="s-pop1" class="clip" src="assets/ses/pop.mp3" data-start="1.3" data-duration="0.72" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="s-pop2" class="clip" src="assets/ses/pop.mp3" data-start="2.6" data-duration="0.72" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="s-pop3" class="clip" src="assets/ses/pop.mp3" data-start="4.25" data-duration="0.72" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="s-whoosh" class="clip" src="assets/ses/whoosh-short.mp3" data-start="5.13" data-duration="0.57" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="s-tik1" class="clip" src="assets/ses/tik.wav" data-start="5.43" data-duration="0.32" data-track-index="15" data-volume="0.9"></audio>
+      <audio id="s-tik2" class="clip" src="assets/ses/tik.wav" data-start="5.73" data-duration="0.32" data-track-index="16" data-volume="0.9"></audio>
+      <audio id="s-tik3" class="clip" src="assets/ses/tik.wav" data-start="6.03" data-duration="0.32" data-track-index="15" data-volume="0.9"></audio>
+      <audio id="s-sparkle" class="clip" src="assets/ses/sparkle.mp3" data-start="6.43" data-duration="1.8" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="s-pop" class="clip" src="assets/ses/pop.mp3" data-start="10.3" data-duration="0.72" data-track-index="13" data-volume="0.6"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const T = { CATCH: [1.3, 2.6, 4.25], ROWS: [5.43, 5.73, 6.03], CELEB: 6.45, TIK3: 5.08, TIK2: 6.9, END: 10.2, TOTAL: 13.4, SPEECH_END: 4.98 };
+      const TR = TikAnim.track, ST = TikAnim.step;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const ease = { inC: (x) => x * x * x, outB: (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); } };
+
+      /* Söylenen işler: [x, y, söylendiği an, yakalandığı an] */
+      const W = [[250, 640, 0.53, T.CATCH[0]], [790, 640, 1.9, T.CATCH[1]], [250, 760, 3.51, T.CATCH[2]]];
+      const wEls = W.map((_, i) => document.getElementById("wd" + i));
+      const HAND = [540, 930];
+      function renderWords(t) {
+        W.forEach(([bx, by, said, caught], i) => {
+          const el = wEls[i];
+          const a = clamp((t - said) / 0.3, 0, 1);
+          let x = bx + Math.sin(t * 1.3 + i * 1.9) * 10, y = by + Math.cos(t * 1.1 + i * 2.4) * 8;
+          let sc = t < said ? 0 : 0.5 + 0.5 * ease.outB(a), rot = Math.sin(t * 0.9 + i) * 6, op = t < said ? 0 : 1;
+          const lit = t >= caught - 0.32;
+          el.style.color = lit ? "#054EB3" : "#5B6577";
+          const f = clamp((t - (caught - 0.3)) / 0.3, 0, 1), e = ease.inC(f);
+          x += (HAND[0] - x) * e; y += (HAND[1] - y) * e; sc *= 1 - 0.8 * e; rot *= 1 - e;
+          if (t >= caught) op = 0;
+          el.style.opacity = op;
+          el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        });
+      }
+
+      /* tik'in hareket izleri */
+      const C = T.CATCH, R = T.ROWS, E = T.END, K = T.CELEB;
+      const catchArm = (base, up) => C.flatMap((c) => [[c - 0.2, base], [c - 0.02, up, "outQuad"], [c + 0.22, base]]);
+      const tk = {
+        ground: TR([[0, 1135], [5.03, 1135], [5.33, 1180, "inOut"], [E - 0.1, 1180], [E + 0.45, 1236, "inOut"]]),
+        sc: TR([[0, 0.92], [5.03, 0.92], [5.33, 0.58, "inOut"], [E - 0.1, 0.58], [E + 0.45, 0.42, "inOut"]]),
+        squash: TR([[0, 1], ...C.flatMap((c) => [[c - 0.06, 1], [c + 0.02, 0.9], [c + 0.14, 1.04], [c + 0.24, 1]]),
+          [K - 0.14, 1], [K - 0.04, 0.82], [K + 0.06, 1.12, "outQuad"], [K + 0.42, 1.04], [K + 0.54, 0.86], [K + 0.68, 1]]),
+        lift: TR([[0, 0], [K - 0.04, 0], [K + 0.22, 130, "outQuad"], [K + 0.54, 0, "inQuad"], [99, 0]]),
+        armR: TR([[0, 128], ...catchArm(128, 158), [4.98, 128], [K - 0.12, 60], [K, 165, "outBack"], [K + 1.2, 165], [T.TIK2 + 0.6, 60], [E, 60], [E + 0.4, 140, "outBack"], [99, 140]]),
+        armL: TR([[0, 18], ...catchArm(18, 70), [K - 0.12, 30], [K, 160, "outBack"], [K + 1.2, 160], [T.TIK2 + 0.6, 30], [99, 30]]),
+        lean: TR([[0, 7], [4.98, 7], [5.23, 0], [99, 0]]),
+        glow: TR([[0, 0], [K - 0.02, 0], [K + 0.06, 1, "outQuad"], [K + 1.3, 0.4], [99, 0.4]]),
+        legs: ST([[0, "stand"], [K - 0.04, "tuck"], [K + 0.54, "stand"]]),
+        eyes: ST([[0, "open"], ...C.flatMap((c) => [[c, "happy"], [c + 0.25, "open"]]), [5.08, "happy"], [5.58, "open"], [K - 0.1, "happy"], [T.TIK2 + 0.2, "open"], [E, "happy"]]),
+      };
+      // dinlerken o an söylenen kelimeye bakar
+      function look(t) {
+        for (let i = W.length - 1; i >= 0; i--) {
+          const [bx, by, said, caught] = W[i];
+          if (t >= said && t < caught) return [bx < 540 ? -0.85 : 0.85, by < 750 ? -0.45 : 0.1];
+        }
+        return [0, 0];
+      }
+      const SPEECH = [[T.TIK3, [[0, .407], [.458, 1.085]]], [T.TIK2, [[0, .542], [.576, .678], [.746, 1.017], [1.136, 1.492], [1.536, 1.898], [1.949, 2.102], [2.169, 2.644]]]];
+      function mouth(t) {
+        for (const [o, ws] of SPEECH) for (const [s, e] of ws) if (t >= o + s && t < o + e) return Math.floor((t - o - s) * 11) % 2 ? "o" : "grin";
+        if (C.some((c) => t >= c && t < c + 0.3)) return "grin";
+        if (t >= K - 0.1) return "grin";
+        return t < T.SPEECH_END ? "o" : "smile";
+      }
+      const BLINKS = TikAnim.blink([2.0, 3.8, 9.4, 11.6]);
+
+      const tikEl = document.getElementById("tik"), confEl = document.getElementById("confetti");
+      function renderTik(t) {
+        let eyes = tk.eyes(t); if (BLINKS(t) && eyes === "open") eyes = "closed";
+        let armR = tk.armR(t); if (t > E + 0.4) armR += Math.sin((t - E - 0.4) * 9) * 16;
+        const bob = t < E ? Math.sin(t * 3.1) * 6 : 0;
+        const listening = t < T.SPEECH_END;
+        tikEl.innerHTML = Tik.svg({
+          eyes, mouth: mouth(t), look: look(t), armL: tk.armL(t), armR, lean: tk.lean(t),
+          squash: tk.squash(t), lift: tk.lift(t), legs: tk.legs(t), glow: tk.glow(t),
+          front: listening ? TikPoz.soundWavesBlue : "",
+        });
+        const s = tk.sc(t);
+        tikEl.style.transform = `translate(${(540 - 300 * s).toFixed(1)}px, ${(tk.ground(t) - 583 * s + bob).toFixed(1)}px) scale(${s.toFixed(3)})`;
+        confEl.innerHTML = TikAnim.confetti(t, K, { x: 540, y: 820, n: 80, seed: 6 });
+      }
+      const pillEl = document.getElementById("pill");
+      function renderAt(t) {
+        renderWords(t); renderTik(t);
+        pillEl.textContent = R.filter((r) => t >= r).length + " plan";
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: T.TOTAL, duration: T.TOTAL, ease: "none", onUpdate: () => renderAt(tl.time()) }, 0);
+
+      // hook: ilk karede okunuyor, "hiç yazmadan" hafifçe sallanıyor
+      tl.fromTo("#hook-2", { rotation: -3, scale: 0.94 }, { rotation: 2, scale: 1, duration: 0.45, ease: "back.out(2)" }, 0);
+      tl.to("#hook-2", { rotation: -2, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.45);
+      tl.to("#hook-1, #hook-2, #hook-3", { y: -50, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.04 }, 4.9);
+
+      // kart: tik yakaladıklarını bırakıyor
+      tl.fromTo("#card", { y: -50, opacity: 0, scale: 0.96 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 5.13);
+      ["#row1", "#row2", "#row3"].forEach((id, i) => {
+        tl.fromTo(id, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)" }, R[i] - 0.05);
+        tl.fromTo(`${id} .cb`, { scale: 0.4 }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, R[i] - 0.05);
+        tl.fromTo("#pill", { scale: 1 }, { scale: 1.14, duration: 0.08, yoyo: true, repeat: 1 }, R[i]);
+      });
+      tl.to("#card", { y: -60, opacity: 0, duration: 0.35, ease: "power2.in" }, E - 0.35);
+
+      // bitiş kartı
+      tl.fromTo("#end-logo", { scale: 0.5, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, E + 0.05);
+      tl.fromTo("#end-1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, E + 0.3);
+      tl.fromTo("#end-2", { y: 40, opacity: 0, rotation: -3 }, { y: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, E + 0.45);
+      tl.fromTo("#b-apple, #b-google", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.1 }, E + 0.7);
+
+      // altyazılar
+      document.querySelectorAll(".cap").forEach((g) => {
+        const [s, e] = g.dataset.t.split(",").map(Number);
+        tl.fromTo(g, { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(2.5)" }, Math.max(0, s - 0.04));
+        g.querySelectorAll(".w").forEach((w) => tl.set(w, { className: "w on" }, +w.dataset.s));
+        tl.to(g, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.02);
+      });
+
+      window.__timelines["main"] = tl;
+      renderAt(0);
+    </script>
+  </body>
+</html>

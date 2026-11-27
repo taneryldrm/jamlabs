@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/tik.js"></script>
+    <script src="assets/js/pozlar.js"></script>
+    <script src="assets/js/tik-anim.js"></script>
+    <script src="assets/js/seytan.js"></script>
+    <style>
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_400Regular.ttf); font-weight: 400; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_600SemiBold.ttf); font-weight: 600; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_700Bold.ttf); font-weight: 700; }
+      @font-face { font-family: "Caveat"; src: url(assets/fonts/Caveat-Bold.ttf); font-weight: 700; }
+      /* Gece, telefon ışığı, büyüyen gölge */
+      :root { --night: #121829; --ink: #05070F; --text: #F1F4FA; --muted: #A9B3C8; --warm: #FFD447; --red: #E2363A; --blue: #054EB3; --font-ui: "Hanken Grotesk", sans-serif; --font-hand: "Caveat", cursive; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--night); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-ui); color: var(--text); overflow: hidden; font-variant-numeric: tabular-nums; }
+      .clip { position: absolute; inset: 0; }
+      #room svg { width: 1080px; height: 1920px; display: block; }
+
+      #hook { inset: auto; left: 120px; top: 300px; width: 768px; text-align: center; z-index: 6; }
+      #hook .pov { font-size: 30px; font-weight: 700; letter-spacing: .18em; color: var(--muted); }
+      #hook .t { margin-top: 8px; font-size: 60px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+      #hook .t em { font-style: normal; font-family: var(--font-hand); font-weight: 700; font-size: 90px; color: var(--warm); line-height: .8; white-space: nowrap; display: inline-block; }
+
+      #shadow { inset: auto; left: 0; top: 0; width: 600px; height: 675px; transform-origin: 0 0; z-index: 1; }
+      #devil { inset: auto; left: 0; top: 0; width: 600px; height: 675px; transform-origin: 0 0; z-index: 3; }
+      #shadow svg, #devil svg, #minis svg, #zoom svg, #endeyes svg { width: 100%; height: 100%; display: block; }
+      #tik { inset: auto; left: 0; top: 0; width: 600px; height: 654px; transform-origin: 0 0; z-index: 4; }
+      #tik svg { width: 600px; height: 654px; display: block; }
+      #minis { z-index: 5; }
+      #minis .m { position: absolute; left: 0; top: 0; width: 120px; height: 135px; transform-origin: 0 0; }
+      #zoom { z-index: 7; }
+      #zoom .z { position: absolute; left: 0; top: 0; width: 600px; height: 675px; transform-origin: 0 0; }
+
+      #clockface { inset: auto; left: 772px; top: 904px; width: 116px; height: 56px; z-index: 2; display: grid; place-items: center; }
+      #digits { font-size: 40px; font-weight: 700; color: #FF4D4D; letter-spacing: .02em; text-shadow: 0 0 14px rgba(255, 77, 77, .7); }
+
+      /* Bitiş */
+      #end { z-index: 8; background: #07090F; }
+      #end .ep { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: .22em; color: #FF4D4D; }
+      #end .q { position: absolute; left: 120px; width: 768px; top: 380px; text-align: center; font-family: var(--font-hand); font-weight: 700; font-size: 112px; line-height: .95; color: var(--text); }
+      #endeyes { position: absolute; left: 0; top: 0; width: 600px; height: 675px; transform-origin: 0 0; }
+      #end .cta { position: absolute; left: 0; right: 0; top: 990px; text-align: center; font-size: 40px; font-weight: 600; color: var(--muted); }
+      #end .brand { position: absolute; left: 0; right: 0; top: 1062px; display: flex; gap: 20px; align-items: center; justify-content: center; }
+      #end .brand svg.logo { width: 76px; height: 76px; }
+      #b-apple { height: 64px; width: auto; display: block; }
+      #b-google { width: 215px; height: 64px; overflow: hidden; display: block; }
+      #b-google img { height: 95px; width: auto; margin: -15.5px 0 0 -15.5px; display: block; }
+
+      #caps { inset: auto; left: 120px; top: 1172px; width: 660px; height: 74px; z-index: 9; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; }
+      .cap span.box { color: #fff; font-weight: 600; font-size: 40px; padding: 10px 28px 13px; border-radius: 20px; display: inline-flex; gap: 11px; }
+      .cap.u span.box { background: #334155; }
+      .cap.c span.box { background: #B8212F; }
+      .cap.t span.box { background: var(--blue); }
+      .cap .w { opacity: 0.45; white-space: nowrap; }
+      .cap .w.on { opacity: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="19.6" data-width="1080" data-height="1920">
+
+      <div id="room" class="clip" data-start="0" data-duration="16.3" data-track-index="0" data-layout-allow-overlap>
+        <svg viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C2440"/><stop offset="1" stop-color="#121829"/></linearGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9CC0FF" stop-opacity=".55"/><stop offset=".5" stop-color="#5E86D9" stop-opacity=".18"/><stop offset="1" stop-color="#5E86D9" stop-opacity="0"/></radialGradient>
+            <radialGradient id="face" cx="70%" cy="40%" r="70%"><stop offset="0" stop-color="#7F9FE0"/><stop offset="1" stop-color="#2A3456"/></radialGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2650"/><stop offset="1" stop-color="#2E3F78"/></linearGradient>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#wall)"/>
+          <rect y="1130" width="1080" height="790" fill="#0E1322"/>
+          <!-- pencere, ay -->
+          <rect x="640" y="470" width="224" height="270" rx="10" fill="#2B3658"/>
+          <rect x="654" y="484" width="196" height="242" rx="6" fill="url(#sky)"/>
+          <circle cx="796" cy="540" r="30" fill="#F5E6B8"/><circle cx="808" cy="532" r="28" fill="url(#sky)"/>
+          <g fill="#C9D6FF"><circle cx="690" cy="520" r="2.5"/><circle cx="730" cy="640" r="2"/><circle cx="820" cy="660" r="2.5"/><circle cx="700" cy="690" r="1.8"/></g>
+          <rect x="748" y="484" width="8" height="242" fill="#2B3658"/><rect x="654" y="600" width="196" height="8" fill="#2B3658"/>
+          <!-- komodin -->
+          <rect x="760" y="962" width="140" height="168" rx="10" fill="#1E2640"/>
+          <rect x="772" y="904" width="116" height="56" rx="10" fill="#0A0E1A"/>
+          <!-- yatak ve kişi -->
+          <rect x="70" y="900" width="70" height="230" rx="18" fill="#28324F"/>
+          <rect x="90" y="1000" width="650" height="130" rx="22" fill="#232C49"/>
+          <ellipse cx="220" cy="990" rx="110" ry="34" fill="#3A4672"/>
+          <circle cx="262" cy="952" r="46" fill="url(#face)"/>
+          <path d="M240 912 Q262 886 300 906 Q290 924 262 928 Q246 930 240 912 Z" fill="#1A2038"/>
+          <path d="M210 1010 C300 950 420 968 520 980 C620 990 690 1000 736 1010 L736 1060 L210 1060 Z" fill="#33406B"/>
+          <path d="M300 990 Q340 960 368 918" fill="none" stroke="#2F3A61" stroke-width="22" stroke-linecap="round"/>
+          <circle id="phoneglow" cx="380" cy="890" r="230" fill="url(#glow)"/>
+          <g transform="rotate(-22 380 890)"><rect x="362" y="856" width="38" height="66" rx="8" fill="#0F172A"/><rect id="screen" x="366" y="861" width="30" height="56" rx="5" fill="#CFE2FF"/></g>
+          <rect id="dark" width="1080" height="1920" fill="#05070F" opacity="0"/>
+        </svg>
+      </div>
+      <div id="clockface" class="clip" data-start="0" data-duration="16.3" data-track-index="1"><span id="digits">23:59</span></div>
+
+      <div id="shadow" class="clip" data-start="0" data-duration="11.2" data-track-index="2" data-layout-allow-overlap></div>
+      <div id="devil" class="clip" data-start="10.6" data-duration="3.4" data-track-index="3" data-layout-allow-overlap></div>
+      <div id="tik" class="clip" data-start="8.6" data-duration="7.7" data-track-index="4" data-layout-allow-overlap></div>
+      <div id="minis" class="clip" data-start="13.8" data-duration="2.5" data-track-index="5" data-layout-allow-overlap data-layout-allow-overflow>
+        <div class="m" id="m0"></div><div class="m" id="m1"></div><div class="m" id="m2"></div><div class="m" id="m3"></div>
+        <div class="m" id="m4"></div><div class="m" id="m5"></div><div class="m" id="m6"></div><div class="m" id="m7"></div>
+        <div class="m" id="m8"></div><div class="m" id="m9"></div><div class="m" id="m10"></div><div class="m" id="m11"></div>
+      </div>
+      <div id="zoom" class="clip" data-start="15.4" data-duration="0.95" data-track-index="6" data-layout-allow-overlap data-layout-allow-overflow><div class="z" id="z0"></div></div>
+
+      <div id="hook" class="clip" data-start="0" data-duration="5.3" data-track-index="7">
+        <div class="pov">POV</div>
+        <div class="t" id="hook-t"><em>"Sadece 5 dakika"</em><br>dedin.</div>
+      </div>
+
+      <div id="end" class="clip" data-start="16.3" data-duration="3.3" data-track-index="8">
+        <div class="ep" id="end-ep">BÖLÜM 2</div>
+        <div class="q" id="end-q">Canavar kimin evinde?</div>
+        <div id="endeyes"></div>
+        <div class="cta" id="end-cta">Takip et, kaçırma.</div>
+        <div class="brand" id="end-brand">
+          <svg class="logo" viewBox="282 56 458 458" aria-label="tik">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0660D2"/><stop offset="1" stop-color="#013C9C"/></linearGradient></defs>
+            <rect x="282" y="56" width="458" height="458" rx="103" fill="url(#lg)"/>
+            <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M404 248V344Q404 370 430 370H438" stroke-width="28"/><path d="M376 278H440" stroke-width="20"/>
+              <path d="M488 282V370" stroke-width="28"/><path d="M474 224L490 238L528 194" stroke-width="22"/>
+              <path d="M552 236V368" stroke-width="28"/><path d="M557 323L614 278" stroke-width="28"/><path d="M569 322L616 370" stroke-width="28"/>
+            </g>
+          </svg>
+          <img id="b-apple" src="assets/rozet/app-store-en.svg" alt="App Store'dan indirin"><span id="b-google" data-layout-allow-overflow><img src="assets/rozet/google-play-en.png" alt="Google Play'den alın"></span>
+        </div>
+      </div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="19.6" data-track-index="9" data-track-kind="captions">
+        <div class="cap u" data-t="0.28,1.62"><span class="box"><span class="w" data-s="0.3">Beş</span><span class="w" data-s="0.73">dakika</span><span class="w" data-s="1.04">daha...</span></span></div>
+        <div class="cap c" data-t="2.08,3.42"><span class="box"><span class="w" data-s="2.1">Bir video</span><span class="w" data-s="2.63">daha</span><span class="w" data-s="2.93">izle...</span></span></div>
+        <div class="cap u" data-t="3.73,5.22"><span class="box"><span class="w" data-s="3.75">Tamam,</span><span class="w" data-s="4.27">son bir</span><span class="w" data-s="4.62">video...</span></span></div>
+        <div class="cap c" data-t="5.68,7.18"><span class="box"><span class="w" data-s="5.7">Hı</span><span class="w" data-s="5.94">hı</span><span class="w" data-s="6.34">hı...</span></span></div>
+        <div class="cap c" data-t="7.2,8.55"><span class="box"><span class="w" data-s="7.22">yarın</span><span class="w" data-s="7.72">yaparsın.</span></span></div>
+        <div class="cap t" data-t="9.13,10.35"><span class="box"><span class="w" data-s="9.15">Dur!</span><span class="w" data-s="9.47">Arkanda</span><span class="w" data-s="9.94">ne var?!</span></span></div>
+        <div class="cap c" data-t="11.03,13.65"><span class="box"><span class="w" data-s="11.05">Sonunda</span><span class="w" data-s="11.67">tanıştık,</span><span class="w" data-s="12.78">tik.</span></span></div>
+        <div class="cap c" data-t="14.03,15.0"><span class="box"><span class="w" data-s="14.05">Yarın...</span></span></div>
+        <div class="cap c" data-t="15.0,16.25"><span class="box"><span class="w" data-s="15.01">seni</span><span class="w" data-s="15.38">de</span><span class="w" data-s="15.53">bulacağım.</span></span></div>
+      </div>
+
+      <audio id="a-muzik" class="clip" src="assets/ses/b/muzik.mp3" data-start="0" data-duration="19.6" data-track-index="10" data-volume="0.28"></audio>
+      <audio id="a-u1" class="clip" src="assets/ses/b/u1.mp3" data-start="0.3" data-duration="1.28" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-c1" class="clip" src="assets/ses/b/c1.mp3" data-start="2.1" data-duration="1.28" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-u2" class="clip" src="assets/ses/b/u2.mp3" data-start="3.75" data-duration="1.44" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-c2" class="clip" src="assets/ses/b/c2.mp3" data-start="5.7" data-duration="2.8" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-t" class="clip" src="assets/ses/b/t.mp3" data-start="9.15" data-duration="1.15" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-c3" class="clip" src="assets/ses/b/c3.mp3" data-start="11.05" data-duration="2.56" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-c4" class="clip" src="assets/ses/b/c4.mp3" data-start="14.05" data-duration="2.16" data-track-index="11" data-volume="1"></audio>
+      <audio id="s-riser" class="clip" src="assets/ses/riser.mp3" data-start="0.72" data-duration="10.03" data-track-index="12" data-volume="0.22"></audio>
+      <audio id="s-flip1" class="clip" src="assets/ses/click-soft.mp3" data-start="1.75" data-duration="0.3" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="s-flip2" class="clip" src="assets/ses/click-soft.mp3" data-start="5.35" data-duration="0.3" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="s-pop" class="clip" src="assets/ses/pop.mp3" data-start="8.7" data-duration="0.72" data-track-index="14" data-volume="0.55"></audio>
+      <audio id="s-hit" class="clip" src="assets/ses/impact-bass-1.mp3" data-start="10.75" data-duration="1.0" data-track-index="14" data-volume="0.6"></audio>
+      <audio id="s-split" class="clip" src="assets/ses/whoosh-cinematic.mp3" data-start="13.85" data-duration="1.5" data-track-index="15" data-volume="0.45"></audio>
+      <audio id="s-zoom" class="clip" src="assets/ses/whoosh-short.mp3" data-start="15.6" data-duration="0.57" data-track-index="16" data-volume="0.5"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const T = { U1: 0.3, SK1: 1.75, C1: 2.1, U2: 3.75, SK2: 5.35, C2: 5.7, POP: 8.7, LAND: 9.05, TL: 9.15, TURN: 10.4, REV: 10.75, C3: 11.05, SPLIT: 13.85, C4: 14.05, ZOOM: 15.45, END: 16.3, TOTAL: 19.6 };
+      const TR = TikAnim.track, ST = TikAnim.step;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const flap = (t, o, ws, a, b) => { for (const [s, e] of ws) if (t >= o + s && t < o + e) return Math.floor((t - o - s) * 10) % 2 ? a : b; return null; };
+      const place = (el, cx, ground, s, w, gy) => { el.style.transform = `translate(${(cx - (w / 2) * s).toFixed(1)}px, ${(ground - gy * s).toFixed(1)}px) scale(${s.toFixed(3)})`; };
+
+      /* duvardaki gölge: her "5 dakika"da büyür; kıkırdarken gözleri belli belirsiz parlar; döndüğünde gözler açılır */
+      const shadowEl = document.getElementById("shadow");
+      const sh = {
+        sc: TR([[0, 0.42], [T.SK1, 0.42], [T.SK1 + 0.6, 0.7, "outBack"], [T.SK2, 0.7], [T.SK2 + 0.7, 1.06, "outBack"], [T.REV, 1.06], [T.REV + 0.3, 0.9]]),
+        glow: TR([[0, 0], [T.C2, 0], [T.C2 + 0.2, 0.45], [T.C2 + 0.5, 0.1], [T.C2 + 0.8, 0.4], [T.C2 + 1.4, 0], [T.TURN, 0], [T.TURN + 0.25, 1, "outQuad"], [99, 1]]),
+        op: TR([[0, 0.78], [T.REV, 0.78], [T.REV + 0.3, 0]]),
+      };
+      function renderShadow(t) {
+        if (t >= T.REV + 0.32) return;
+        shadowEl.innerHTML = Seytan.svg({ silhouette: true, glow: sh.glow(t), wing: Math.sin(t * 1.6) * 6, tail: Math.sin(t * 1.2) * 10, look: t >= T.TURN ? [0.9, 0] : [0.4, 0] });
+        shadowEl.style.opacity = sh.op(t);
+        place(shadowEl, 300 + Math.sin(t * 0.9) * 6, 985, sh.sc(t), 600, 612);
+      }
+
+      /* ortaya çıkan Şeytancık */
+      const devilEl = document.getElementById("devil");
+      const CW = { c3: [T.C3, [[0, .56], [.62, 1.64], [1.73, 2.56]]] };
+      function renderDevil(t) {
+        if (t < T.REV - 0.05 || t >= T.SPLIT + 0.12) { devilEl.innerHTML = ""; return; }
+        const k = clamp((t - T.REV) / 0.35, 0, 1);
+        const pre = t >= T.SPLIT - 0.15 ? 0.84 : 1;
+        const mouth = flap(t, CW.c3[0], CW.c3[1], "o", "smirk") || (t >= T.SPLIT - 0.4 ? "grin" : "smirk");
+        devilEl.innerHTML = Seytan.svg({ eyes: t < T.REV + 0.25 ? "open" : "sly", mouth, look: [0.8, 0.1], wing: Math.sin(t * 9) * 14, tail: Math.sin(t * 3) * 12, squash: pre });
+        devilEl.style.opacity = k;
+        const sc = 0.62 * (0.7 + 0.3 * (1 - Math.pow(1 - k, 3))) * (t >= T.SPLIT ? 1 - clamp((t - T.SPLIT) / 0.12, 0, 1) : 1);
+        place(devilEl, 330, 1012, sc, 600, 612);
+      }
+
+      /* bölünen küçük canavarlar: her biri bir yöne kaçar (pencere, kenarlar) */
+      const MINI = [[760, 560], [820, 640], [700, 500], [980, 420], [1100, 780], [1080, 1080], [80, 380], [-60, 700], [-80, 1040], [430, 260], [600, 300], [880, 1240]];
+      const miniEls = MINI.map((_, i) => document.getElementById("m" + i));
+      function renderMinis(t) {
+        const d = t - T.SPLIT;
+        if (d < 0 || d > 2.4) return;
+        MINI.forEach(([tx, ty], i) => {
+          const delay = (i % 4) * 0.06, k = clamp((d - delay) / 1.35, 0, 1), e = 1 - Math.pow(1 - k, 2);
+          const sx = 330, sy = 830, mx = (sx + tx) / 2 + (i % 2 ? 140 : -140), my = Math.min(sy, ty) - 220;
+          const x = (1 - e) * (1 - e) * sx + 2 * (1 - e) * e * mx + e * e * tx, y = (1 - e) * (1 - e) * sy + 2 * (1 - e) * e * my + e * e * ty;
+          const s = (0.16 + 0.08 * Math.sin(i)) * (k < 0.08 ? k / 0.08 : 1) * (1 - clamp((k - 0.85) / 0.15, 0, 1) * 0.6);
+          const el = miniEls[i];
+          el.innerHTML = Seytan.svg({ eyes: "sly", mouth: i % 3 ? "grin" : "laugh", wing: Math.sin(t * 24 + i) * 26, tail: Math.sin(t * 8 + i) * 18, shadow: false, look: [tx > sx ? 0.9 : -0.9, 0] });
+          el.style.opacity = k >= 1 ? 0 : 1;
+          el.style.transform = `translate(${(x - 60 * s * 5).toFixed(1)}px, ${(y - 67 * s * 5).toFixed(1)}px) scale(${(s * 5).toFixed(3)}) rotate(${(Math.sin(t * 6 + i) * 12).toFixed(1)}deg)`;
+        });
+      }
+      /* biri kameraya doğru uçar: gözleri ekranı doldurur */
+      const zEl = document.getElementById("z0");
+      function renderZoom(t) {
+        const d = t - T.ZOOM; if (d < 0 || d > 0.9) return;
+        const k = clamp(d / 0.85, 0, 1), e = k * k;
+        zEl.innerHTML = Seytan.svg({ eyes: "sly", mouth: "grin", wing: Math.sin(t * 24) * 22, look: [0, 0], shadow: false });
+        place(zEl, 860 - 320 * e, 600 + 520 * e, 0.12 + 4.2 * e, 600, 340);
+      }
+
+      /* tik: telefondan fırlar, gölgeyi görür, şok olur */
+      const tikEl = document.getElementById("tik");
+      const TW = [T.TL, [[0, .271], [.322, .746], [.791, .881], [.932, 1.153]]];
+      const tk = {
+        x: TR([[0, 385], [T.POP, 385], [T.LAND, 600, "outQuad"], [99, 600]]),
+        g: TR([[0, 905], [T.POP, 905], [T.POP + 0.18, 820, "outQuad"], [T.LAND, 1010, "inQuad"], [99, 1010]]),
+        sc: TR([[0, 0.06], [T.POP, 0.06], [T.POP + 0.2, 0.42, "outBack"], [99, 0.42]]),
+        squash: TR([[0, 1], [T.LAND, 1], [T.LAND + 0.06, 0.8], [T.LAND + 0.2, 1.08], [T.LAND + 0.32, 1], [T.REV, 1], [T.REV + 0.06, 0.86], [T.REV + 0.2, 1.08], [T.REV + 0.32, 1]]),
+        armL: TR([[0, 30], [T.TL + 0.25, 30], [T.TL + 0.45, 100, "outBack"], [T.TURN, 100], [T.REV, 0], [99, 0]]),
+        armR: TR([[0, 30], [T.REV, 30], [T.REV + 0.1, 0], [99, 0]]),
+        tuft: TR([[0, 1], [T.TL, 1], [T.TL + 0.15, 1.3], [T.REV, 1.3], [T.REV + 0.12, 1.5, "outBack"], [99, 1.5]]),
+        eyes: ST([[0, "happy"], [T.LAND + 0.2, "open"], [T.TL, "wide"], [T.SPLIT + 0.3, "wide"]]),
+      };
+      function renderTik(t) {
+        if (t < T.POP - 0.02) return;
+        const mouth = flap(t, TW[0], TW[1], "o", "grin") || (t >= T.TL + 1.15 ? "o" : "grin");
+        const shake = t >= T.REV && t < T.REV + 1.6 ? Math.sin(t * 70) * 3 : 0;
+        tikEl.innerHTML = Tik.svg({ eyes: tk.eyes(t), mouth, look: t >= T.SPLIT ? [0.6, -0.6] : [-0.9, -0.3], armL: tk.armL(t), armR: tk.armR(t), squash: tk.squash(t), tuftStretch: tk.tuft(t) });
+        place(tikEl, tk.x(t) + shake, tk.g(t), tk.sc(t), 600, 583);
+      }
+
+      /* dijital saat ve telefon ışığı */
+      const digits = document.getElementById("digits");
+      function renderClock(t) { digits.textContent = t < T.SK1 ? "23:59" : t < T.SK2 ? "01:12" : "03:04"; }
+      const glowEl = document.getElementById("phoneglow");
+      function renderGlow(t) { glowEl.setAttribute("opacity", (0.85 + Math.sin(t * 7.3) * 0.08 + Math.sin(t * 2.1) * 0.05).toFixed(3)); }
+
+      /* bitiş: karanlıkta iki sarı göz */
+      const eyesEl = document.getElementById("endeyes");
+      function renderEnd(t) {
+        if (t < T.END) return;
+        const d = t - T.END, blink = d > 1.6 && d < 1.72;
+        eyesEl.innerHTML = Seytan.svg({ silhouette: true, glow: blink ? 0 : clamp(d / 0.4, 0, 1), look: [Math.sin(d * 1.2) * 0.5, 0] });
+        place(eyesEl, 540, 1240, 1.25, 600, 612);
+      }
+
+      function renderAt(t) { renderClock(t); renderGlow(t); renderShadow(t); renderDevil(t); renderTik(t); renderMinis(t); renderZoom(t); renderEnd(t); }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: T.TOTAL, duration: T.TOTAL, ease: "none", onUpdate: () => renderAt(tl.time()) }, 0);
+
+      tl.fromTo("#hook-t em", { scale: 0.92, rotation: -3 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 0);
+      tl.to("#hook .pov, #hook-t", { y: -40, opacity: 0, duration: 0.3, ease: "power2.in", stagger: 0.05 }, 5.0);
+      [T.SK1, T.SK2].forEach((at) => tl.fromTo("#digits", { scaleY: 0.2, opacity: 0.3 }, { scaleY: 1, opacity: 1, duration: 0.2, ease: "back.out(2)", immediateRender: false }, at));
+      tl.to("#dark", { attr: { opacity: 0.12 }, duration: 0.6 }, T.SK1);
+      tl.to("#dark", { attr: { opacity: 0.24 }, duration: 0.6 }, T.SK2);
+      tl.to("#dark", { attr: { opacity: 0.05 }, duration: 0.15, yoyo: true, repeat: 1 }, T.REV);
+      // bitiş
+      tl.fromTo("#end", { opacity: 0 }, { opacity: 1, duration: 0.2 }, T.END - 0.02);
+      tl.fromTo("#end-ep", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, T.END + 0.15);
+      tl.fromTo("#end-q", { y: 30, opacity: 0, rotation: -2 }, { y: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, T.END + 0.3);
+      tl.fromTo("#end-cta", { opacity: 0 }, { opacity: 1, duration: 0.35 }, T.END + 0.8);
+      tl.fromTo("#end-brand", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, T.END + 1.0);
+
+      document.querySelectorAll(".cap").forEach((g) => {
+        const [s, e] = g.dataset.t.split(",").map(Number);
+        tl.fromTo(g, { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(2.5)" }, Math.max(0, s - 0.04));
+        g.querySelectorAll(".w").forEach((w) => tl.set(w, { className: "w on" }, +w.dataset.s));
+        tl.to(g, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.02);
+      });
+
+      window.__timelines["main"] = tl;
+      renderAt(0);
+    </script>
+  </body>
+</html>

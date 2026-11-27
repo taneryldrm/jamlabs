@@ -1,0 +1,29 @@
+{
+ "tik": {
+  "voice_id": "AFfrLyOKw5V3PKYnOUKF",
+  "ad": "tik-enerjik",
+  "model": "eleven_v3",
+  "hizlandirma_atempo": 1.18,
+  "not": "R-enerjik-2 seçildi (2026-11-27). Yeni cümle: tts.py ile eleven_v3, sonra ffmpeg atempo=1.18; kelime zamanları 1.18'e bölünür. Örnek: ses/01-ses-adaylari/tur-6/2-hizlandirilmis-yuzde18.mp3"
+ },
+ "kullanici": {
+  "voice_id": "RinirdmtMjzTejCG7pod",
+  "ad": "tik-kullanici",
+  "model": "eleven_v3",
+  "not": "K4R-kendiliginden-2 seçildi (2026-11-27); tasarım kimliği kaybolduğu için o örnekten anlık klonlandı. Hızlandırma yok."
+ },
+ "tik_eski": {
+  "voice_id": "4W4lscFvLgIhH4Pkxgv0",
+  "onizleme": "1"
+ },
+ "kullanici_eski": {
+  "voice_id": "lIM9DyL0UbjD9kJ0DMh4",
+  "onizleme": "1"
+ },
+ "canavar": {
+  "voice_id": "wltix8xnlwdePUOWV7zm",
+  "ad": "erteleme-canavari-kirmizi",
+  "model": "eleven_v3",
+  "not": "K-sinsi-1 kullanıcı seçti (2026-11-27). Kırmızı Şeytancık (marka/canavar-kirmizi.html, tasarım 2). Eski kahverengi canavar sesi silindi."
+ }
+}

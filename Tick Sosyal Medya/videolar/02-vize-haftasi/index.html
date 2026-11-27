@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="assets/js/tik.js"></script>
+    <script src="assets/js/pozlar.js"></script>
+    <script src="assets/js/tik-anim.js"></script>
+    <style>
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_400Regular.ttf); font-weight: 400; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_600SemiBold.ttf); font-weight: 600; }
+      @font-face { font-family: "Hanken Grotesk"; src: url(assets/fonts/HankenGrotesk_700Bold.ttf); font-weight: 700; }
+      @font-face { font-family: "Caveat"; src: url(assets/fonts/Caveat-Bold.ttf); font-weight: 700; }
+      /* Profesyonel, sıkı grid: beyaz zemin, ince çizgiler, tablo hizalı rakamlar, tek vurgu mavi */
+      :root {
+        --ground: #FFFFFF; --grid: #F1F4F8; --ink: #0F172A; --muted: #64748B; --faint: #7C8698; --line: #E2E8F0;
+        --accent: #054EB3; --accent-soft: #E8EFFA;
+        --font-ui: "Hanken Grotesk", sans-serif; --font-hand: "Caveat", cursive;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: var(--font-ui); color: var(--ink); overflow: hidden; font-variant-numeric: tabular-nums; }
+      .clip { position: absolute; inset: 0; }
+      #bg { background:
+        repeating-linear-gradient(0deg, var(--grid) 0 2px, transparent 2px 64px),
+        repeating-linear-gradient(90deg, var(--grid) 0 2px, transparent 2px 64px), var(--ground); }
+
+      /* Başlık */
+      #head { inset: auto; left: 120px; top: 300px; width: 768px; }
+      #head .over { font-size: 26px; font-weight: 600; letter-spacing: .16em; color: var(--accent); }
+      #head .t { font-size: 60px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+      #head .t em { font-style: normal; font-family: var(--font-hand); font-weight: 700; font-size: 80px; color: var(--accent); line-height: .7; }
+
+      /* Sayaç */
+      #timer { inset: auto; left: 120px; top: 480px; width: 768px; }
+      #timer .num { display: flex; align-items: baseline; gap: 14px; }
+      #digits { font-size: 236px; font-weight: 700; letter-spacing: -0.04em; line-height: .9; }
+      #timer .unit { font-size: 56px; font-weight: 600; color: var(--muted); }
+      #timer .bar { position: relative; margin-top: 26px; height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; }
+      #fill { position: absolute; left: 0; top: 0; bottom: 0; width: 768px; background: var(--accent); border-radius: 99px; transform-origin: 0 50%; }
+      #timer .scale { display: flex; justify-content: space-between; margin-top: 8px; font-size: 28px; font-weight: 600; color: var(--muted); }
+      #done { position: absolute; left: 0; top: 248px; font-family: var(--font-hand); font-weight: 700; font-size: 46px; color: var(--accent); line-height: 1; white-space: nowrap; }
+
+      /* Hafta */
+      #week { inset: auto; left: 120px; top: 790px; width: 768px; border-top: 2px solid var(--ink); }
+      #week .row { position: relative; display: flex; align-items: center; height: 74px; border-bottom: 2px solid var(--line); }
+      #week .d { width: 120px; font-size: 34px; font-weight: 700; color: var(--faint); }
+      #week .row.on .d { color: var(--ink); }
+      #week .chip { display: flex; align-items: baseline; gap: 16px; padding: 8px 24px 10px 20px; border-left: 6px solid var(--accent); background: var(--accent-soft); border-radius: 6px 14px 14px 6px; }
+      #week .chip b { font-size: 38px; font-weight: 600; }
+      #week .chip span { font-size: 30px; color: var(--muted); }
+      #week .empty { width: 120px; height: 2px; background: repeating-linear-gradient(90deg, var(--faint) 0 8px, transparent 8px 16px); }
+
+      #tik { inset: auto; left: 0; top: 0; width: 600px; height: 654px; transform-origin: 0 0; z-index: 5; }
+      #tik svg { width: 600px; height: 654px; display: block; }
+      #confetti { z-index: 6; } #confetti svg { width: 1080px; height: 1920px; display: block; }
+
+      /* Bitiş kartı */
+      #endmark { inset: auto; left: 120px; top: 330px; width: 768px; display: flex; flex-direction: column; align-items: center; }
+      #endmark svg { width: 200px; height: 200px; }
+      #end-1 { margin-top: 56px; font-weight: 600; font-size: 96px; letter-spacing: -0.02em; text-align: center; line-height: 1.05; }
+      #end-2 { font-family: var(--font-hand); font-weight: 700; font-size: 124px; color: var(--accent); line-height: 0.95; text-align: center; }
+      #badges { margin-top: 44px; display: flex; gap: 24px; align-items: center; }
+      #b-apple { height: 84px; width: auto; display: block; }
+      #b-google { width: 282px; height: 84px; overflow: hidden; display: block; }
+      #b-google img { height: 125px; width: auto; margin: -20.5px 0 0 -20.5px; display: block; }
+
+      /* Altyazılar */
+      #caps { inset: auto; left: 120px; top: 1172px; width: 660px; height: 74px; z-index: 7; }
+      .cap { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; opacity: 0; }
+      .cap span.box { background: var(--ink); color: #fff; font-weight: 600; font-size: 40px; padding: 10px 28px 13px; border-radius: 20px; display: inline-flex; gap: 11px; }
+      .cap .w { opacity: 0.45; white-space: nowrap; }
+      .cap .w.on { opacity: 1; }
+      .cap.tik span.box { background: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="13.6" data-width="1080" data-height="1920">
+      <div id="bg" class="clip" data-start="0" data-duration="13.6" data-track-index="0"></div>
+
+      <div id="head" class="clip" data-start="0" data-duration="10.4" data-track-index="1">
+        <div class="t" id="title">Haftamı <em>10 saniyede</em> anlattım.</div>
+      </div>
+
+      <div id="timer" class="clip" data-start="0" data-duration="10.4" data-track-index="2">
+        <div class="num" id="num"><span id="digits">0,0</span><span class="unit">sn</span></div>
+        <div class="bar"><i id="fill"></i></div>
+        <div class="scale" id="scale"><span>0</span><span>10 sn</span></div>
+        <div id="done">7,5 saniyede planlandı</div>
+      </div>
+
+      <div id="week" class="clip" data-start="0" data-duration="10.4" data-track-index="3">
+        <div class="row" id="r-pzt"><span class="d">Pzt</span><span class="empty"></span></div>
+        <div class="row" id="r-sal"><span class="d">Sal</span><span class="chip" id="c-sal"><b>Fizik vizesi</b><span>09:00</span></span></div>
+        <div class="row" id="r-car"><span class="d">Çar</span><span class="chip" id="c-car"><b>Staj mülakatı</b></span></div>
+        <div class="row" id="r-per"><span class="d">Per</span><span class="chip" id="c-per"><b>Annemi ara</b><span>19:00</span></span></div>
+        <div class="row" id="r-cum"><span class="d">Cum</span><span class="chip" id="c-cum"><b>Proje teslimi</b><span>son gün</span></span></div>
+      </div>
+
+      <div id="endmark" class="clip" data-start="10.4" data-duration="3.2" data-track-index="4">
+        <svg id="end-logo" viewBox="282 56 458 458" aria-label="tik">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0660D2"/><stop offset="1" stop-color="#013C9C"/></linearGradient></defs>
+          <rect x="282" y="56" width="458" height="458" rx="103" fill="url(#lg)"/>
+          <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M404 248V344Q404 370 430 370H438" stroke-width="28"/><path d="M376 278H440" stroke-width="20"/>
+            <path d="M488 282V370" stroke-width="28"/><path d="M474 224L490 238L528 194" stroke-width="22"/>
+            <path d="M552 236V368" stroke-width="28"/><path d="M557 323L614 278" stroke-width="28"/><path d="M569 322L616 370" stroke-width="28"/>
+          </g>
+        </svg>
+        <div id="end-1">Konuş,</div>
+        <div id="end-2">tik planlasın.</div>
+        <div id="badges"><img id="b-apple" src="assets/rozet/app-store-en.svg" alt="App Store'dan indirin"><span id="b-google" data-layout-allow-overflow><img src="assets/rozet/google-play-en.png" alt="Google Play'den alın"></span></div>
+      </div>
+
+      <div id="tik" class="clip" data-start="0" data-duration="13.6" data-track-index="5" data-layout-allow-overlap></div>
+      <div id="confetti" class="clip" data-start="0" data-duration="13.6" data-track-index="6" data-layout-allow-overlap data-layout-allow-overflow></div>
+
+      <div id="caps" class="clip" data-start="0" data-duration="13.6" data-track-index="7" data-track-kind="captions">
+        <div class="cap" data-t="0.28,1.84"><span class="box"><span class="w" data-s="0.3">Salı</span><span class="w" data-s="0.65">sabah</span><span class="w" data-s="0.83">fizik</span><span class="w" data-s="1.14">vizem</span><span class="w" data-s="1.48">var,</span></span></div>
+        <div class="cap" data-t="1.85,3.68"><span class="box"><span class="w" data-s="1.86">çarşamba</span><span class="w" data-s="2.33">da</span><span class="w" data-s="2.46">staj</span><span class="w" data-s="2.82">mülakatım...</span></span></div>
+        <div class="cap" data-t="3.7,4.78"><span class="box"><span class="w" data-s="3.72">Perşembe</span><span class="w" data-s="4.19">akşam</span></span></div>
+        <div class="cap" data-t="4.79,5.68"><span class="box"><span class="w" data-s="4.5">annemi</span><span class="w" data-s="4.81">aramam</span><span class="w" data-s="5.17">lazım,</span></span></div>
+        <div class="cap" data-t="5.7,6.5"><span class="box"><span class="w" data-s="5.72">cumaya</span><span class="w" data-s="6.11">kadar</span><span class="w" data-s="6.41">da</span></span></div>
+        <div class="cap" data-t="6.51,7.78"><span class="box"><span class="w" data-s="6.51">proje</span><span class="w" data-s="6.85">teslimi</span><span class="w" data-s="7.46">var!</span></span></div>
+        <div class="cap tik" data-t="8.25,9.98"><span class="box"><span class="w" data-s="8.25">Vize</span><span class="w" data-s="8.51">haftan</span><span class="w" data-s="8.85">hazır.</span><span class="w" data-s="9.34">Bol</span><span class="w" data-s="9.54">şans!</span></span></div>
+      </div>
+
+      <audio id="a-muzik" class="clip" src="assets/ses/muzik.mp3" data-start="0" data-duration="13.6" data-track-index="10" data-volume="0.22"></audio>
+      <audio id="a-ogr" class="clip" src="assets/ses/ogrenci.mp3" data-start="0.3" data-duration="7.44" data-track-index="11" data-volume="1"></audio>
+      <audio id="a-tik" class="clip" src="assets/ses/tik.mp3" data-start="8.25" data-duration="1.7" data-track-index="11" data-volume="1"></audio>
+      <audio id="s-t1" class="clip" src="assets/ses/tik.wav" data-start="1.5" data-duration="0.32" data-track-index="12" data-volume="0.9"></audio>
+      <audio id="s-t2" class="clip" src="assets/ses/tik.wav" data-start="2.95" data-duration="0.32" data-track-index="12" data-volume="0.9"></audio>
+      <audio id="s-t3" class="clip" src="assets/ses/tik.wav" data-start="5.0" data-duration="0.32" data-track-index="12" data-volume="0.9"></audio>
+      <audio id="s-t4" class="clip" src="assets/ses/tik.wav" data-start="7.05" data-duration="0.32" data-track-index="12" data-volume="0.9"></audio>
+      <audio id="s-chime" class="clip" src="assets/ses/chime.mp3" data-start="7.8" data-duration="1.2" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="s-sparkle" class="clip" src="assets/ses/sparkle.mp3" data-start="7.82" data-duration="1.8" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="s-whoosh" class="clip" src="assets/ses/whoosh-short.mp3" data-start="10.1" data-duration="0.57" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="s-pop2" class="clip" src="assets/ses/pop.mp3" data-start="10.5" data-duration="0.72" data-track-index="15" data-volume="0.55"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const T = { START: 0.3, STOP: 7.8, DROPS: [1.5, 2.95, 5.0, 7.05], TIKIN: 7.95, TIKV: 8.25, OUT: 10.1, END: 10.4, TOTAL: 13.6 };
+      const TR = TikAnim.track, ST = TikAnim.step;
+      const digits = document.getElementById("digits"), fill = document.getElementById("fill");
+      const elapsedAt = (t) => Math.max(0, Math.min(t, T.STOP) - T.START);
+
+      // tik baştan sona sayacın sağında: dinler, her işe başka bir duyguyla tepki verir
+      const E = T.END, V = T.TIKV, S = T.STOP;
+      const M = { vize: 1.14, staj: 2.46, anne: 4.5, proje: 6.51 }; // işin söylendiği an
+      const dip = (t0) => [[t0 - 0.06, 1], [t0, 0.9], [t0 + 0.12, 1.05], [t0 + 0.24, 1]]; // her duygu değişiminde ön hazırlık
+      const tk = {
+        x: TR([[0, 750], [E - 0.1, 750], [E + 0.45, 540, "inOut"]]),
+        ground: TR([[0, 704], [E - 0.1, 704], [E + 0.45, 1236, "inOut"]]),
+        sc: TR([[0, 0.52], [E - 0.1, 0.52], [E + 0.45, 0.42, "inOut"]]),
+        squash: TR([[0, 1], ...dip(M.vize), ...dip(M.staj), ...dip(M.anne), ...dip(M.proje),
+          [S - 0.14, 1], [S - 0.04, 0.82], [S + 0.06, 1.12, "outQuad"], [S + 0.42, 1.04], [S + 0.54, 0.86], [S + 0.68, 1]]),
+        lift: TR([[0, 0], [M.staj, 0], [M.staj + 0.16, 34, "outQuad"], [M.staj + 0.34, 0, "inQuad"],
+          [S - 0.04, 0], [S + 0.22, 110, "outQuad"], [S + 0.54, 0, "inQuad"], [99, 0]]),
+        tuft: TR([[0, 1], [M.vize - 0.02, 1], [M.vize + 0.12, 1.4, "outBack"], [M.staj - 0.1, 1.4], [M.staj, 1],
+          [M.proje - 0.02, 1], [M.proje + 0.12, 1.35, "outBack"], [S - 0.1, 1.35], [S, 1.1], [99, 1.1]]),
+        lean: TR([[0, -6], [M.anne - 0.1, -6], [M.anne + 0.2, 9], [M.proje - 0.1, 9], [M.proje + 0.1, 0], [99, 0]]),
+        armR: TR([[0, 26], [M.vize - 0.05, 26], [M.vize + 0.1, 4], [M.staj - 0.08, 4], [M.staj + 0.08, 160, "outBack"], [M.staj + 0.9, 160], [M.staj + 1.2, 30],
+          [M.anne, 30], [M.proje, 30], [M.proje + 0.1, 60], [S - 0.12, 60], [S, 165, "outBack"], [S + 1.0, 165], [V + 0.2, 140], [99, 140]]),
+        armL: TR([[0, 20], [M.vize + 0.1, 4], [M.staj - 0.08, 4], [M.staj + 0.2, 26], [M.anne, 26], [M.anne + 0.2, 52], [M.proje - 0.1, 52], [M.proje + 0.1, 70],
+          [S - 0.12, 70], [S, 160, "outBack"], [S + 1.0, 160], [V + 0.2, 26], [99, 26]]),
+        glow: TR([[0, 0], [S - 0.02, 0], [S + 0.06, 1, "outQuad"], [S + 1.3, 0.4], [99, 0.4]]),
+        legs: ST([[0, "stand"], [S - 0.04, "tuck"], [S + 0.54, "stand"]]),
+        eyes: ST([[0, "open"], [M.vize, "wide"], [M.staj, "happy"], [M.staj + 1.1, "open"], [M.anne, "happy"], [M.proje, "wide"], [S, "happy"], [V + 0.15, "open"], [V + 1.2, "happy"]]),
+        face: ST([[0, "smile"], [M.vize, "o"], [M.staj, "grin"], [M.staj + 1.1, "smile"], [M.anne, "smile"], [M.proje, "wavy"], [S, "grin"]]),
+      };
+      // bakış: dinlerken takvime ve konuşana; duygu anlarında kameraya
+      function look(t) {
+        if (t >= E) return [0, 0];
+        if (t >= M.proje && t < S) return [0, 0];
+        if (t >= M.vize && t < M.vize + 0.6) return [0, 0];
+        if (t < S) return [-0.75, 0.45];
+        return [-0.6, 0.2];
+      }
+      const SPEECH = [[V, [[0, .203], [.258, .542], [.599, 1.051], [1.093, 1.22], [1.288, 1.695]]]];
+      function mouth(t) {
+        for (const [o, ws] of SPEECH) for (const [s, e] of ws) if (t >= o + s && t < o + e) return Math.floor((t - o - s) * 11) % 2 ? "o" : "grin";
+        return tk.face(t);
+      }
+      const BLINKS = TikAnim.blink([0.7, 3.6, 5.9, 11.4]);
+      const tikEl = document.getElementById("tik"), confEl = document.getElementById("confetti");
+      function renderAt(t) {
+        const el = elapsedAt(t);
+        digits.textContent = el.toFixed(1).replace(".", ",");
+        fill.style.transform = `scaleX(${(el / 10).toFixed(4)})`;
+        let eyes = tk.eyes(t); if (BLINKS(t) && eyes === "open") eyes = "closed";
+        let armR = tk.armR(t); if (t > V + 0.2) armR += Math.sin((t - V - 0.2) * 9) * 16;
+        const shake = t >= M.proje && t < M.proje + 0.9 ? Math.sin(t * 60) * 5 : 0;
+        const bob = t < E ? Math.sin(t * 3.1) * 4 : 0;
+        tikEl.innerHTML = Tik.svg({
+          eyes, mouth: mouth(t), look: look(t), armR, armL: tk.armL(t), lean: tk.lean(t), squash: tk.squash(t),
+          lift: tk.lift(t), legs: tk.legs(t), glow: tk.glow(t), tuftStretch: tk.tuft(t), blush: true,
+          front: t > T.START && t < S ? TikPoz.soundWavesBlue : "",
+        });
+        const s = tk.sc(t);
+        tikEl.style.transform = `translate(${(tk.x(t) - 300 * s + shake).toFixed(1)}px, ${(tk.ground(t) - 583 * s + bob).toFixed(1)}px) scale(${s.toFixed(3)})`;
+        confEl.innerHTML = TikAnim.confetti(t, S, { x: 750, y: 540, n: 46, seed: 3 });
+      }
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: T.TOTAL, duration: T.TOTAL, ease: "none", onUpdate: () => renderAt(tl.time()) }, 0);
+
+      // hook: başlık ilk karede okunur, "10 saniyede" hafif oturur
+      tl.fromTo("#title em", { scale: 0.92, rotation: -3 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, 0);
+      tl.fromTo("#num", { scale: 1.05 }, { scale: 1, duration: 0.3, ease: "power2.out", transformOrigin: "0% 70%" }, T.START);
+      // her iş söylendikten hemen sonra kendi gününe düşer
+      [["sal", 0], ["car", 1], ["per", 2], ["cum", 3]].forEach(([d, i]) => {
+        const at = T.DROPS[i];
+        tl.fromTo(`#c-${d}`, { opacity: 0, x: 60, scale: 0.92 }, { opacity: 1, x: 0, scale: 1, duration: 0.3, ease: "back.out(2.2)", transformOrigin: "0% 50%" }, at - 0.08);
+        tl.set(`#r-${d}`, { className: "row on" }, at);
+        tl.fromTo(`#r-${d} .d`, { x: 10 }, { x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, at);
+      });
+      // sayaç durur
+      tl.to("#scale", { opacity: 0, duration: 0.15 }, T.STOP);
+      tl.fromTo("#done", { opacity: 0, y: 16, rotation: -2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, ease: "back.out(2)" }, T.STOP + 0.08);
+      tl.to("#digits", { color: "#054EB3", duration: 0.2 }, T.STOP);
+      tl.to("#num", { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", transformOrigin: "0% 70%" }, T.STOP + 0.02);
+      // bitişe geçiş
+      tl.to("#head, #timer, #week", { y: -80, opacity: 0, duration: 0.35, ease: "power2.in", stagger: 0.05 }, T.OUT);
+      tl.fromTo("#end-logo", { scale: 0.5, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, E + 0.05);
+      tl.fromTo("#end-1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, E + 0.3);
+      tl.fromTo("#end-2", { y: 40, opacity: 0, rotation: -3 }, { y: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, E + 0.45);
+      tl.fromTo("#b-apple, #b-google", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out", stagger: 0.1 }, E + 0.7);
+
+      document.querySelectorAll(".cap").forEach((g) => {
+        const [s, e] = g.dataset.t.split(",").map(Number);
+        tl.fromTo(g, { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(2.5)" }, Math.max(0, s - 0.04));
+        g.querySelectorAll(".w").forEach((w) => tl.set(w, { className: "w on" }, +w.dataset.s));
+        tl.to(g, { opacity: 0, duration: 0.1, ease: "power2.in" }, e - 0.02);
+      });
+
+      window.__timelines["main"] = tl;
+      renderAt(0);
+    </script>
+  </body>
+</html>

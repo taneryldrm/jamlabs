@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Tekli post 01 · Görevlerini doğru yaz</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=block" rel="stylesheet">
+<script src="../../marka/tik.js"></script>
+<script src="../../marka/pozlar.js"></script>
+<style>
+  @font-face{font-family:"Hanken Grotesk";src:url(../fonts/HankenGrotesk_400Regular.ttf);font-weight:400}
+  @font-face{font-family:"Hanken Grotesk";src:url(../fonts/HankenGrotesk_500Medium.ttf);font-weight:500}
+  @font-face{font-family:"Hanken Grotesk";src:url(../fonts/HankenGrotesk_600SemiBold.ttf);font-weight:600}
+  @font-face{font-family:"Hanken Grotesk";src:url(../fonts/HankenGrotesk_700Bold.ttf);font-weight:700}
+  /* Uygulamanın açık teması (tik/docs/DESIGN_BRIEF.md) */
+  :root { --canvas:#EEF2F7; --surface:#F8FAFC; --text:#0F172A; --text2:#64748B; --border:#E2E8F0; --accent:#054EB3; --accent-subtle:#E3EBF7; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1350px; overflow:hidden; }
+  body { font-family:"Hanken Grotesk",sans-serif; color:var(--text); background:var(--canvas); -webkit-font-smoothing:antialiased; }
+  .s { position:relative; width:1080px; height:1350px; padding:84px 84px 0; }
+  .over { font-size:24px; font-weight:600; letter-spacing:.12em; color:var(--accent); }
+  h1 { margin-top:22px; font-family:"Hanken Grotesk",sans-serif; font-size:66px; line-height:1.12; font-weight:600; letter-spacing:-.02em; text-wrap:balance; }
+  h1 span { color:var(--accent); font-family:"Caveat",cursive; font-weight:700; font-size:98px; line-height:.9; letter-spacing:0; }
+  /* gerçek uygulama ekranı */
+  .shot { position:relative; margin-top:40px; width:912px; border-radius:36px; overflow:hidden;
+          background:var(--surface); border:1.5px solid var(--border); box-shadow:0 20px 50px -24px rgba(15,23,42,.25); }
+  .days { display:flex; align-items:center; justify-content:space-between; padding:28px 34px 0; }
+  .arr { font-size:44px; color:#94A3B8; line-height:1; width:30px; text-align:center; }
+  .side { font-size:27px; font-weight:600; color:#8B93A1; width:150px; text-align:center; }
+  .today { font-size:38px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:14px; }
+  .today i { width:14px; height:14px; border-radius:50%; background:var(--accent); }
+  .plan { text-align:center; margin-top:18px; padding-bottom:26px; border-bottom:1.5px solid var(--border); margin-inline:30px; }
+  .plan span { display:inline-block; background:var(--accent-subtle); color:var(--accent); font-size:26px; font-weight:600; padding:9px 26px; border-radius:999px; }
+  .task { display:flex; align-items:center; gap:28px; margin-inline:30px; padding:27px 0 27px 8px; border-bottom:1.5px solid var(--border); }
+  .task:last-child { border-bottom:0; }
+  .cb { flex:none; width:50px; height:50px; border-radius:50%; border:3px solid #94A3B8; }
+  .tt { flex:1; min-width:0; }
+  .ti { font-size:34px; font-weight:400; letter-spacing:-.005em; }
+  .me { margin-top:6px; font-size:25px; color:var(--text2); }
+  .me em { font-style:normal; }
+  .tag { flex:none; display:flex; align-items:center; gap:12px;
+         background:#fff; border:1.5px solid var(--border); border-radius:999px; padding:9px 22px 9px 9px;
+         font-size:26px; font-weight:600; color:var(--text); box-shadow:0 6px 16px -10px rgba(15,23,42,.3); }
+  .tag b { width:40px; height:40px; border-radius:50%; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:22px; font-weight:700; }
+  .cb.hi { border-color:#EF4444; }
+  .ic { flex:none; margin-right:6px; }
+  .imp { flex:none; display:flex; align-items:center; gap:8px; background:#FEE2E2; color:#DC2626; font-size:24px; font-weight:600; padding:8px 18px 8px 14px; border-radius:999px; }
+  .sum { margin-top:34px; display:flex; align-items:center; gap:22px; font-family:"Hanken Grotesk",sans-serif; font-size:34px; font-weight:600; letter-spacing:-.01em; color:var(--text); }
+  .sum i { width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  /* B seçeneği: ?font=b */
+  body.b h1 { font-family:"Fraunces",serif; font-weight:600; font-size:72px; line-height:1.08; letter-spacing:-.02em; font-variation-settings:"opsz" 120; }
+  body.b h1 span { font-weight:500; }
+  body.b .sum { font-family:"Fraunces",serif; font-size:38px; font-weight:500; letter-spacing:-.01em; font-variation-settings:"opsz" 72; }
+  /* C seçeneği: ?font=c */
+  body.c h1 { font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:72px; line-height:1.04; letter-spacing:-.03em; font-variation-settings:"opsz" 96; }
+  body.c h1 span { font-style:normal; }
+  body.c .sum { font-family:"Bricolage Grotesque",sans-serif; font-size:36px; font-weight:600; letter-spacing:-.02em; }
+  .tik { position:absolute; right:58px; bottom:16px; width:230px; height:252px; }
+  .tik svg { width:100%; height:100%; }
+  .foot { position:absolute; left:84px; bottom:74px; display:flex; align-items:center; gap:18px; font-size:30px; font-weight:600; color:var(--text2); }
+  .foot svg { flex:none; }
+  .foot b { color:var(--text); font-weight:700; }
+</style>
+</head>
+<body>
+<script>var m=location.search.match(/font=([bc])/);if(m)document.body.classList.add(m[1])</script>
+<div class="s">
+  <div class="over">KAYDET, LAZIM OLACAK</div>
+  <h1>Listen uzuyor ama hiçbir şey bitmiyorsa, görevlerini <span>yanlış yazıyorsun.</span></h1>
+
+  <!-- Uygulamanın Bugün ekranı, ekran görüntüsü değil: aynı tasarım dilinde yeniden çizildi -->
+  <div class="shot">
+    <div class="days">
+      <span class="arr">&lsaquo;</span>
+      <span class="side">Dün</span>
+      <span class="today"><i></i>Bugün</span>
+      <span class="side">Yarın</span>
+      <span class="arr">&rsaquo;</span>
+    </div>
+    <div class="plan"><span>3 plan</span></div>
+    <div class="task">
+      <span class="cb hi"></span>
+      <div class="tt"><div class="ti">Raporun girişini yaz</div><div class="me">İş</div></div>
+      <span class="imp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Önemli</span>
+    </div>
+    <div class="task">
+      <span class="cb"></span>
+      <div class="tt"><div class="ti">Mutfak tezgâhını boşalt</div><div class="me">10 dk · Ev</div></div>
+      <svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg>
+    </div>
+    <div class="task">
+      <span class="cb"></span>
+      <div class="tt"><div class="ti">Annemi ara</div><div class="me"><em>19:00</em> · Aile</div></div>
+      <svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+    </div>
+  </div>
+
+  <div class="sum">Fiille başla<i></i>Küçük tut<i></i>Zaman ver</div>
+
+  <div class="foot">
+    <svg width="64" height="64" viewBox="282 56 458 458" aria-label="tik">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0660D2"/><stop offset="1" stop-color="#013C9C"/></linearGradient></defs>
+      <rect x="282" y="56" width="458" height="458" rx="103" fill="url(#g)"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M404 248V344Q404 370 430 370H438" stroke-width="28"/><path d="M376 278H440" stroke-width="20"/>
+        <path d="M488 282V370" stroke-width="28"/><path d="M474 224L490 238L528 194" stroke-width="22"/>
+        <path d="M552 236V368" stroke-width="28"/><path d="M557 323L614 278" stroke-width="28"/><path d="M569 322L616 370" stroke-width="28"/>
+      </g>
+    </svg>
+    <span><b>tik</b> · Konuş, tik planlasın.</span>
+  </div>
+  <div class="tik" id="tik"></div>
+</div>
+<script>document.getElementById("tik").innerHTML = TikPoz.render("04-liste", { shadow: false });</script>
+</body>
+</html>

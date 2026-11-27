@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>
+  @font-face{font-family:"Hanken Grotesk";src:url(assets/HankenGrotesk_600SemiBold.ttf);font-weight:600}
+  @font-face{font-family:"Hanken Grotesk";src:url(assets/HankenGrotesk_700Bold.ttf);font-weight:700}
+  @font-face{font-family:"Caveat";src:url(assets/Caveat-Bold.ttf);font-weight:700}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Hanken Grotesk",sans-serif}
+  canvas{position:absolute;left:0;top:0;display:block}
+  .ov{position:absolute;opacity:0;z-index:5}
+  #hook{left:120px;top:300px;width:768px;color:#fff;text-shadow:0 4px 24px rgba(0,0,20,.55)}
+  #hook .over{font-size:26px;font-weight:700;letter-spacing:.16em;color:#FFD54A}
+  #hook .t{margin-top:12px;font-size:66px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+  #hook .t em{font-style:normal;font-family:"Caveat";font-weight:700;font-size:96px;color:#FFD54A;line-height:.8}
+  #cap{left:120px;width:840px;top:1150px;display:flex;justify-content:flex-start}
+  #cap .box{background:#0F172A;color:#fff;font-weight:600;font-size:42px;padding:12px 28px 15px;border-radius:22px;display:inline-flex;flex-wrap:wrap;gap:0 12px;max-width:768px}
+  #cap .box.tik{background:#054EB3} #cap .box.canavar{background:#B4202B} #cap .box.defne{background:#0F172A}
+  #cap .w{opacity:.45;white-space:nowrap} #cap .w.on{opacity:1}
+  #cap .who{display:block;width:100%;font-size:24px;letter-spacing:.12em;opacity:.75;margin-bottom:2px}
+  #black{inset:0;background:#000}
+  #end{inset:0;background:#EEF2F7;display:flex;flex-direction:column;align-items:center;padding-top:330px;color:#0F172A}
+  #end svg{width:190px;height:190px}
+  #end .e1{margin-top:52px;font-size:30px;font-weight:700;letter-spacing:.16em;color:#64748B}
+  #end .e2{margin-top:18px;font-size:92px;font-weight:600;letter-spacing:-.02em;line-height:1.02;text-align:center}
+  #end .e3{font-family:"Caveat";font-weight:700;font-size:128px;color:#054EB3;line-height:.95}
+  #end .badges{margin-top:64px;display:flex;gap:26px;align-items:center}
+  #end .badges img{height:84px}
+</style></head><body>
+<div id="hook" class="ov"><div class="over">TİK VE ERTELEME CANAVARI · BÖLÜM 1</div><div class="t">Kanepenin altında<br><em>bir şey var…</em></div></div>
+<div id="cap" class="ov"></div>
+<div id="black" class="ov"></div>
+<div id="end" class="ov">
+  <svg viewBox="282 56 458 458"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0660D2"/><stop offset="1" stop-color="#013C9C"/></linearGradient></defs>
+    <rect x="282" y="56" width="458" height="458" rx="103" fill="url(#lg)"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M404 248V344Q404 370 430 370H438" stroke-width="28"/><path d="M376 278H440" stroke-width="20"/><path d="M488 282V370" stroke-width="28"/><path d="M474 224L490 238L528 194" stroke-width="22"/><path d="M552 236V368" stroke-width="28"/><path d="M557 323L614 278" stroke-width="28"/><path d="M569 322L616 370" stroke-width="28"/></g></svg>
+  <div class="e1">BÖLÜM 2 YAKINDA</div>
+  <div class="e2">tik hediyeyi<br>bulabilecek mi?</div>
+  <div class="e3">Takip et!</div>
+  <div class="badges"><img src="assets/app-store-en.svg"><img src="assets/google-play-en.png"></div>
+</div>
+<script type="module" src="b1.js"></script>
+</body></html>

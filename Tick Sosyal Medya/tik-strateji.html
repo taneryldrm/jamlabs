@@ -1,0 +1,532 @@
+<title>tik Sosyal Medya Stratejisi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: app-like dark-first reading column, sticky chip nav, brand-blue hero band with drawn mascot */
+:root{
+  --bg:#F4F6FB; --surface:#FFFFFF; --surface-2:#E9EEF8; --fg:#121521; --muted:#5A6275; --line:#D7DDEA;
+  --blue:#0A4FB8; --blue-soft:#DCE7FA; --on-blue:#FFFFFF; --green:#1E9E58; --yellow:#E8A800; --code-bg:#0F1420; --code-fg:#DDE6FF;
+  --f-display:"Outfit", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16171B; --surface:#1F2127; --surface-2:#272A32; --fg:#ECEFF5; --muted:#9BA3B4; --line:#30343E;
+  --blue:#3B7BE6; --blue-soft:#1B2A45; --on-blue:#FFFFFF; --green:#3DD27F; --yellow:#FFC93C; --code-bg:#0E1016; --code-fg:#DDE6FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16171B; --surface:#1F2127; --surface-2:#272A32; --fg:#ECEFF5; --muted:#9BA3B4; --line:#30343E;
+  --blue:#3B7BE6; --blue-soft:#1B2A45; --on-blue:#FFFFFF; --green:#3DD27F; --yellow:#FFC93C; --code-bg:#0E1016; --code-fg:#DDE6FF; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* hero */
+.hero{background:#0A4FB8;color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);padding-bottom:3rem}
+.hero-in{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.hero-in>div{min-width:0}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:1.1rem;letter-spacing:.02em;opacity:.85}
+.hero h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800;letter-spacing:-.02em;margin:.4rem 0 .8rem}
+.hero p.lead{font-size:1.15rem;max-width:34ch;opacity:.92}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.pill{font-size:.8rem;font-weight:600;padding:.35rem .8rem;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.mascot{width:180px;height:auto;max-width:100%}
+@media (prefers-reduced-motion:no-preference){.mascot .bob{animation:bob 3s ease-in-out infinite;transform-origin:center}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (max-width:620px){.hero-in{grid-template-columns:1fr}.mascot{width:130px;order:-1}}
+
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:.4rem;overflow-x:auto;padding-block:.65rem;scrollbar-width:none}
+nav.toc a{flex:none;font-size:.82rem;font-weight:600;color:var(--muted);text-decoration:none;padding:.35rem .75rem;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+nav.toc a:hover{color:var(--blue);border-color:var(--blue)}
+
+section{padding-block:3rem;border-bottom:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:.75rem;margin-bottom:1.25rem}
+.sec-no{font-family:var(--f-mono);font-size:.8rem;color:var(--blue);font-weight:500}
+.intro{color:var(--muted);max-width:65ch;margin-bottom:1.5rem}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.grid2>*{min-width:0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
+.box h3{margin-bottom:.5rem}
+.label{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+ul,ol{margin:0;padding-left:1.2rem}
+li+li{margin-top:.35rem}
+.promise{font-family:var(--f-display);font-size:clamp(1.3rem,3.5vw,1.7rem);font-weight:700;line-height:1.3;border-left:4px solid var(--blue);padding-left:1rem;max-width:30ch}
+.quote-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.quote-list span{background:var(--blue-soft);color:var(--fg);padding:.4rem .8rem;border-radius:10px;font-weight:500;font-size:.92rem}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:500;padding:.1rem .45rem;border-radius:6px;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
+.tbl.cal table{min-width:640px}
+.yes{color:var(--green);font-weight:600}
+.no{color:var(--muted)}
+
+/* swatches */
+.swatches{display:flex;flex-wrap:wrap;gap:.75rem}
+.sw{display:flex;align-items:center;gap:.55rem;font-size:.85rem}
+.sw i{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:block}
+.sw code{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
+
+/* prompts */
+.prompt{background:var(--code-bg);color:var(--code-fg);border-radius:12px;overflow:hidden}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.55rem .9rem;border-bottom:1px solid rgba(255,255,255,.08);font-size:.78rem;color:#9FB2D8;font-weight:600}
+.prompt pre{margin:0;padding:.9rem;font-family:var(--f-mono);font-size:.8rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.copy{font:inherit;font-size:.75rem;color:#fff;background:#0A4FB8;border:0;border-radius:7px;padding:.3rem .7rem;cursor:pointer}
+.copy:hover{background:#2563D0}
+.steps{counter-reset:s;list-style:none;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:1.8rem 1fr;gap:.5rem;margin:0}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-size:.78rem;font-weight:500;color:var(--on-blue);background:var(--blue);border-radius:50%;width:1.5rem;height:1.5rem;display:grid;place-items:center;margin-top:.1rem}
+
+/* scripts */
+details.script{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+details.script summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;display:flex;gap:.8rem;align-items:center;font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+details.script summary::-webkit-details-marker{display:none}
+details.script summary::after{content:"+";margin-left:auto;font-family:var(--f-mono);color:var(--blue);font-size:1.1rem}
+details.script[open] summary::after{content:"−"}
+details.script .body{padding:0 1.2rem 1.2rem;display:grid;grid-template-columns:7.5rem 1fr;gap:.55rem 1rem;font-size:.93rem}
+details.script .body>*{min-width:0}
+details.script .k{font-size:.72rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-top:.2rem}
+details.script .hashtags{font-family:var(--f-mono);font-size:.8rem;color:var(--blue)}
+@media (max-width:560px){details.script .body{grid-template-columns:1fr;gap:.15rem}details.script .k{padding-top:.6rem}}
+
+.checklist{list-style:none;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.checklist li{margin:0}
+.checklist label{display:flex;gap:.7rem;align-items:flex-start;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.75rem 1rem}
+.checklist input{accent-color:var(--blue);width:1.1rem;height:1.1rem;margin-top:.2rem;flex:none}
+.checklist input:checked+span{text-decoration:line-through;color:var(--muted)}
+.note{font-size:.88rem;color:var(--muted);background:var(--surface-2);border-radius:12px;padding:.8rem 1rem}
+footer{padding-block:2.5rem;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <div class="wordmark">tik · sosyal medya</div>
+      <h1>Konuş, tik planlasın.</h1>
+      <p class="lead">Gününü, hatta haftanı 10 saniyede planlayan uygulama için maskot, içerik ve organik büyüme planı.</p>
+      <div class="pills"><span class="pill">TikTok</span><span class="pill">Instagram Reels + carousel</span><span class="pill">Organik</span><span class="pill">Maskot: tik</span></div>
+    </div>
+    <svg class="mascot" viewBox="0 0 200 220" role="img" aria-label="tik maskotu taslağı: mavi, yuvarlak köşeli gövde ve başında onay işareti perçemi">
+      <g class="bob">
+        <path d="M92 44 L104 58 L132 20" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="30" y="60" width="140" height="130" rx="46" fill="#1A63D6" stroke="#FFFFFF" stroke-width="5"/>
+        <ellipse cx="78" cy="118" rx="16" ry="19" fill="#FFFFFF"/>
+        <ellipse cx="122" cy="118" rx="16" ry="19" fill="#FFFFFF"/>
+        <circle cx="81" cy="122" r="8" fill="#0D1530"/>
+        <circle cx="125" cy="122" r="8" fill="#0D1530"/>
+        <circle cx="84" cy="118" r="2.6" fill="#FFFFFF"/>
+        <circle cx="128" cy="118" r="2.6" fill="#FFFFFF"/>
+        <path d="M86 152 Q100 164 114 152" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+        <path d="M32 130 Q12 116 18 96" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <path d="M168 134 Q186 142 184 160" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+        <path d="M72 188 L70 206 M128 188 L130 206" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Bölümler">
+  <div class="wrap">
+    <a href="#konum">Konumlandırma</a><a href="#maskot">Maskot</a><a href="#promptlar">AI promptları</a><a href="#ton">Ses tonu</a><a href="#formatlar">Formatlar</a><a href="#takvim">30 gün</a><a href="#senaryolar">Senaryolar</a><a href="#profil">Profil</a><a href="#buyume">Büyüme</a><a href="#olcum">Ölçüm</a><a href="#bu-hafta">Bu hafta</a>
+  </div>
+</nav>
+
+<main>
+<!-- 1 -->
+<section id="konum"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">01</span><h2>Konumlandırma</h2></div>
+  <div class="stack">
+    <p class="promise">Aklındakini 10 saniyede anlat, tik gününü ve haftanı planlasın.</p>
+    <p class="intro">Diğer todo uygulamalarında yazarsın, sürükler bırakırsın, kategori seçersin. tik'te sadece konuşursun. Saat, gün, tekrar ve öncelik gibi detayları tik kendisi çıkarır.</p>
+    <div class="grid2">
+      <div class="box"><div class="label">Hedef kitle · 1</div><h3>Üniversite öğrencileri (18–24)</h3><p>Vize, final, staj, part-time iş. Erteleme en yüksek, TikTok kullanımı en yoğun olan grup.</p></div>
+      <div class="box"><div class="label">Hedef kitle · 2</div><h3>Genç profesyoneller (23–32)</h3><p>Toplantılar, yan projeler, spor ve "hayatımı toparlamam lazım" modu.</p></div>
+      <div class="box"><div class="label">Hedef kitle · 3</div><h3>Ertelemeciler ve ADHD topluluğu</h3><p>Yazmaya üşenen, beyninden geçeni bir yere dökmek isteyen herkes.</p></div>
+      <div class="box"><div class="label">Ana mesajlar</div><ul><li>Yazma, söyle.</li><li>10 saniye &gt; 10 dakikalık planlama</li><li>Beynini boşalt, gerisini tik halletsin.</li><li>tik'e sor: Bugün neye odaklanmalıyım?</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 -->
+<section id="maskot"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">02</span><h2>Maskot: tik</h2></div>
+  <p class="intro">tik, logodaki onay işaretinden doğmuş, küçük, yuvarlak, marka mavisi bir karakter. Başının üstünde logodaki gibi beyaz bir ✓ perçemi var. Bir görev tamamlanınca perçemi parlıyor. Yukarıdaki çizim yalnızca bir taslak, asıl görseller AI araçlarıyla üretilecek.</p>
+  <div class="stack">
+    <div class="tbl"><table>
+      <tr><th>Özellik</th><th>Tanım</th></tr>
+      <tr><td>Yaş hissi</td><td>Enerjik genç yetişkin, hızlı konuşan bir arkadaş</td></tr>
+      <tr><td>Kişilik</td><td>Pratik, hızlı, biraz ukala ama sevimli. Kaos görünce heyecanlanır, planlamayı oyun gibi görür</td></tr>
+      <tr><td>Süper gücü</td><td>Dinlediği her şeyi saniyeler içinde düzenli bir listeye çevirmek</td></tr>
+      <tr><td>Zayıf noktası</td><td>Biri "yarın yaparım" deyince dramatik biçimde bayılır</td></tr>
+      <tr><td>Sevdikleri</td><td>Görev tamamlamak, "tik" sesi, Pazartesi sabahları (herkesin aksine), kahve</td></tr>
+      <tr><td>Nefret ettikleri</td><td>"Sonra bakarım", 47 sekmesi açık tarayıcı, yapışkan notlar</td></tr>
+      <tr><td>Baş düşmanı</td><td><strong>Erteleme Canavarı:</strong> gri-mor, tembel, yastıklı, "5 dakika daha" diye fısıldayan yumuşak bir yaratık</td></tr>
+      <tr><td>Yan karakter</td><td><strong>Gelen Kutusu:</strong> dolup taşan, sürekli şikâyet eden bir kutu (opsiyonel)</td></tr>
+    </table></div>
+
+    <div class="box"><div class="label">Catchphrase'ler</div>
+      <div class="quote-list"><span>Söyle, tikleyeyim.</span><span>Hallettim. tik!</span><span>10 saniye verdin, haftanı geri aldın.</span><span>Yarın mı? Yarın da benim, merak etme.</span><span>Aklında ne var? Dök bakalım.</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="box"><div class="label">Renkler</div>
+        <div class="swatches">
+          <div class="sw"><i style="background:#0A4FB8"></i><div>Ana mavi<br><code>#0A4FB8</code></div></div>
+          <div class="sw"><i style="background:#FFFFFF"></i><div>Beyaz<br><code>#FFFFFF</code></div></div>
+          <div class="sw"><i style="background:#16171B"></i><div>Koyu tema<br><code>#16171B</code></div></div>
+          <div class="sw"><i style="background:#2ECC71"></i><div>Tamamlandı<br><code>#2ECC71</code></div></div>
+          <div class="sw"><i style="background:#FFC93C"></i><div>Kutlama<br><code>#FFC93C</code></div></div>
+        </div>
+      </div>
+      <div class="box"><div class="label">Şekil ve stil kuralları</div>
+        <ul><li>Uygulama ikonundaki gibi yumuşak köşeli kare gövde</li><li>Kısa kollar ve bacaklar, büyük parlak gözler, küçük ağız</li><li>3D kil/vinil oyuncak görünümü, mat yüzey. Sticker'lar için 2D flat</li><li>tik her zaman marka mavisi, perçemi her zaman ✓ şeklinde</li><li>İfade abartılı olabilir, ürkütücü olamaz</li></ul>
+      </div>
+    </div>
+
+    <div class="box"><div class="label">İlk üretilecek 8 poz</div>
+      <ol><li>Mutlu, el sallıyor (profil fotoğrafı)</li><li>Kulağını uzatmış dinliyor (mikrofon vurgusu)</li><li>Şaşkın, gözleri kocaman (kaotik bir haftayı duyunca)</li><li>Elinde uzun bir liste, gururlu</li><li>Bayılmış ("yarın yaparım" tepkisi)</li><li>Sinirli, kollar kavuşturulmuş (Erteleme Canavarı karşısında)</li><li>Uykulu, pijamalı (gece planlama içerikleri)</li><li>Kutlama, konfeti, perçemi parlıyor</li></ol>
+    </div>
+
+    <div class="grid2">
+      <div class="box"><div class="label">Animasyon</div><p>Onaylı görselleri Kling, Runway veya Pika gibi image-to-video araçlarıyla 3–5 saniyelik hareketlere çevirin (el sallama, zıplama, bayılma) ve bu klipleri videolarda tekrar tekrar kullanın. İleride uygulama içi animasyon için bir Lottie versiyonu yaptırılabilir.</p></div>
+      <div class="box"><div class="label">İmza ses</div><p>tik'in sabit, kısa ve tatmin edici bir "tik!" ses efekti olsun. Her videoda görev tamamlanınca bu ses çalsın. Zamanla markanın sesine dönüşür.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- prompts -->
+<section id="promptlar"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">02b</span><h2>AI görsel promptları</h2></div>
+  <div class="stack">
+    <div class="box"><div class="label">Karakteri tutarlı tutmak için</div>
+      <ol class="steps">
+        <li>Önce ana referans görselini üretin. 20–40 varyasyon arasından en iyisini seçin.</li>
+        <li>Her yeni üretimde bu görseli referans olarak yükleyin. Midjourney'de <code>--cref &lt;görsel&gt; --cw 100</code>, ChatGPT ve Gemini'de görseli ekleyip "bu karakteri kullan" deyin.</li>
+        <li>Stil bloğunu hiç değiştirmeyin.</li>
+        <li>Midjourney'de beğendiğiniz görselin <code>--seed</code> değerini not edin.</li>
+        <li>Onaylı tüm görselleri <code>Tick Görseller/maskot/</code> klasöründe tutun.</li>
+      </ol>
+    </div>
+
+    <div class="prompt"><div class="prompt-head"><span>Stil bloğu (her promptun sonuna)</span><button class="copy" type="button">Kopyala</button></div><pre>3D clay vinyl toy style, soft matte material, studio lighting, pastel soft shadows, centered, clean background, Pixar-like cute character design, high detail, consistent proportions</pre></div>
+
+    <div class="prompt"><div class="prompt-head"><span>Ana referans · İngilizce (Midjourney)</span><button class="copy" type="button">Kopyala</button></div><pre>A cute small mascot character named "tik", a rounded squircle-shaped body in vivid royal blue (#0A4FB8), big glossy friendly eyes, tiny smile, short stubby arms and legs, on top of its head a white checkmark-shaped tuft of hair like a check mark symbol, confident and cheerful personality, waving hello, full body, front view, plain white background, 3D clay vinyl toy style, soft matte material, studio lighting, Pixar-like cute character design --ar 1:1 --style raw</pre></div>
+
+    <div class="prompt"><div class="prompt-head"><span>Ana referans · Türkçe (ChatGPT / Gemini)</span><button class="copy" type="button">Kopyala</button></div><pre>"tik" adında sevimli küçük bir maskot karakter çiz. Gövdesi yuvarlatılmış kare (squircle) şeklinde, canlı kraliyet mavisi (#0A4FB8). Büyük, parlak, sıcak gözleri ve küçük bir gülümsemesi var. Kısa, tombul kolları ve bacakları var. Başının tepesinde beyaz, onay işareti (✓) şeklinde bir perçem var. Kendinden emin ve neşeli. El sallıyor. Tam boy, önden görünüm, düz beyaz arka plan. 3D kil/vinil oyuncak stili, mat yüzey, stüdyo ışığı, Pixar tarzı sevimli karakter.</pre></div>
+
+    <div class="tbl"><table>
+      <tr><th>Poz</th><th>Prompt eki (referans görselle birlikte)</th></tr>
+      <tr><td>Dinliyor</td><td><code>leaning forward with one hand cupped to its ear, curious listening expression, small sound waves around</code></td></tr>
+      <tr><td>Şaşkın</td><td><code>shocked expression, eyes wide open, hands on cheeks, checkmark tuft standing straight up</code></td></tr>
+      <tr><td>Liste</td><td><code>proudly holding a very long paper to-do list that rolls onto the floor, all items checked</code></td></tr>
+      <tr><td>Bayılmış</td><td><code>dramatically fainting backwards, eyes as spirals, comedic pose</code></td></tr>
+      <tr><td>Sinirli</td><td><code>arms crossed, frowning, annoyed but still cute</code></td></tr>
+      <tr><td>Uykulu</td><td><code>wearing tiny pajamas and a sleeping cap, holding a phone, sleepy half-closed eyes, dark cozy room, night light</code></td></tr>
+      <tr><td>Kutlama</td><td><code>jumping in celebration, confetti, the checkmark tuft glowing bright white, joyful</code></td></tr>
+      <tr><td>Telefonla</td><td><code>sitting on top of a giant smartphone showing a dark-mode to-do app with a big blue microphone button</code></td></tr>
+    </table></div>
+
+    <div class="prompt"><div class="prompt-head"><span>Erteleme Canavarı</span><button class="copy" type="button">Kopyala</button></div><pre>A lazy fluffy monster called "Procrastination Monster", soft grey-purple fur, droopy sleepy eyes, holding a pillow and a phone scrolling social media, lying on a couch, cute but mischievous, 3D clay vinyl toy style, soft matte material, studio lighting, Pixar-like character design --ar 1:1</pre></div>
+
+    <div class="prompt"><div class="prompt-head"><span>Sahne · tik ve Canavar (9:16)</span><button class="copy" type="button">Kopyala</button></div><pre>The blue checkmark mascot "tik" standing heroically with hands on hips in front of the lazy grey-purple Procrastination Monster who is lying on a couch, comedic standoff, cozy student bedroom background, 3D clay vinyl toy style, cinematic lighting --ar 9:16</pre></div>
+
+    <div class="prompt"><div class="prompt-head"><span>Sticker / emoji seti</span><button class="copy" type="button">Kopyala</button></div><pre>Sticker sheet of the same blue checkmark mascot "tik" in 12 different expressions and poses (happy, waving, thinking, shocked, sleepy, angry, celebrating, thumbs up, facepalm, heart eyes, running fast, holding a coffee), white outline around each sticker, flat 2D vector style, transparent background, consistent character</pre></div>
+  </div>
+</div></section>
+
+<!-- 3 -->
+<section id="ton"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">03</span><h2>Ses tonu</h2></div>
+  <p class="intro">tik, işini bilen, hızlı konuşan, esprili bir arkadaş gibi konuşur. Kurumsal bir uygulama gibi konuşmaz.</p>
+  <div class="stack">
+    <div class="tbl"><table>
+      <tr><th>Yap</th><th>Yapma</th></tr>
+      <tr><td class="yes">Kısa cümleler, "sen" dili</td><td class="no">"Değerli kullanıcımız" gibi kurumsal dil</td></tr>
+      <tr><td class="yes">Türk internet kültürü, öğrenci hayatı, gündem</td><td class="no">Zorlama meme'ler, eskimiş espriler</td></tr>
+      <tr><td class="yes">Ertelemeyle dalga geç</td><td class="no">Kullanıcıyı utandırmak, "tembel" demek</td></tr>
+      <tr><td class="yes">Yorumlara maskot ağzından esprili cevap</td><td class="no">Kopyala-yapıştır cevaplar</td></tr>
+      <tr><td class="yes">Az ve tutarlı emoji: ✓ 💙 ⚡</td><td class="no">Her cümlede beş emoji</td></tr>
+      <tr><td class="yes">Hataları kabul etmek</td><td class="no">"Hayatını değiştirir!" gibi abartılı vaatler</td></tr>
+    </table></div>
+    <div class="tbl"><table>
+      <tr><th>Gelen yorum</th><th>tik'in cevabı</th></tr>
+      <tr><td>"Bunu ben de indirdim, hâlâ bir şey yapmadım"</td><td>İndirmek de bir görevdi. tik! ✓ Sıradaki?</td></tr>
+      <tr><td>"Türkçe anlıyor mu gerçekten?"</td><td>Hem de "yarın öğlen annemi ara, cumaya kadar ödevi bitir" kıvamında. Dene, şaşır 💙</td></tr>
+      <tr><td>"Notion varken neden?"</td><td>Notion'a sayfa açana kadar ben haftanı planlamış olurum ⚡</td></tr>
+      <tr><td>"Vize haftası beni bitirdi"</td><td>Bana 10 saniye ver, vize haftanı sırayla dizeyim.</td></tr>
+    </table></div>
+  </div>
+</div></section>
+
+<!-- 4 -->
+<section id="formatlar"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">04</span><h2>İçerik formatları</h2></div>
+  <div class="stack">
+    <div class="tbl"><table>
+      <tr><th>Kod</th><th>Format</th><th>Ne</th><th>Neden işe yarar</th><th>Sıklık</th></tr>
+      <tr><td><span class="tag">A</span></td><td>10 Saniye Challenge</td><td>Biri kaotik haftasını tek nefeste anlatır, ekranda plan oluşur</td><td>Ürünü en net gösteren format</td><td>Haftada 2</td></tr>
+      <tr><td><span class="tag">B</span></td><td>tik vs Erteleme Canavarı</td><td>Maskotlu 10–20 sn'lik skeç serisi</td><td>Karaktere bağlanma, seri takibi</td><td>Haftada 1–2</td></tr>
+      <tr><td><span class="tag">C</span></td><td>POV / relatable</td><td>"POV: Pazar 23:58, hafta planı yok"</td><td>Yüksek paylaşım, kendini bulma</td><td>Haftada 2</td></tr>
+      <tr><td><span class="tag">D</span></td><td>Kampüs röportajı</td><td>"Haftanı 10 saniyede anlatabilir misin?"</td><td>Gerçek insanlar, sosyal kanıt</td><td>2 haftada 1</td></tr>
+      <tr><td><span class="tag">E</span></td><td>Carousel (IG)</td><td>İpuçları, "tik'e sorabileceğin 5 şey", şablonlar</td><td>Kaydetme oranı yüksek</td><td>Haftada 2</td></tr>
+      <tr><td><span class="tag">F</span></td><td>Trend + yorum cevabı</td><td>Trend seslere maskot uyarlaması, yorumlara video cevap</td><td>Erişim ve topluluk</td><td>Haftada 1–2</td></tr>
+    </table></div>
+    <div class="box"><div class="label">Her videoda</div>
+      <ul><li>İlk 1 saniyede hook: yazı ve hareket. Logo ya da intro ile başlamayın.</li><li>9:16, 7–25 saniye, her zaman altyazılı (çoğu kişi sessiz izliyor).</li><li>Ekran kaydı koyu temada, büyük mavi mikrofon butonu net görünsün.</li><li>Görev tamamlanınca "tik!" sesi çalsın.</li><li>Sonda tek bir CTA: "Link bio'da" ya da "Haftanı yorumlara yaz, tik planlasın".</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 -->
+<section id="takvim"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">05</span><h2>30 günlük içerik takvimi</h2></div>
+  <p class="intro">TT = TikTok, IG = Instagram. Videolar iki platformda da paylaşılır. Harfler yukarıdaki format kodlarıdır.</p>
+  <div class="stack">
+    <div class="tbl cal"><table>
+      <tr><th>Gün</th><th>Platform</th><th>Format</th><th>Konu</th><th>Hook</th></tr>
+      <tr><td class="num">1</td><td>TT+IG</td><td><span class="tag">Tanışma</span></td><td>tik kendini tanıtıyor</td><td>"Merhaba, ben tik. Yazmaktan nefret edenlerin todo uygulamasıyım."</td></tr>
+      <tr><td class="num">2</td><td>TT+IG</td><td><span class="tag">A</span></td><td>Öğrencinin vize haftası</td><td>"Vize haftamı 10 saniyede anlattım, bakın ne oldu"</td></tr>
+      <tr><td class="num">3</td><td>IG</td><td><span class="tag">E</span></td><td>Yazma, söyle: tik nasıl çalışır (5 slayt)</td><td>"Todo listeni hiç yazmadan yapmak 👇"</td></tr>
+      <tr><td class="num">4</td><td>TT+IG</td><td><span class="tag">C</span></td><td>POV Pazar gecesi</td><td>"POV: Pazar 23:58 ve hafta planı yok"</td></tr>
+      <tr><td class="num">5</td><td>TT+IG</td><td><span class="tag">B</span></td><td>Erteleme Canavarı ile tanışma (Bölüm 1)</td><td>"Herkesin evinde bir tane var…"</td></tr>
+      <tr><td class="num">6</td><td>TT+IG</td><td><span class="tag">F</span></td><td>Trend ses + tik dansı</td><td>Görev bitince yapılan "tik dansı"</td></tr>
+      <tr><td class="num">7</td><td>IG</td><td><span class="tag">E</span></td><td>tik'e sorabileceğin 5 soru</td><td>"Bunu bir todo uygulamasına sorabildiğini biliyor muydun?"</td></tr>
+      <tr><td class="num">8</td><td>TT+IG</td><td><span class="tag">A</span></td><td>Yeni mezun / staj haftası</td><td>"Staj + spor + ev işleri, 10 saniye"</td></tr>
+      <tr><td class="num">9</td><td>TT+IG</td><td><span class="tag">C</span></td><td>Yazarak vs konuşarak planlayan ben</td><td>Bölünmüş ekran karşılaştırma</td></tr>
+      <tr><td class="num">10</td><td>TT+IG</td><td><span class="tag">D</span></td><td>Kampüs röportajı #1</td><td>"Haftanı 10 saniyede anlatabilir misin?"</td></tr>
+      <tr><td class="num">11</td><td>TT+IG</td><td><span class="tag">B</span></td><td>Bölüm 2: Canavar "5 dakika daha" diyor</td><td>"5 dakika… 3 saat oldu"</td></tr>
+      <tr><td class="num">12</td><td>IG</td><td><span class="tag">E</span></td><td>Haftalık planlama şablonu</td><td>"Pazar akşamı 10 saniyelik rutin"</td></tr>
+      <tr><td class="num">13</td><td>TT+IG</td><td><span class="tag">A</span></td><td>Annem haftasını anlatıyor</td><td>"Annem haftasını anlattı, tik bile şaşırdı"</td></tr>
+      <tr><td class="num">14</td><td>TT+IG</td><td><span class="tag">F</span></td><td>Yorum cevabı: "Türkçe anlıyor mu?"</td><td>Yoruma video cevap</td></tr>
+      <tr><td class="num">15</td><td>TT+IG</td><td><span class="tag">C</span></td><td>Her şeyi aklında tutmaya çalışan beyin</td><td>Beyin = 47 sekmesi açık tarayıcı</td></tr>
+      <tr><td class="num">16</td><td>TT+IG</td><td><span class="tag">A</span></td><td>Speedrun: en hızlı plan</td><td>"Rekor: 6 saniyede bütün hafta"</td></tr>
+      <tr><td class="num">17</td><td>TT+IG</td><td><span class="tag">B</span></td><td>Bölüm 3: tik, Canavar'ı tuzağa düşürüyor</td><td>"Ertelemeyi yenmenin tek yolu…"</td></tr>
+      <tr><td class="num">18</td><td>IG</td><td><span class="tag">E</span></td><td>Erteleme türleri, sen hangisisin?</td><td>Tip carousel'i (paylaşım çeker)</td></tr>
+      <tr><td class="num">19</td><td>TT+IG</td><td><span class="tag">D</span></td><td>Kampüs röportajı #2</td><td>"En kaotik haftayı anlatana kahve bizden"</td></tr>
+      <tr><td class="num">20</td><td>TT+IG</td><td><span class="tag">C</span></td><td>Pazartesi sabahı: tik vs herkes</td><td>"Pazartesiyi seven tek varlık"</td></tr>
+      <tr><td class="num">21</td><td>TT+IG</td><td><span class="tag">F</span></td><td>Challenge çağrısı: #10saniyedeplanla</td><td>"Sen de dene, en iyi videoyu paylaşacağız"</td></tr>
+      <tr><td class="num">22</td><td>TT+IG</td><td><span class="tag">A</span></td><td>Freelancer / yan proje</td><td>"3 müşteri, 1 hayat, 10 saniye"</td></tr>
+      <tr><td class="num">23</td><td>IG</td><td><span class="tag">E</span></td><td>Takvimini toparlamanın 4 adımı</td><td>Kaydet butonuna davet</td></tr>
+      <tr><td class="num">24</td><td>TT+IG</td><td><span class="tag">B</span></td><td>Bölüm 4: Gelen Kutusu karakteri</td><td>"Gelen kutum taşıyor"</td></tr>
+      <tr><td class="num">25</td><td>TT+IG</td><td><span class="tag">C</span></td><td>Arkadaşın "ben hallederim" dediğinde</td><td>Grup ödevi esprisi</td></tr>
+      <tr><td class="num">26</td><td>TT+IG</td><td><span class="tag">F</span></td><td>Kullanıcı videosu paylaşımı (UGC)</td><td>"Sizin planlarınız 💙"</td></tr>
+      <tr><td class="num">27</td><td>TT+IG</td><td><span class="tag">A</span></td><td>Yılbaşına / sınav dönemine geri sayım</td><td>"Yıl bitmeden yapılacaklar: 10 saniye"</td></tr>
+      <tr><td class="num">28</td><td>IG</td><td><span class="tag">E</span></td><td>Ay özeti: en çok sorulanlar</td><td>SSS carousel'i</td></tr>
+      <tr><td class="num">29</td><td>TT+IG</td><td><span class="tag">B</span></td><td>Sezon finali: tik Canavar'ı yeniyor mu?</td><td>"Final. Kim kazandı?"</td></tr>
+      <tr><td class="num">30</td><td>TT+IG</td><td><span class="tag">C</span></td><td>30 gün önce vs şimdi</td><td>Hesabın ilk ayı ve teşekkür</td></tr>
+    </table></div>
+    <p class="note">Takvim Aralık başına denk geliyor. Final dönemi, yılbaşı ve "yeni yıl, yeni ben" bu iş için en güçlü dönem. Ocak'ta "yeni yıl hedeflerini 10 saniyede planla" serisini planlayın.</p>
+  </div>
+</div></section>
+
+<!-- 6 -->
+<section id="senaryolar"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">06</span><h2>Hazır 10 video senaryosu</h2></div>
+  <p class="intro">Her senaryoyu açarak hook, akış, ekran yazısı, ses, CTA ve açıklama metnini görebilirsiniz.</p>
+  <div class="stack">
+    <details class="script" open><summary><span class="tag">A</span>1 · Vize haftamı 10 saniyede anlattım</summary><div class="body">
+      <div class="k">Hook</div><div>Stresli bir öğrenci, ekranda: "Vize haftam 10 saniyede planlandı mı?"</div>
+      <div class="k">Akış</div><div>Öğrenci mikrofona basıp hızlıca konuşur: "Salı 10'da fizik vizesi, çarşamba staj mülakatı, perşembe akşam annemi ara, cumaya kadar rapor bitsin, her gün 8'de kalk." Ekran kaydında görevler tek tek düşer ve takvime yerleşir, her görevde "tik!" sesi çalar. Son kare: öğrencinin rahatlamış yüzü.</div>
+      <div class="k">Ekran yazısı</div><div>"10 saniye ⏱️" sayacı, ardından "Bitti."</div>
+      <div class="k">Ses</div><div>Hızlı, gerilimli trend ses. Rahatlama anında kesilir, sadece "tik!" duyulur.</div>
+      <div class="k">CTA</div><div>Haftanı yorumlara yaz, tik planlasın 👇</div>
+      <div class="k">Açıklama</div><div>Vize haftası ama panik yok ✓ <span class="hashtags">#vizehaftası #üniversite #planlama #todo #10saniyedeplanla #tik</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">Tanışma</span>2 · Merhaba, ben tik</summary><div class="body">
+      <div class="k">Hook</div><div>Maskot ekrana zıplayarak girer: "Yazmaktan nefret ediyorsan doğru yerdesin."</div>
+      <div class="k">Akış</div><div>tik kendini tanıtır (animasyon + seslendirme), "Sen anlat, ben planlayayım" der. Hızlı bir uygulama demosu, ardından kutlama pozu.</div>
+      <div class="k">Ekran yazısı</div><div>"Ben tik ✓" / "Konuş, ben planlayayım"</div>
+      <div class="k">Ses</div><div>Enerjik, hafif tiz ve sevimli bir seslendirme (AI ses aracı ya da ekipten biri)</div>
+      <div class="k">CTA</div><div>Takip et, ertelemeyi birlikte yenelim.</div>
+      <div class="k">Açıklama</div><div>Tanışalım mı? 💙 <span class="hashtags">#tik #yapayzeka #todolist #verimlilik</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">C</span>3 · POV: Pazar 23:58</summary><div class="body">
+      <div class="k">Hook</div><div>Karanlık oda, telefon ışığı. "POV: Pazar 23:58 ve haftanı hiç planlamadın"</div>
+      <div class="k">Akış</div><div>Kişi not uygulamasını açar, kapatır. Takvimi açar, kapatır. Tavana bakar. Uykulu, pijamalı tik ekranda belirir: "Bana 10 saniye ver." Kişi konuşur, plan oluşur. Saat 23:59, ışığı kapatır.</div>
+      <div class="k">Ses</div><div>Gece / lo-fi trend ses</div>
+      <div class="k">CTA</div><div>Pazar gecesi sendromu olanlar ✋</div>
+      <div class="k">Açıklama</div><div>Pazar gecesi kurtarıcısı <span class="hashtags">#pazargecesi #pov #planlama #tik</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">B</span>4 · Erteleme Canavarı, Bölüm 1</summary><div class="body">
+      <div class="k">Hook</div><div>Kanepede uzanan Erteleme Canavarı: "5 dakika daha…"</div>
+      <div class="k">Akış</div><div>Masada boş bir todo listesi. Canavar telefonda scroll yapıyor, saat hızla 2 saat ilerliyor. tik kapıdan girer, şok olup bayılır. Kalkar, kollarını kavuşturur: "Sen… yine mi sen?" Ekranda: "Devamı Bölüm 2'de."</div>
+      <div class="k">Ses</div><div>Dramatik dizi müziği parodisi</div>
+      <div class="k">CTA</div><div>Bölüm 2 için takip et</div>
+      <div class="k">Açıklama</div><div>Herkesin evinde bir tane var 👀 <span class="hashtags">#ertelemecanavarı #erteleme #tik #animasyon</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">C</span>5 · Yazarak vs konuşarak planlayan ben</summary><div class="body">
+      <div class="k">Hook</div><div>Bölünmüş ekran: solda "Yazarak", sağda "tik ile"</div>
+      <div class="k">Akış</div><div>Solda kategori, tarih, saat, tekrar seçimi (hızlandırılmış ve sinir bozucu). Sağda tek cümle, bitti. Sağdaki kişi kahvesini içerken soldaki hâlâ uğraşıyor.</div>
+      <div class="k">Ekran yazısı</div><div>Sol sayaç "2:47", sağ sayaç "0:08"</div>
+      <div class="k">CTA</div><div>Hangisisin?</div>
+      <div class="k">Açıklama</div><div>Sağ taraf olmak bedava ✓ <span class="hashtags">#verimlilik #todo #tik</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">D</span>6 · Haftanı 10 saniyede anlatabilir misin?</summary><div class="body">
+      <div class="k">Hook</div><div>Mikrofon uzatılan öğrenci: "Haftanı 10 saniyede anlatabilir misin?"</div>
+      <div class="k">Akış</div><div>3–4 öğrencinin denemesi (komik takılmalar dahil). Her birinin söyledikleri tik'e verilir, planları ekranda görünür. En kaotik haftaya maskot sticker'ı ya da kahve hediye.</div>
+      <div class="k">Not</div><div>Çekim izni alın. Yüzü görünmek istemeyenlerin sadece sesini kullanın.</div>
+      <div class="k">CTA</div><div>Sıradaki kampüs neresi olsun? Yoruma yaz</div>
+      <div class="k">Açıklama</div><div><span class="hashtags">#kampüs #röportaj #üniversite #10saniyedeplanla #tik</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">E</span>7 · tik'e sorabileceğin 5 şey (carousel)</summary><div class="body">
+      <div class="k">Slayt 1</div><div>tik maskotu + "Bunu bir todo uygulamasına sorabildiğini biliyor muydun? 👇"</div>
+      <div class="k">Slayt 2–5</div><div>"Bugün neye odaklanmalıyım?" · "Bu haftamı planla" · "Ertelediğim işleri nasıl toparlarım?" · "Cuma'ya kadar neler bitmeli?" (her biri ekran görüntüsüyle)</div>
+      <div class="k">Slayt 6</div><div>Bonus: "Yarın 15:00 dişçi" yaz, gerisini tik anlar</div>
+      <div class="k">Slayt 7</div><div>"Kaydet, sonra dene ✓" + link bio</div>
+      <div class="k">Açıklama</div><div>Kaydet, lazım olacak 💙 <span class="hashtags">#verimlilik #yapayzeka #planlama #tik</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">A</span>8 · Annem haftasını anlattı</summary><div class="body">
+      <div class="k">Hook</div><div>"Annemden haftasını tik'e anlatmasını istedim"</div>
+      <div class="k">Akış</div><div>Anne doğal, uzun ve detaylı anlatır: "Salı teyzene gideceğiz, ondan önce pazara uğra, çarşamba fatura…" tik hepsini düzgün bir listeye çevirir. Annenin tepkisi: "Aa, bu benden düzenli!"</div>
+      <div class="k">Neden</div><div>Aile içerikleri Türkiye'de çok paylaşılır ve uygulamanın doğal konuşmayı anladığını kanıtlar.</div>
+      <div class="k">CTA</div><div>Sen de annene dene, tepkisini yorumlara yaz</div>
+      <div class="k">Açıklama</div><div>Anne onaylı ✓ <span class="hashtags">#annem #aile #tik #yapayzeka</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">A</span>9 · Speedrun: 6 saniyede bütün hafta</summary><div class="body">
+      <div class="k">Hook</div><div>Kronometre ve "Dünya rekoru denemesi 🏁"</div>
+      <div class="k">Akış</div><div>Spiker parodisi seslendirme eşliğinde kişi haftasını en hızlı şekilde anlatır. Plan oluşur, ekranda "YENİ REKOR: 6.2 sn", tik kutlama pozu.</div>
+      <div class="k">CTA</div><div>Rekorumu kırabilecek var mı? #10saniyedeplanla ile paylaş</div>
+      <div class="k">Açıklama</div><div>Kırabilecek olan? ⏱️ <span class="hashtags">#speedrun #challenge #10saniyedeplanla #tik</span></div>
+    </div></details>
+
+    <details class="script"><summary><span class="tag">E</span>10 · Erteleme türleri: sen hangisisin?</summary><div class="body">
+      <div class="k">Tipler</div><div>1. "Yarın başlarım"cı: her şeyi yarına atan · 2. Araştırmacı: yapmak yerine nasıl yapılacağını araştıran · 3. Temizlikçi: ödev yerine odayı toplayan · 4. Son dakikacı: teslimden bir saat önce uyanan · 5. Listeci: liste yapıp listeyi hiç açmayan</div>
+      <div class="k">Son slayt</div><div>"Hepsinin ilacı aynı: 10 saniye konuş, tik planlasın."</div>
+      <div class="k">CTA</div><div>Arkadaşını etiketle 👀</div>
+      <div class="k">Açıklama</div><div>Arkadaşını etiketle 😅 <span class="hashtags">#erteleme #ertelemetürleri #tik</span></div>
+    </div></details>
+  </div>
+</div></section>
+
+<!-- 7 -->
+<section id="profil"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">07</span><h2>Profil kurulumu</h2></div>
+  <div class="grid2">
+    <div class="box"><div class="label">Kullanıcı adı önerileri</div><p style="font-family:var(--f-mono);font-size:.9rem">@tik.app · @tikplanla · @tikleyelim · @tik.ai · @tikle.app · @heytik</p><p style="margin-top:.5rem;color:var(--muted);font-size:.88rem">Uygunluğunu kontrol edin, iki platformda aynı olsun.</p></div>
+    <div class="box"><div class="label">Profil fotoğrafı</div><p>Mavi arka planda el sallayan tik. Maskot, logodan daha çok takip ve yorum getirir.</p></div>
+    <div class="box"><div class="label">Bio seçenekleri</div><ul><li>Konuş, tik planlasın ✓ Gününü, hatta haftanı 10 saniyede. 👇 Ücretsiz indir</li><li>Yazmaktan nefret edenlerin todo uygulaması 🎙️ 10 saniye = 1 hafta ✓</li><li>Ben tik. Sen anlat, ben planlayayım 💙 Erteleme Canavarı'nın baş düşmanı.</li></ul></div>
+    <div class="box"><div class="label">Instagram highlight'ları</div><p>Nasıl? (demo) · tik'e sor · Sizden (UGC) · Canavar (seri) · SSS. Her kapakta farklı bir tik pozu.</p><div class="label" style="margin-top:1rem">Link-in-bio</div><p>Cihaza göre doğru mağazaya yönlendiren tek link. Kaynak takibi için UTM ekleyin: <code>?utm_source=tiktok</code>, <code>?utm_source=instagram</code>.</p></div>
+  </div>
+</div></section>
+
+<!-- 8 -->
+<section id="buyume"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">08</span><h2>Organik büyüme taktikleri</h2></div>
+  <div class="stack">
+    <div class="grid2">
+      <div class="box"><div class="label">0 → 100 takipçi · 1. hafta</div><ul>
+        <li>Hesabı açmadan önce en az 6–9 video hazır olsun. İlk gün 3 video paylaşın, profil boş görünmesin.</li>
+        <li>Ekip, arkadaşlar ve beta kullanıcılar ilk saatte izleyip yorum yapsın. İzlenme süresi algoritmanın en önemli sinyali.</li>
+        <li>Hesabı 2–3 gün normal bir kullanıcı gibi ısıtın: verimlilik, öğrenci ve ders çalışma videolarını izleyin, beğenin, yorum yapın.</li>
+      </ul></div>
+      <div class="box"><div class="label">100 → 1.000 takipçi · 1. ay</div><ul>
+        <li><strong>Maskot olarak yorum yapın.</strong> Büyük öğrenci, verimlilik ve mizah hesaplarının videolarına ilk 10 dakikada tik ağzından esprili yorumlar yazın. Spam değil, gerçekten komik olmalı. Profil ziyareti getiren en güçlü taktik bu.</li>
+        <li>Yorumlara video ile cevap verin. Her soru yeni bir içerik fikri.</li>
+        <li>Numaralı seriler ("Bölüm 2", "Kampüs #3") takip ettirir.</li>
+      </ul></div>
+      <div class="box"><div class="label">Topluluk</div><ul>
+        <li><strong>#10saniyedeplanla</strong> challenge'ı: haftanın en iyi videosunu paylaşıp sticker, premium ya da kahve hediye edin.</li>
+        <li>5–50K takipçili öğrenci ve "study with me" hesaplarına ücretsiz premium + sticker paketi. Para yerine samimi bir kullanım videosu isteyin.</li>
+        <li>Üniversite kulüpleri, öğrenci Discord'ları, kampüs Instagram sayfaları. Final döneminde "final haftası planı" paylaşımları.</li>
+      </ul></div>
+      <div class="box"><div class="label">Uygulama içi döngü</div><p>Haftalık "Bu hafta 23 görev tikledin ✓" kartı: Instagram story formatında, maskotlu, tek dokunuşla paylaşılabilir. Her paylaşım ücretsiz reklam olur.</p></div>
+    </div>
+    <div class="tbl"><table>
+      <tr><th>Paylaşım saatleri (Türkiye, başlangıç hipotezi)</th><th>Neden</th></tr>
+      <tr><td>Hafta içi 12:00–13:30</td><td>Öğle arası</td></tr>
+      <tr><td>Hafta içi 20:00–23:00</td><td>Akşam yoğun kullanım</td></tr>
+      <tr><td>Pazar 19:00–23:00</td><td>Haftalık planlama psikolojisi. tik için en değerli zaman dilimi</td></tr>
+      <tr><td>Pazartesi 07:30–09:00</td><td>"Pazartesi sabahı" içerikleri</td></tr>
+    </table></div>
+    <div class="box"><div class="label">Çapraz platform</div><ul>
+      <li>Önce TikTok'a yükleyin, sonra filigransız versiyonu Instagram Reels'e. Instagram filigranlı videoların erişimini düşürüyor.</li>
+      <li>Instagram'a özel: carousel'ler ve Story anketleri ("Bu hafta kaç görev erteledin?").</li>
+      <li>En iyi videoyu 2–3 hafta sonra farklı bir hook ile tekrar paylaşın.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- 9 -->
+<section id="olcum"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">09</span><h2>Ölçüm</h2></div>
+  <div class="stack">
+    <div class="tbl"><table>
+      <tr><th>Metrik</th><th>Neden</th><th>İlk ay hedefi</th></tr>
+      <tr><td>Tamamlama oranı / ortalama izlenme süresi</td><td>Algoritmanın ana sinyali</td><td>7–15 sn videolarda %40+</td></tr>
+      <tr><td>Kaydetme + paylaşım</td><td>"Değerli içerik" sinyali</td><td>Görüntülenmenin %2+'si</td></tr>
+      <tr><td>Profil ziyareti → link tıklama</td><td>Dönüşüm hunisi</td><td>Ziyaretlerin %5–10'u</td></tr>
+      <tr><td>İndirme (UTM ile)</td><td>Asıl hedef</td><td>Haftalık takip</td></tr>
+      <tr><td>Takipçi</td><td>Sonuç metriği</td><td>Toplam 1.000+</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="box"><div class="label">Haftalık değerlendirme · her Pazartesi 15 dk</div><ol>
+        <li>İzlenme süresine göre en iyi 2 ve en kötü 2 video hangisi?</li>
+        <li>İyi olanların hook'u, formatı, sesi neydi?</li>
+        <li>Hangi yorumlar yeni içerik fikri oldu?</li>
+        <li>Kaç indirme geldi, hangi videodan sonra sıçrama oldu?</li>
+        <li>Gelecek hafta: iyi formatı 2 katına çıkar, kötüyü bırak, 1 yeni deneme ekle.</li>
+      </ol></div>
+      <div class="box"><div class="label">Karar kuralları</div><ul>
+        <li>Bir format 3 denemede ortalamanın altında kalırsa bırakın ya da hook'unu değiştirin.</li>
+        <li>Ortalamanın 3 katı izlenen bir video çıkarsa aynı fikirden hemen 3 varyasyon yapın.</li>
+        <li>30. günde en iyi 2 formatı seçin. İkinci ayın %70'i bu formatlar, %30'u yeni denemeler olsun.</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="bu-hafta"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">✓</span><h2>Bu hafta yapılacaklar</h2></div>
+  <ul class="checklist">
+    <li><label><input type="checkbox" id="c1"><span>Ana referans promptuyla tik maskotunu üret, en iyi versiyonu seç</span></label></li>
+    <li><label><input type="checkbox" id="c2"><span>8 pozu ve Erteleme Canavarı'nı üret</span></label></li>
+    <li><label><input type="checkbox" id="c3"><span>"tik!" ses efektini seç ya da üret</span></label></li>
+    <li><label><input type="checkbox" id="c4"><span>Kullanıcı adını iki platformda al, bio ve profil fotoğrafını ayarla</span></label></li>
+    <li><label><input type="checkbox" id="c5"><span>Senaryo 1, 2, 3, 4, 5 ve 7'yi çek (açılışta 6 içerik hazır olsun)</span></label></li>
+    <li><label><input type="checkbox" id="c6"><span>Link-in-bio sayfası ve UTM linkleri</span></label></li>
+    <li><label><input type="checkbox" id="c7"><span>Hesabı 2–3 gün ısıt, sonra açılışı yap</span></label></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">tik · Sosyal medya stratejisi · Kasım 2026</div></footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var pre=btn.closest('.prompt').querySelector('pre');
+    var done=function(){btn.textContent='Kopyalandı';setTimeout(function(){btn.textContent='Kopyala'},1600)};
+    var fallback=function(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Seçildi';setTimeout(function(){btn.textContent='Kopyala'},1600)};
+    try{navigator.clipboard.writeText(pre.textContent).then(done,fallback)}catch(e){fallback()}
+  });
+});
+document.querySelectorAll('.checklist input').forEach(function(cb){
+  try{cb.checked=localStorage.getItem('tik-'+cb.id)==='1'}catch(e){}
+  cb.addEventListener('change',function(){try{localStorage.setItem('tik-'+cb.id,cb.checked?'1':'0')}catch(e){}});
+});
+</script>
